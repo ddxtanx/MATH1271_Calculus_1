@@ -1,0 +1,43 @@
+\input{../../tag-template.tex}
+\documentclass[addpoints,12pt]{exam}
+\input{../../Quizzes/quiz-macros.tex}
+\usepackage{amsmath, amssymb, amsthm, graphicx, float}
+
+\title{Quiz 16: 11/17 Content}
+\author{Garrett Credi}
+\CourseName{MATH 1271}
+\TimeLimit{5 minutes}
+\Semester{Fall 2026}
+\date{11/19/2026}
+\IsQuiz
+
+\begin{document}
+
+\maketitle
+
+\newpage
+
+\begin{questions}
+  \question[5] Suppose
+  \begin{equation*}
+    \int\limits_{-10}^{-5.5} f(x) \, dx = 10, \quad \int\limits_{-10}^{-8.5} f(x) \, dx = 8, \quad \int\limits_{-7}^{-5.5} f(x) \, dx = 1.
+  \end{equation*}
+  Compute both $\int\limits_{-8.5}^{-7} f(x)\, dx$ and $\int\limits_{-7}^{-8.5} (10 f(x) - 8) \, dx$.
+
+  \begin{solution}
+    \begin{align}
+      \int\limits_{-8.5}^{-7} f(x) \, dx &= \int\limits_{-10}^{-5.5}f(x) \, dx - \int\limits_{-10}^{-8.5} f(x) \, dx - \int\limits_{-7}^{-5.5} f(x) \, dx \\
+                                         &= 10 - 8 - 1 \\
+                                         &= 1 \\
+      \int\limits_{-7}^{-8.5} (10 f(x) - 8) \, dx &= - \int\limits_{-8.5}^{-7} (10 f(x) - 8) \, dx \\
+                                                  &= - (10 \int\limits_{-8.5}^{-7} f(x) \, dx - \int\limits_{-8.5}^{-7} 8 \, dx) \\
+                                                  &= - (10 \cdot 1 - (-7 - -8.5) \cdot 8) \\
+                                                  &= - (10 - (1.5 \cdot 8)) \\
+                                                  &= - (10 - 12) = 2
+    \end{align}
+  \end{solution}
+
+\end{questions}
+
+
+\end{document}

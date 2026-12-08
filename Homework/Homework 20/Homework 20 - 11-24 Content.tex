@@ -1,0 +1,106 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% % Lines starting with % are comments, which are ignored.
+% % This is a handy way of indicating the date and version of
+% % your document, to wit:
+% %
+% % LaTeX sample file
+% % Modified March, 2002
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{../../tag-template.tex}
+\documentclass[12pt]{article}
+\input{../homework-macros.tex}
+% % Title and author(s)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\title{Homework 20: 11/24 Content}
+\author{MATH 1271, Garrett Credi}
+\date{11/24/2026}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %
+% % The next command allows your in import encapsulated
+% % postscript files, .epsf or .eps files, which
+% % contain vector graphic image data.
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %   The first thanks indicates your affiliation
+% %
+% %  Just the name here.
+% %
+% % Your mailing address goes at the end.
+% %
+% % \thanks is also how you indicate grant support
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% $ The next command ensures the margins are 1 inch on
+% % all sides.
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\maketitle
+
+Problems listed as AC are found in the \href{https://activecalculus.org/single2e/frontmatter.html}{Active Calculus} 
+textbook at the end of the listed topic. You should be finding these in the \textit{Exercises} section of the page.
+
+Problems listed as APEX are found in the \href{https://opentext.uleth.ca/apex-calculus/apex-calculus.html}{APEX Calculus Textbook}
+again at the end of the listed topic. You should be finding these in the \textit{Exercises} section of the page.
+
+Problems listed as PAULS-PRACT are found in \href{https://tutorial.math.lamar.edu/Problems/CalcI/CalcI.aspx}{Paul's Online Math Notes - Review Problems}
+while problems listed as PAULS-ASSIGN are found in \href{https://tutorial.math.lamar.edu/ProblemsNS/CalcI/CalcI.aspx}{Paul's Online Math Notes - Assignment Problems}
+and are indexed via [Topic]-[Section]-[Problem Number]
+
+\section{Type 1: Graph Reconstruction}
+Choose 3 of the following problems to solve.
+
+\begin{enumerate}
+  \item AC 5.1.1, 2, 5, 6, 7
+\end{enumerate}
+
+\section{Type 2: FTC 2}
+Choose 5 of the following problems to solve.
+
+\begin{enumerate}
+  \item AC 5.2.1-7
+  \item APEX 5.4.55-60
+\end{enumerate}
+
+\section{Challenge Problem}
+Recall that in the previous challenge problem, we showed that the average value of an instantaneous rate of change was an average rate of change:
+\begin{equation}
+  AVG_{[a,b]}(f'(x)) := \dfrac{\int\limits_a^b f'(x) \, dx}{b - a} = \dfrac{f(b) - f(a)}{b - a}
+\end{equation}
+using FTC 1.
+
+Similarly, FTC 2 has a nice implication in terms of average values. 
+To demonstrate this implication, first use FTC 2 and the Mean Value Theorem
+to prove the \textit{Integral Mean Value Theorem:}
+For a continuous function $f(x)$, and an interval $[a,b]$,
+there exists a $a \leq c \leq b$ so that
+\begin{equation}
+  \int\limits_a^b f(x) \, dx = f(c) \cdot (b - a).
+\end{equation}
+
+Once you've shown that, 
+use it to demonstrate that for a continuous function $f(x)$
+its average value on an interval $\dfrac{\int\limits_a^b f(x) \, dx}{b - a}$
+is actually achieved somewhere on that interval, i.e.
+that there exists some $a \leq c \leq b$ so that
+\begin{equation}
+  AVG_{[a,b]}(f(x)) = f(c).
+\end{equation}
+% Most people don't use these, so they are "commented out"
+% by starting the lines with a "%"
+%\begin{keywords}
+%   \LaTeX, typesetting
+%\end{keywords}
+
+%\begin{AMS}
+%   50C60, 18C25
+%\end{AMS}
+
+%%%%%%%%%%%%%%%%%%%%%%
+% % Here is the start of the Text
+%%%%%%%%%%%%%%%%%%%%%%
+
+\end{document}

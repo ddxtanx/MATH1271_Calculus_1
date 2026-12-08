@@ -1,0 +1,149 @@
+\input{../../tag-template.tex}
+\documentclass[addpoints,12pt]{exam}
+\input{../../Quizzes/quiz-macros.tex}
+\usepackage{amsmath, amssymb, amsthm, graphicx, float}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+
+\title{Quiz 15: 11/10 and 11/15 Content}
+\author{Garrett Credi}
+\CourseName{MATH 1271}
+\TimeLimit{5 minutes}
+\Semester{Fall 2026}
+\date{11/17/2026}
+\IsQuiz
+
+\begin{document}
+
+\maketitle
+
+\newpage
+
+\begin{questions}
+  \question[10] A fence is built to enclose a rectangular area of $240$ square feet. The fence along three sides is to be made of a material that costs $4$ dollars per foot, and the material for the fourth side costs $15$ dollars per foot. Find the dimensions of the enclosure that costs the least amount of money to construct.
+  \begin{solution}[\stretch{1}]
+    Let our rectangle be something like the following:
+    \begin{figure}[H]
+      \centering
+      \begin{tikzpicture}
+        \draw (-4, 1) -- (-4, -1);
+        \draw (-4, -1) -- (4, -1);
+        \draw (4, -1) -- (4, 1);
+        \draw (4, 1) -- (-4, 1);
+
+        \node[below] at (0, -1) {$w$};
+        \node[left] at (-4, 0) {$h$};
+      \end{tikzpicture}
+      \caption{Rectangular Fence}
+    \end{figure}
+
+    If it is to enclose an area of $240$ square feet, we must have that $wh = 240$,
+    and the function describing the cost to construct the fence can be modeled as:
+    \begin{equation}
+      C(w, h) = 4 \cdot (2h + w) + 15 \cdot w = 8h + 19w.
+    \end{equation}
+
+    To turn this bivariate function into a monovariate function,
+    we use the constraint equation $wh = 240$ to solve for, arbitrarily,
+    $h = \dfrac{240}{w}$.
+
+    We then have that:
+    \begin{align}
+      C(w, h) &= C(w, \frac{240}{w}) \\
+              &= 8 \cdot \frac{240}{w} + 19w \\
+              &= \frac{1920}{w} + 19w
+    \end{align}
+    where $w$ can be any real number in $(0, \infty)$.
+
+    We then perform applied optimization on this function over the given range.
+
+    We first calculate the ``values at the endpoints":
+    \begin{align}
+      ``C(0) &=" \lim_{w \rightarrow 0^+} C(w) \\
+             &= \lim_{w \rightarrow 0^+} (\frac{1920}{w} + 19w) \\
+             &= \lim_{w \rightarrow 0^+} \frac{1920}{w} + \lim_{w \rightarrow 0^+} 19w \\
+             &= +\infty \\
+      ``C(\infty) &=" \lim_{w \rightarrow \infty} C(w) \\
+                  &= \lim_{w \rightarrow \infty} \frac{1920}{w} + \lim_{w \rightarrow \infty} 19w \\
+                  &= +\infty.
+    \end{align}
+
+    We then determine critical points:
+    \begin{align}
+      C'(w) &= \dfrac{d}{dw} (\frac{1920}{w} + 19w) \\
+            &= -\dfrac{1920}{w^2} + 19  \\
+            &= \dfrac{19w^2 - 1920}{w^2}
+    \end{align}
+
+    which is undefined when $w = 0$ (already calculated)
+    and zero when
+    \begin{gather}
+      19w^2 - 1920 = 0 \\
+      19w^2 = 1920 \\
+      w^2 = \frac{1920}{19} \\
+      w = \pm \sqrt{\frac{1920}{19}}.
+    \end{gather}
+
+    Since we only consider $w \in (0, \infty)$,
+    the only critical point we care about is $\sqrt{\frac{1920}{19}}$,
+    which must be the global minimum by comparison to the (nonexistent) other critical points and the (infinite) endpoints.
+
+    Thus the dimensions of the fence that costs the least amount of money to product are $\sqrt{\frac{1920}{19}}$ ft wide by $h = \dfrac{240}{\sqrt{\frac{1920}{19}}}$ ft tall.
+  \end{solution}
+
+  \question[5] The velocity of a particle moving along the $x$-axis is given by $f(t) = 6 - 2t$ cm/sec. Use a graph of $f(t)$ to find the exact change in position of the particle from time $t = 0$ to $t = 4$ seconds.
+  \begin{solution}[\stretch{0.75}]
+    Since the graph is that of a linear equation, we just need to
+    compute the endpoints and draw the straight line between them.
+
+    \begin{align}
+      f(0) &= 6 - 2 \cdot 0 \\
+           &= 6 - 0 = 6 \\
+      f(4) &= 6 - 2 \cdot 4 \\
+           &= 6 - 8 = -2.
+    \end{align}
+
+    Thus our graph looks something like:
+    \begin{figure}[H]
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[
+            title={Graph of $v(t)$},
+            xlabel={$t$ (sec)},
+            ylabel={$v(t)$ (cm/sec)},
+            domain=0:4,
+            samples=100,
+            grid=minor,
+            axis lines=middle
+          ]
+          \addplot[black, thick] {6 - 2*x};
+        \end{axis}
+      \end{tikzpicture}
+      \caption{Velocity Graph}
+    \end{figure}
+
+    Since the graph crosses the $t$-axis,
+    the signed area under the graph needs to
+    be broken into a positive contribution to the left
+    and a negative contribution to the right.
+
+    The point at which the graph crosses the $t$-axis is given by:
+    \begin{gather}
+      v(t) = 0 \\
+      6 - 2t = 0 \\
+      2t = 6 \\
+      t = 3.
+    \end{gather}
+
+    Thus the positive contribution is the area of a triangle with base length $(3 - 0) = 3$ cm/sec and height $v(0) = 6$, totalling an area of $\dfrac{1}{2} 3 \cdot 6 = 9$ cm, and the negative contribution is the area of a triangle with base $(4 - 3) = 1$ cm and height $|v(4)| = |-2| = 2$ cm/sec, totalling an area of $\dfrac{1}{2} 1 \cdot 2 = 1$ cm.
+
+    The total change in position is then:
+    \begin{align}
+      s(4) - s(0) &= \int\limits_0^4 v(t) \, dt \\
+                  &= 9 - 1 = 8 cm
+    \end{align}
+  \end{solution}
+\end{questions}
+
+
+\end{document}

@@ -1,0 +1,344 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% % Lines starting with % are comments, which are ignored.
+% % This is a handy way of indicating the date and version of
+% % your document, to wit:
+% %
+% % LaTeX sample file
+% % Modified March, 2002
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{../../tag-template.tex}
+\documentclass{ltx-talk}
+\input{../lecture-macros.tex}
+% % Title and author(s)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\title{Lecture 16 - Optimization II: The Second Derivative Test}
+\author{Garrett Credi}
+\date{11/05/2026}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %
+% % The next command allows your in import encapsulated
+% % postscript files, .epsf or .eps files, which
+% % contain vector graphic image data.
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %   The first thanks indicates your affiliation
+% %
+% %  Just the name here.
+% %
+% % Your mailing address goes at the end.
+% %
+% % \thanks is also how you indicate grant support
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% $ The next command ensures the margins are 1 inch on
+% % all sides.
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\begin{frame}
+ \maketitle 
+\end{frame}
+
+\begin{frame}
+  \frametitle{Exam 2 Recap}
+
+  Grading for exam 2 is underway.
+
+  Heard many students say that this exam was hard and questions were not seen before, recommendations:
+
+  \begin{itemize}
+    \item Do not use just one source for studying - lectures, worksheets, quizzes, and homeworks provide the largest breadth of question types.
+      Each of the questions on the exam (aside from question one) had a basis somewhere in these materials.
+    \item Use the resources you have available to you - worksheet time and the exam review session is where I discuss in depth how to go about solving specific problems, including problems that either appear the same or slightly altered on exams (e.g. question 5). From what I'm seeing, those that attended the review session and worksheet times did \textit{substantially} better on the exam compared to those who have engaged less.
+    \item Check gradescope feedback and quiz/exam solutions - these give direct feedback about which topics/strategies of yours need to be addressed before getting tested in an exam environment.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Optimization Recap I}
+
+  Last week we discussed the first approach to \textit{optimization}: \pause
+  the process of finding which input values $x$ (locally) minimize/maximize a given (continuously differentiable) function $f(x)$. \pause
+
+  By studying \textit{quadratic approximations}:
+  \begin{figure}[H]
+    \centering
+    \includegraphics[height=0.5\textheight]{sinxoverx-quadratic.png}
+    \caption{Quadratic Approximations of $\frac{\sin(x)}{x}$}
+    \label{fig:sinxoverx-quadratic-png}
+  \end{figure} \pause
+
+  we saw that local extrema are classified by behaviors of the \textit{first}
+  derivative. \pause
+
+  This allowed us to reduce the problem of comparing an \textit{infinite}
+  number of possible values (e.g. all point $[0,1]$) \pause to just comparing a \textit{finite} set of \textit{critical points}.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Optimization Recap II}
+  We arrived at:
+  \begin{alertblock}{First Derivative Test}
+    For a continuously differentiable function $f(x)$, we can classify local extrema by the following: \pause
+
+    A point $x_0$ in the (interior of the) domain of $f(x)$ is a local extrema if and only if the following two conditions hold: \pause
+    \begin{enumerate}
+      \item $x_0$ is a \textit{critical point} \pause e.g. $f'(x_0)$ is zero or undefined  \pause
+      \item $f'(x)$ switches signs at $x_0$: \pause
+      \begin{itemize}
+        \item If $f'(x)$ is positive to the left of $x_0$ and negative to the right of $x_0$ (switching from positive to negative) then \pause $x_0$ is a \textit{local maximum} \pause
+        \item If $f'(x)$ is negative to the left of $x_0$ and positive to the right of $x_0$ (switching from negative to positive) then \pause $x_0$ is a \textit{local minimum}.
+      \end{itemize}
+    \end{enumerate}
+  \end{alertblock} \pause
+
+  We could find these points by forming a \textit{sign graph} of $f'(x)$.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Problems I}
+
+  For polynomial functions, the first derivative test doesn't end up being too bad: \pause e.g. take $f(x) = \frac{x^5}{5} - \frac{x^4}{4} - \frac{2x^3}{3} + 2$. \pause
+
+  Step 1: \pause Critical Points. \pause
+  \begin{align}
+    f'(x) &= \pause 5 \frac{x^4}{5} - 4 \frac{x^3}{4} - 3 \frac{2x^2}{3} + 0 \\ \pause
+          &= x^4 - x^3 - 2x^2 \\ \pause
+          &= x^2(x^2 - x - 2) \\ \pause
+          &= x^2(x - 2)(x+1)
+  \end{align} \pause
+
+  Step 2: \pause Sign Graph: \pause
+
+  \begin{figure}
+    \centering
+    \begin{tikzpicture}
+      \draw[black, thick] (-3, 0) -- (3,0);
+      \node at (0,-.5) {$\mathbb{R}$}; \pause
+
+      \draw[black, thick] (-1, 0.1) -- (-1, -0.1);
+      \node at (-1, 0.5) {$-1$};
+
+      \draw[black, thick] (0, 0.1) -- (0, -0.1);
+      \node at (0, 0.5) {$0$};
+
+      \draw[black, thick] (2, 0.1) -- (2, -0.1);
+      \node at (2, 0.5) {$2$}; \pause
+
+      \node at (-2, 0.2) {$+$};
+
+      \node at (-0.5, 0.2) {$-$};
+
+      \node at (1, 0.2) {$-$};
+    
+      \node at (2.5, 0.2) {$+$};
+    \end{tikzpicture}
+  \end{figure} \pause
+
+  Which lets us determine that: \pause $x = -1$ is local \pause max,
+  $x = 0$ is \pause neither, $x = 2$ is local \pause min.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Problems II}
+  What about for a function like: $f(x) = \sin(x^2)$? \pause
+
+  Step 1: Critical Points. \pause
+  \begin{align}
+    f'(x) &= \pause \left(\dfrac{d}{du}\mid_{u = x^2} \sin(u)\right) \cdot \left(\dfrac{d}{dx} x^2 \right) \\ \pause
+          &= \cos(x^2) \cdot 2x \pause = 2x \cos(x^2)
+  \end{align} \pause
+
+  This is zero either when: \pause
+  \begin{enumerate}
+    \item $2x$ is zero, \pause so $x = 0$ \pause
+    \item $\cos(x^2)$ is zero, \pause so $x^2 = \frac{\pi}{2} + n \pi$, where $n$ is an integer, \pause so $x = \pm \sqrt{\frac{\pi}{2} + n \pi}$.
+  \end{enumerate} \pause
+
+  This presents a problem for constructing a sign graph: \pause what on earth do the values $\pm \sqrt{\frac{\pi}{2} + n \pi}$ even look like??
+\end{frame}
+
+\begin{frame}
+  \frametitle{A Solution}
+
+  Let's go back to how we originally tried to study extrema: quadratic approximation. \pause
+
+  \begin{figure}[H]
+    \centering
+    \includegraphics[height=0.5\textheight]{sinxsquared-quadratic.png}
+  \end{figure} \pause
+
+  What do we notice about the quadratic approximations: \pause
+  \begin{itemize}
+    \item Near the local minima at $x = 0$, where the first derivative should be going from negative to positive? \pause
+    \item Near the local maxima at $x = \pm\sqrt{\frac{\pi}{2}}$, where the first derivative should be going from positive to negative? \pause
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{The Second Derivative Test I}
+  If we have second differentiable function $f(x)$, and a critical point $x_0$ (which means that \pause $f'(x_0)$ is zero or undefined/some infinite value) then: \pause
+  \begin{enumerate}
+    \item If in addition $f''(x_0)$ is \textit{negative} that means that at $x_0$, the function $f'(x)$ is \pause \textit{decreasing}. If it is decreasing \textit{and} $0$/undefined then it must be going \pause from positive to negative \pause so it's a local \pause maximum! \pause
+    \item If instead $f''(x_0)$ is \textit{positive}, then at $x_0$ the function $f'(x)$ is \pause \textit{increasing}. Since it's also a critical point it must be going from \pause negative to positive \pause so it's a local \pause minimum! \pause
+    \item If it is neither negative nor positive then it is \pause zero or undefined itself, and we cannot derive anything useful and must fall back onto using the first derivative test manually. 
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}
+  \frametitle{The Second Derivative Test II}
+  This can be succinctly described as:
+  \begin{alertblock}{The Second Derivative Test}\index{optimization!second derivative test}\index{second derivative test}
+    Given a second differentiable function $f(x)$, and a critical point $x_0$ of $f(x)$: \pause
+    \begin{itemize}
+      \item If $f''(x_0) < 0$, then \pause $x_0$ is a local \textit{maximum} of $f(x)$ \pause
+      \item If $f''(x_0) > 0$, then \pause $x_0$ is a local \textit{minimum} of $f(x)$ \pause
+      \item If $f''(x_0) = 0$, then \pause \textcolor{red}{THE SECOND DERIVATIVE TEST IS INCONCLUSIVE AND WE MUST USE THE FIRST DERIVATIVE TEST TO CLASSIFY $x_0$!}
+    \end{itemize}
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Second Derivative Test Example I}
+  Going back to the function that presented problems $f(x) = \sin(x^2)$
+  whose critical points were $x = \sqrt{\frac{\pi}{2} + n \pi}$ where $n$ is some integer, \pause we can try applying the second derivative test. \pause
+
+  \begin{align}
+    f''(x) &= \dfrac{d}{dx} f'(x) \pause = \dfrac{d}{dx} (2x \cos(x^2)) \\ \pause
+           &= \left(\dfrac{d}{dx} 2x \right) \cdot \cos(x^2) + 2x \cdot \left(\dfrac{d}{dx} \cos(x^2)\right) \\ \pause
+           &= 2 \cdot \cos(x^2) + 2x \cdot \left(\left(\dfrac{d}{du} \mid_{u = x^2} \cos(u)\right) \cdot \left(\dfrac{d}{dx} x^2\right)\right) \\ \pause
+           &= 2\cos(x^2) + 2x \cdot (-\sin(x^2) \cdot 2x) \\ \pause
+           &= 2\cos(x^2) - 4x^2 \sin(x^2)
+  \end{align}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Second Derivative Test Example II} 
+  We have our critical points, $0$ and $\sqrt{\frac{\pi}{2} + n\pi}$, \pause
+  and an expression for the second derivative $f''(x) = 2\cos(x^2) - 4x^2\sin(x^2)$. \pause
+
+  \begin{enumerate}
+    \item At $x = 0$, $f''(0) = 2 \cos(0) - 0 = 2 > 0$ so \pause $x = 0$ is a local minimum.
+    \item At $x_n = \pm\sqrt{\frac{\pi}{2} + n \pi}$, \pause
+      \begin{align}
+        f''(x_n) &= f''\left(\sqrt{\frac{\pi}{2} + n \pi}\right) \\ \pause
+               &= 2 \cos(\left(\pm\sqrt{\frac{\pi}{2} + n \pi}\right)^2) - 4 \left(\pm\sqrt{\frac{\pi}{2} + n \pi}\right)^2 \sin(\left(\pm\sqrt{\frac{\pi}{2} + n\pi}\right)^2) \\ \pause
+               &= 2 \cdot 0 - 4 \cdot + \cdot \sin(\frac{\pi}{2} + n \pi)
+      \end{align} \pause
+      So $f''(x_n)$ has the opposite sign to $\sin(x_n^2)$.
+
+      Unit circle $\implies$ that if $n$ is even, $\sin(x_n^2) > 0$ so $f''(x_n) < 0$ so the $x_n$ are \pause local maxima. \pause
+      If $n$ odd, then instead $\sin(x_n^2) < 0$ so $f''(x_n) > 0$ so the $x_n$ are \pause local minima.
+  \end{enumerate}
+\end{frame}
+
+\section{Global Optimization}
+
+\begin{frame}
+  \frametitle{Towards Global Optimization}
+
+  What if we don't just want to find/classify \textit{local} extrema, \pause
+  but instead want to actually find the \textit{global} extrema? \pause
+
+  We run into two problems if we try find extrema over \textit{all} possible inputs $x$ in $\mathbb{R}$: \pause
+
+  Problem 1: Behavior away from local extrema is \textit{very} hard to understand. E.g. \href{https://www.desmos.com/calculator/dybzfboq8n}{This Desmos Graph.} \pause
+
+  Problem 2: In the real world, rarely do we ever have \textit{every possible real number} as a feasible input to a system. \pause E.g. think budget for an R\&D project: a company has a maximum amount of money and a minimum amount of money they're willing to spend on a project \pause so it doesn't matter if some global maximum is out at one hundred quadrillion dollars. \pause
+
+  Moral of the story: \pause we will instead try to optimize over \textit{compact intervals} $[a, b]$.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Global Optimization I}
+
+  Moving to compact intervals is great for two theoretical reasons: \pause
+
+  \begin{alertblock}{Extreme Value Theorem}\index{optimization!extreme value theorem}\index{extreme value theorem}
+    If $f(x)$ is continuous on a compact interval $[a, b]$ then \pause
+    there must exist \textit{at least one} global minimum and global maximum on that interval.
+  \end{alertblock}
+  (Compare to trying to find global maxima of $x^2$ on $\mathbb{R}$ or open intervals $(a, b)$) \pause
+
+  In addition to existence, we also have a nice \textit{finiteness} restriction: \pause
+  \begin{alertblock}{Sard's Theorem}\index{optimization!Sard's Theorem}\index{Sard's Theorem}
+    If $f(x)$ is continuously differentiable on a compact interval $[a, b]$, \pause then it has finitely many \textit{critical values} on that compact interval \pause i.e. if $x_0$ is a critical \textit{point} of $f(x)$ in $[a,b]$ then there are only \textit{finitely} many values that $f(x_0)$ could be. 
+  \end{alertblock} \pause
+
+  Importantly, this means that to globally optimize a function on a compact interval, we will only ever need to compare \textit{finitely} many values.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Global Optimization II}
+  EVT tells us that on $[a,b]$, $f(x)$ must attain a global minimum and maximum \pause but where in $[a,b]$ must these occur? \pause
+
+  If $x_0$ is a global extremum of $f(x)$ in $[a,b]$ then $x_0$ can either be: \pause
+  \begin{itemize}
+    \item In the interior of the interval $(a, b)$, which forces $x_0$ to not only be a global extremum of $f(x)$ but also a \pause \textit{local extremum} of $f(x)$. We can find these by \pause the first/second derivative tests. \pause
+    \item At the boundary of the interval, \pause so either $a$ or $b$. \pause This is a finite set of points, so we can just evaluate $f(a)$ and $f(b)$ to compare to the above list. \pause This is \textit{very easy} since the boundary of a $1$D compact interval $[a,b]$ is just two points \pause if/when you take Calculus III this is where Lagrange Multipliers come in.
+  \end{itemize} \pause
+\end{frame}
+\begin{frame}
+  \frametitle{Global Optimization III}
+  So we've reduced to the following: \pause
+  \begin{alertblock}{Global Extrema on Compact Intervals}\index{optimization!classifying extrema on compact intervals}
+    If $f(x)$ is a continuously differentiable function on a compact interval $[a,b]$ and $x_0$ is a global extremum of $f(x)$ along that interval then $x_0$ must either be \pause
+    \begin{enumerate}
+      \item One of the endpoints of the interval, \pause so $x = a$ or $x = b$
+      \item A local extremum of $f(x)$, \pause which we can find by the first derivative test (or the second derivative test if $f(x)$ is second differentiable on $[a,b]$). \pause
+    \end{enumerate}
+
+    We can then find global extrema by enumerating all the above points (boundary + critical), computing their values under $f(x)$, and selecting the smallest/largest to find the global minima/maxima.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Global Optimization Example I} 
+  Let's try to optimize the function
+  \begin{equation}
+    f(x) = x^3 - \dfrac{21}{2}x^2 + 18x + 60
+  \end{equation}
+  along the interval $[0, 10]$. \pause
+
+  Step 1: Enumerate possible extrema. \pause
+  \begin{enumerate}
+    \item Endpoints, \pause $x = 0$ has $f(0) = 60$, \pause $x = 10$ has $f(10) = 1000 - 21 \cdot 50 + 180 + 60 = 190$. \pause
+    \item Critical points:
+      \begin{align}
+        f'(x) &= 3x^2 - 21x + 18 \\
+              &= 3(x^2 - 7x + 6) \\
+              &= 3(x - 1)(x - 6)
+      \end{align} \pause
+      So at $x = 1$, $f(1) = 1 - \frac{21}{2} + 18 + 60 = 79 - 10.5 = 68.5$, \pause
+      and at $x = 6$, $f(6) = 216 - \frac{21}{2} \cdot 36 + 108 + 60 = 6$
+  \end{enumerate} 
+\end{frame}
+\begin{frame}
+  \frametitle{Global Optimization Example II}
+  Step 2: Compare values. \pause Our candidate extrema are
+  \begin{equation}
+    (0, 60), \quad (1, 68.5), \quad (6, 6), \quad (10, 190)
+  \end{equation} \pause
+
+  Global minima is smallest $y$ value, \pause global minima at $(6, 6)$. \pause
+
+  Global maxima is largest $y$ value, \pause global maxima at $(10, 190)$. \pause
+
+  So we see that global extrema can either occur at local extrema (the global minima came from a local minima) \pause or at the boundary (the global maximum came from the left boundary point).
+\end{frame}
+
+\begin{frame}
+  \frametitle{Worksheet Time}
+
+  Let's work through more examples on the worksheet (and later on the homework) :)
+\end{frame}
+
+\begin{frame}
+  \frametitle{End of Class}
+
+  That's all folks!
+\end{frame}
+\end{document}

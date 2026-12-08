@@ -1,0 +1,258 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% % Lines starting with % are comments, which are ignored.
+% % This is a handy way of indicating the date and version of
+% % your document, to wit:
+% %
+% % LaTeX sample file
+% % Modified March, 2002
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{../../tag-template.tex}
+\documentclass{ltx-talk}
+\input{../lecture-macros.tex}
+% % Title and author(s)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\title{Lecture 17 - Applied and Constrained Optimization}
+\author{Garrett Credi}
+\date{11/10/2026}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %
+% % The next command allows your in import encapsulated
+% % postscript files, .epsf or .eps files, which
+% % contain vector graphic image data.
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %   The first thanks indicates your affiliation
+% %
+% %  Just the name here.
+% %
+% % Your mailing address goes at the end.
+% %
+% % \thanks is also how you indicate grant support
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% $ The next command ensures the margins are 1 inch on
+% % all sides.
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\begin{frame}
+  \maketitle
+\end{frame}
+
+\begin{frame}
+  \frametitle{Announcements}
+
+  Exam 2 grading going slower than usual, had no time to grade over the weekend because of moving. \pause
+
+  For those not staying for the lecture portion or the worksheet portion of the class,
+  you are missing extremely integral opportunities to deepen your learning and understanding of course content.
+  It is palpable enough to be easily visible in your quiz/exam performances, and it \textit{will}
+  put you in danger of failing this class. 
+
+  Helping y'all understand math is one of the biggest sources of joy in my life; 
+  I cannot help you understand course content if you and I never interact due to leaving early.
+
+  I'm not your parent or your warden so it's not my place to \textit{force} you to do anything,
+  but I am your instructor and as such can tell you from my past teaching experience
+  that those who engage with the course in the modalities I offer are the ones who succeed -
+  those who do not are the ones who \textbf{do not succeed}.
+\end{frame}
+
+\begin{frame}
+  \begin{figure}[H]
+    \centering
+    \includegraphics[height=0.9\textheight]{get_off_your_soap_box_1_reg.jpg}
+    \caption{Me on my soap box}
+  \end{figure}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Quiz Time}
+
+  Let's get into neat rows, spread out, and slay this quiz!
+\end{frame}
+
+\section{Optimization Recap}
+\begin{frame}
+  \frametitle{Optimization Recap I}
+
+  \vfill 
+  We've been discussing how to \textit{optimize} functions: \pause
+  ie how to use information about the first and second derivatives of 
+  a function $f(x)$ to determine which inputs $x_0$ make
+  the value $f(x_0)$ as \textit{big} or as \textit{small} as they could possibly be. \pause
+
+  First Derivative Test: \pause 
+
+  \vfill
+  Second Derivative Test: \pause
+
+  \vfill
+\end{frame}
+
+\begin{frame}
+  \frametitle{Optimization Recap II}
+  If we want \textit{global} extrema instead of local extrema we can either: \pause
+
+  \begin{enumerate}
+    \item Restrict ourself to a \textit{closed} interval $[a,b]$ \pause
+      we then just need to compute critical values and values at the endpoints $f(a), f(b)$ and compare them. \pause
+
+    \item Treat $\mathbb{R}$ as ``$[-\infty, \infty]$" and ``do the above process" where we abuse notation and write $f(-\infty) = \lim\limits_{x \rightarrow -\infty} f(x)$ and $f(\infty) = \lim\limits_{x \rightarrow \infty} f(x)$. \pause Computing these limits often makes this process substantially harder than just restricting the domain.
+  \end{enumerate}
+\end{frame}
+
+\section{Applied Optimization}
+
+\begin{frame}
+  \frametitle{Applying Optimization}
+
+  If one wants to apply the above process to real world problems, \pause
+  we follow a similar procedure to related rates. \pause 
+  As we read through the problem we need to identify: \pause
+
+  \begin{enumerate}
+    \item The important quantities that are changing \pause
+    \item How they relate to each other (e.g. which is a function of the other) \pause 
+    \item To which bounds are we restricting the independent variable, or whether we are optimizing over the function's entire domain \pause
+    \item Whether we want to find local/global extrema and whether we want those extrema to be minima/maxima \pause
+  \end{enumerate}
+
+  These will not always be explicitly given (just like IRL)
+  and as such it's always helpful to sketch out a crude drawing/diagram of the situation and label it as we read the problem. \pause
+
+  Once we've completed the above steps we can successfully rephrase
+  the problem as an optimization problem we can use our previous methods to solve.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Applied Optimization Examples I}
+  \begin{minipage}{0.5\textwidth}
+    Suppose you work for a company that produces tungsten cubes.
+    The cost to produce a tungsten cube is modeled by the function
+    \begin{equation*}
+      C(\ell) = \dfrac{\ell^2-2\ell+4}{\ell}
+    \end{equation*}
+    where $\ell$ is the sidelength of the cube in meters
+    and $C(\ell)$ is the cose in dollars.
+    What should the dimensions of the produced cubes be if the company wants to minimize the cost to produce the cubes?
+  \end{minipage}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Applied Optimization Examples II}
+  \begin{minipage}{0.5\textwidth}
+    In addition to knowing that the cost to produce the cubes is
+    given by
+    \begin{equation*}
+      C(\ell) = \dfrac{\ell^2 - 2\ell+4}{\ell}
+    \end{equation*}
+    suppose the company also modeled the expected price 
+    at which clients would buy the cubes as 
+    \begin{equation*}
+      P(V) = \dfrac{20V}{V+10}
+    \end{equation*}
+    where $V$ is the volume of the cube in cubic meters
+    and $P$ is the expected price in dollars.
+    What should the dimensions now be in order to maximize profit?
+  \end{minipage}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Applied Optimization Examples III}
+  \begin{minipage}{0.5\textwidth}
+    Fermat's Principle of Least Time states that 
+    the path a particle of light takes from one point in 
+    space to another is always the one that minimizes total travel time.
+    Suppose that two different materials are flat up against eachother,
+    where the speed of light in the top material is $v_T$ and the speed in the bottom material is $v_B$. Let $\theta_T$ be the angle of incidence
+    of the light particle at the top of the boundary, and let $\theta_B$ be the angle of incidence at the bottom of the boundary.
+
+    Derive Snell's Law:
+    \begin{equation}
+      \dfrac{v_T}{v_B} = \dfrac{\sin(\theta_T)}{\sin(\theta_B)}
+    \end{equation}
+  \end{minipage}
+\end{frame}
+
+\section{Constrained Optimization}
+
+\begin{frame}
+  \frametitle{What about more than one parameter?}
+
+  This works great for problems that really only have one
+  kind of parameter that can change. However, in the real world
+  objects/phenomena often have way more properties than just one.
+  Think: rectangles with length AND width, cylinders with radius AND height, etc. etc.
+
+  In real world examples there are also often \textit{constraints}
+  placed upon optimization type problems. \pause
+  Think: requirement for a fence to \textit{encase} enough land, money spent needing to be less than an allocated budget, a combination of resources needing to be at most some maximum capacity for resources etc. etc.
+
+  While these general types of problems are most consistently 
+  solved via methods from Calculus III,
+  for a large class of these we can \textit{use constraints to reduce the number of independent parameters to just one!}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Constrained Optimization Examples I}
+  \begin{minipage}{0.5\textwidth}
+    Suppose you bought 100 meters of fencing,
+    and want to construct a rectangularly shaped fence with the largest possible area.
+    What should the dimensions of such a fence be?
+  \end{minipage}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Constrained Optimization Examples II}
+  \begin{minipage}{0.5\textwidth}
+    Suppose a company has one million dollars they 
+    want to allocate to a marketing project and a R\&D project.
+    They predict that the expected return on investment $P$
+    in dollars depends on the amount they spend on the marketing project $M$
+    and on the R\&D project $R$ (both in dollars) by the following formula:
+    \begin{equation*}
+      P(M, R) = 36R^2 + 4M^2 - R - M.
+    \end{equation*}
+    How much should they allocate to each project to get the greatest return on investment?
+  \end{minipage}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Constrained Optimization Examples III}
+  \begin{minipage}{0.5\textwidth}
+    Suppose you're working for Cola-Coka
+    and you're in charge of designing their next can.
+    It should be in the shape of a cylinder
+    and should be able to hold at least 400 cubic centimeters of liquid.
+    What shape should the can be to minimize the amount of material required to construct the surface of the can?
+  \end{minipage}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Commonalities?}
+
+  What were some common methods used in solving these problems we can formalize into a procedure to attack these? \pause
+
+  \begin{itemize}
+    \item Drawing pictures when applicable is essential! \pause
+    \item New thing to recognize from problem statement when compared to normal applied optimization: \pause we need to translate the sentence describing a constraint to an implicit relationship between our variables. \pause
+    \item While in principle you can often solve for either variable, \pause oftentimes there are variables that are more ``convenient" to solve for (ones appearing as just linear terms, ones that can be solved for without roots, etc.) \pause
+    \item You can either expand functions \textit{OR} apply chain rule to get first derivative information quickly.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Worksheet Time}
+  Let's get into groups and work on the worksheet!
+\end{frame}
+
+\begin{frame}
+  \frametitle{End of Class}
+
+  That's all folks!
+\end{frame}
+\end{document}

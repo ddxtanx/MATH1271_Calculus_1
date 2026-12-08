@@ -53,9 +53,12 @@ for lecture_file in lecture_files:
     subfile_string.append(f"\\title{{{lecture_title}}}")
     subfile_string.append(f"\\input{{{body_filename}}}")
 for multimedia_file in multimedia_files:
-    os.link(
-        multimedia_file, os.path.join(os.getcwd(), os.path.basename(multimedia_file))
-    )
+    try:
+        os.link(
+            multimedia_file, os.path.join(os.getcwd(), os.path.basename(multimedia_file))
+        )
+    except :
+        pass
 
 
 subfile_string = "\n".join(subfile_string)
@@ -72,4 +75,7 @@ for lecture_file in lecture_files:
     os.remove(standalone_filename)
 
 for multimedia_file in multimedia_files:
-    os.remove(os.path.join(os.getcwd(), os.path.basename(multimedia_file)))
+    try:
+        os.remove(os.path.join(os.getcwd(), os.path.basename(multimedia_file)))
+    except:
+        pass

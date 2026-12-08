@@ -1,0 +1,352 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% % Lines starting with % are comments, which are ignored.
+% % This is a handy way of indicating the date and version of
+% % your document, to wit:
+% %
+% % LaTeX sample file
+% % Modified March, 2002
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{../../tag-template.tex}
+\documentclass{ltx-talk}
+\input{../lecture-macros.tex}
+% % Title and author(s)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\title{Lecture 21 - Integral Functions and the Second Fundamental Theorem of Calculus}
+\author{Garrett Credi}
+\date{11/24/2026}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %
+% % The next command allows your in import encapsulated
+% % postscript files, .epsf or .eps files, which
+% % contain vector graphic image data.
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %   The first thanks indicates your affiliation
+% %
+% %  Just the name here.
+% %
+% % Your mailing address goes at the end.
+% %
+% % \thanks is also how you indicate grant support
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% $ The next command ensures the margins are 1 inch on
+% % all sides.
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\begin{frame}
+  \maketitle
+\end{frame}
+
+\begin{frame}
+  \frametitle{Announcements}
+
+  Student Ratings of Teaching (SRTs) are available now to complete in Canvas! 
+  They'll be available until the day before our final,
+  i.e. until Dec 16th 2026 at 11:59PM.
+
+  SRTs have helped me improve my teaching semester after semester
+  (and feedback from my summer teaching is part of the reason for quizzes having at max 1 question/5 mins)
+  and I would greatly appreciate it if you could fill it out :) \pause
+
+  Exam 3 review materials will be out hopefully by EoD today, once I receive them I'll send em out!
+\end{frame}
+
+\begin{frame}
+  \frametitle{Quiz Time}
+
+  Let's get into neat rows, spread out, and slay this quiz!
+\end{frame}
+
+\begin{frame}
+  \frametitle{Last Class}
+
+  Last class we proved \textit{the First Fundamental Theorem of Calculus}: \pause
+  \begin{equation}
+    \int\limits_a^b f'(x) \, dx = f(b) - f(a).
+  \end{equation} \pause
+  
+  Summed up into a slogan:
+  \begin{alertblock}{}
+    Every antiderivative of $f(x)$ is an integral function of $f(x)$.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Integral Functions}
+  What is an integral function? \pause
+
+  \begin{block}{Integral Function}
+    \index{integral function}\index{function!integral function corresponding to}\index{definite integral!integral function}
+    For a function $f(x)$ which is integrable on $[a,b]$, \pause
+    and a constant $a \leq x_0 \leq b$ (which we want to think of as a ``starting time") \pause
+    we can construct the integral function of $f(x)$ starting at $x_0$ which is a function with domain $[a,b]$,
+    and is defined by:
+    \begin{equation}
+      x \mapsto \int_{x_0}^x f(t) \, dt.
+    \end{equation}
+  \end{block} \pause
+
+  Restating FTC1 in this language, \pause given an antiderivative of $f(x)$ called $F(x)$, we see that
+  \begin{equation}
+    F(x) - F(x_0) = \int_{x_0}^x f(t) \, dt
+  \end{equation}
+  is an integral function.
+\end{frame}
+
+\begin{frame}
+  \frametitle{FTC 2 I}
+  Can we go the other way around? \pause
+  Is every integral function of $f(x)$ an antiderivative of $f(x)$?
+  E.g. if $F(x) = \int\limits_{x_0}^x f(t) \, dt$, do we have an equality:
+  \begin{equation}
+    F'(x) = f(x)?
+  \end{equation} \pause
+
+  Since we spent so much time making our definition of the
+  definite integral perfect, we better had!
+\end{frame}
+
+\begin{frame}
+  \frametitle{FTC 2 II}
+  \begin{equation}
+    F(x) = \int\limits_{x_0}^x f(t) \, dt.
+  \end{equation}
+
+  Let's just compute $F'(x)$ from the defn. of the derivative! \pause
+
+  \begin{align}
+    F'(x) &= \lim\limits_{h \rightarrow 0} \dfrac{F(x + h) - F(x)}{h} \\ \pause
+          &= \lim\limits_{h \rightarrow 0} \dfrac{\int\limits_{x_0}^{x + h} f(t) \, dt - \int\limits_{x_0}^{x} f(t) \, dt}{h} \\ \pause
+          &= \lim\limits_{h \rightarrow 0} \dfrac{\int\limits_x^{x+h} f(t) \, dt}{h} \\ \pause
+          &= \lim\limits_{h \rightarrow 0} \dfrac{\lim\limits_{N \rightarrow \infty} \sum\limits_{i = 1}^N f(x + \frac{h i}{N}) \cdot \frac{h}{N}}{h}
+  \end{align}
+\end{frame}
+\begin{frame}
+  \frametitle{FTC 2 III}
+  \begin{align}
+    F'(x) &= \lim\limits_{h \rightarrow 0} \dfrac{\lim\limits_{N \rightarrow \infty} \sum\limits_{i = 1}^N f(x + \frac{hi}{N}) \cdot \frac{h}{N}}{h} \\ \pause
+          &\approx \lim\limits_{h \rightarrow 0} \dfrac{\lim\limits_{N \rightarrow \infty} \sum\limits_{i = 1}^N f(x) \cdot \frac{h}{N}}{h} \\ \pause
+          &= \lim\limits_{h \rightarrow 0} \dfrac{\lim\limits_{N \rightarrow \infty} N \cdot f(x) \cdot \frac{h}{N}}{h} \\ \pause
+          &= f(x)
+  \end{align} \pause
+
+  Note:
+  \begin{itemize}
+    \item In order to make the approximation $f(x + \frac{hi}{N}) \approx f(x)$ we needed $f(x)$ to be \pause \textit{continuous} \pause
+    \item As we take $N \rightarrow \infty$ and $h \rightarrow 0$, the approximation becomes an equality, ask me if you're interested in how :) \pause
+    \item There's also an alternative proof that uses a \textit{mean value theorem for integrals} which we can also talk about if you're interested :)
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{FTC 2 IV}
+  This gives us: 
+  \begin{alertblock}{The Second Fundamental Theorem of Calculus}
+    \index{Second Fundamental Theorem of Calculus}\index{Fundamental Theorems of Calculus!Second}\index{integral function!is antiderivative}
+    If $f(x)$ is defined on $[a,b]$ and continuous on $(a,b)$ then, with $F(x)$
+    any integral function of $f(x)$, we have that:
+    \begin{equation}
+      F'(x) = f(x).
+    \end{equation}
+  \end{alertblock} \pause
+
+  Combining FTC 1 with FTC 2, we have that:
+  \begin{alertblock}
+    {Integral Functions and Antiderivatives Are The Same}\index{antiderivatives!are integral functions}
+    For a function $f(x)$ defined on $[a,b]$ and continuous on $(a,b)$,
+    another function $F(x)$ is an integral function of $f(x)$ if and only if it's an antiderivative function of $f(x)$. \pause
+
+    In English, \pause antiderivatives are the exact same thing as integral functions for continuous functions $f(x)$.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Applying FTC 2: Differentiating Integrals I}
+  One classic, albeit minorly contrived, application of FTC 2
+  is in the calculation of seemingly impossible derivatives.  \pause
+
+  E.g. let $\xi(x) = \int_{\sin(x)}^{x^3} e^{-t^2} \, dt$.
+  \pause
+
+  From our discussion last lecture, there \textbf{is no simple formula for $\xi(x)$}! However, I claim we \textit{can} compute $\xi'(x)$ anyways! How? \pause
+
+  \begin{align}
+    \xi'(x) &= \left(\int\limits_{\sin(x)}^{x^3} e^{-t^2} \, dt\right)' \\ \pause
+          &= \left(\int\limits_{x_0}^{x^3} e^{-t^2} \, dt - \int\limits_0^{\sin(x)} e^{-t^2} \, dt\right)' \\ \pause
+          &= \left(\int\limits_{x_0}^{x^3} e^{-t^2} \, dt \right)' - \left(\int\limits_{x_0}^{\sin(x)} e^{-t^2} \, dt \right)'
+  \end{align}
+\end{frame}
+\begin{frame}
+  \frametitle{Applying FTC 2: Differentiating Integrals II}
+  \begin{align}
+    \xi'(x) &= \left(\int\limits_{x_0}^{x^3} e^{-t^2} \, dt\right)' - \left(\int\limits_{x_0}^{\sin(x)} e^{-t^2} \, dt\right)' \\ \pause
+            &= (F_1(x^3))' - (F_2(\sin(x)))' \quad \text{where } F_1, F_2 \text{are antiderivatives of }e^{-x^2} \\ \pause
+            &= 3x^2 F_1'(x^3) - \cos(x)F_2'(\sin(x)) \\ \pause
+            &= 3x^2 e^{-(x^3)^2} - \cos(x) e^{-(\sin(x))^2} \\ \pause
+            &= 3x^2 e^{-x^6} - \cos(x)e^{-\sin^2(x)}
+  \end{align} \pause
+
+  In fact, one can slickly compact this computation up. \pause
+  By FTC 2 we have to have an antiderivative $\Xi(x)$ of $e^{-x^2}$
+  so that by FTC 1
+  \begin{equation}
+    \xi(x) = \Xi(x^3) - \Xi(\sin(x))
+  \end{equation} \pause
+  which we can instantly differentiate.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Applying FTC 2: Antiderivatives are Integral Functions}
+  In other words, 
+  FTC 2 proves that there must \textit{at least exist} an antiderivative of any continuous function, \pause
+  while FTC 1 proves that \textit{you can use such an antiderivative to compute any definite integral expression.} \pause
+
+  We can also make precise what we mean by ``antiderivatives and integral functions are the same". \pause
+  By FTC 2, we know that integral functions are literally antiderivatives, \pause
+  are antiderivatives literally integral functions? \pause
+  Yes, up to a constant since:
+  \begin{equation}
+    (F(x) - \int_{x_0}^x f(t) \, dt)' \pause = F'(x) - (\int_{x_0}^x f(t) \, dt)' \pause = f(x) - f(x) = 0
+  \end{equation}
+  so $F(x) - \int_{x_0}^x f(t) \, dt$ is a constant.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Tangent on $+C$}
+  In fact, 
+  \begin{alertblock}{Antiderivatives Differ by a Constant}\index{antiderivatives!differ by a constant}
+    If $F_1(x)$ and $F_2(x)$ are two antiderivatives of $f(x)$, 
+    then there is some constant $C \in \RR$ so that $F_1(x) = F_2(x) + C$.
+  \end{alertblock} \pause
+
+  E.g. all of $x^2, x^2 + \pi, x^2 - 1000000$ are antiderivatives of $2x$.
+  \begin{block}{Constant of Integration}\index{constant of integration}
+    For a function $f(x)$ and a \textit{specific} antiderivative of it $F(x)$,
+    we denote by
+    \begin{equation}
+      F(x) + C = \{F(x) + c \mid c \in \RR\}
+    \end{equation}
+    the set of all antiderivatives of $f(x)$. We call the $C$ in that expression
+    ``the" constant of integration.
+  \end{block}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Tangent on Indefinite Integration}
+  A term you might hear is ``indefinite integration" or ``the indefinite integral."
+
+  \begin{block}{Indefinite Integral}\index{indefinite integral}\index{antiderivative!indefinite integral}
+    By ``the indefinite integral of $f(x)$" we mean the set of 
+    all antiderivatives of $f(x)$. From the previous slide,
+    given any specific antiderivative of $f(x)$, $F(x)$,
+    the indefinite integral of $f(x)$ is then
+    \begin{equation}
+      \int f(x) \, dx = F(x) + C.
+    \end{equation}
+  \end{block}
+
+  I'm not a huge fan of this notation, but others are and expect you to know it. *shrug*
+\end{frame}
+
+\begin{frame}
+  \frametitle{Applying FTC 2: Initial Value Problems I}
+  Thus given a (continuous) function $f(x)$, in order to uniquely specify
+  an antiderivative $F(x)$, we also need to specify \pause exactly one value of the antiderivative $F(x_0) = y_0$. This is called an \textit{initial value}\index{initial value}\index{antiderivative!initial value}. \pause
+
+  E.g. say we want an antiderivative of $f(x) = x^3 - 2x^2 + 1$ so that $F(1) = 0$? \pause
+
+  Our strategy will be to:
+  \begin{enumerate}
+    \item Use FTC 2 to construct at least one example of an antiderivative \pause
+    \item Choose the right constant of integration $C$ to satisfy the initial value constraint.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Applying FTC 2: Initial Value Problems II}
+  Step 1) Construct an antiderivative with FTC 2. \pause
+
+  \begin{align}
+    \int\limits_0^x f(t) \, dt &= \int\limits_0^x (t^3 - 2t^2 + 1) \, dt \\ \pause
+                               &= \int\limits_0^x t^3 \, dt + \int\limits_0^x -2t^2 \, dt + \int\limits_0^x 1 \, dt \\ \pause
+                               &= \left(\dfrac{t^4}{4} - \dfrac{2t^3}{3} + t\right)\vert_{t = 0}^{t = x} \\ \pause
+                               &= \dfrac{x^4}{4} - \dfrac{2x^3}{3} + x. 
+  \end{align} \pause
+
+  Thus any antiderivative is of the form
+  \begin{equation}
+    F(x) = \dfrac{x^4}{4} - \dfrac{2x^3}{3} + x + C.
+  \end{equation}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Applying FTC 2: Initial Value Problems III}
+  \begin{equation}
+    F(x) = \dfrac{x^4}{4} - \dfrac{2x^3}{3} + x + C.
+  \end{equation}
+
+  How can we enforce $F(1) = 0$? \pause
+
+  \begin{align}
+    0 &= F(1) \\ \pause
+      &= \dfrac{1^4}{4} - \dfrac{2 \cdot 1^3}{3} + 1 + C \\ \pause
+      &= \dfrac{5}{4} - \dfrac{2}{3} + C \\ \pause
+      &= \dfrac{7}{12} + C \\ \pause
+    C &= -\dfrac{7}{12}
+  \end{align} \pause
+
+  And thus our antiderivative $F(x)$ with $F(1) = 0$ is:
+  \begin{equation}
+    \dfrac{x^4}{4} - \dfrac{2x^3}{3} + x - \dfrac{7}{12}.
+  \end{equation}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Applying FTC 2: Graph Reconstruction I}
+  \vspace{\stretch{1}}
+  Exercise: if $F(x)$ is an antiderivative of $f(x)$ with $F(x_0) = y_0$,
+  then $F(x) = \int\limits_{x_0}^x f(t) \, dt + y_0$. \pause
+
+  We can also use FTC 2 to get \textit{amazingly fine control}
+  over ``undoing" the derivative graph process we did week 3/4. \pause
+
+  Recall that given a graph of a function $f(x)$, we could 
+  draw an approximately accurate graph of its derivative $f'(x)$.
+
+  \vspace{\stretch{2}}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Applying FTC 2: Graph Reconstruction II}
+  We can use FTC 1 \& 2 to go the opposite direction, \pause
+  to take a graph of $f'(x)$ and construct a graph of $f(x)$ \pause
+  and (equivalently) to take a graph of $f(x)$ and construct a graph
+  of an integral function $\int_{x_0}^x f(t) \, dt + C$! \pause
+
+  \begin{minipage}{0.49\textwidth}
+
+  \end{minipage}%
+  \begin{minipage}{0.49\textwidth}
+      For both cases, we need an initial value: either $f(x_0) = y_0$ or the value $C$. 
+
+      Given that, $f(0) = 1$ (equivalently $x_0 = 0$, $C = 1$), what does that tell us about the graph of $f(x)/\int_{x_0}^x f(t) \, dt + C$? \pause
+
+      Can we use the graph of $f'(x)/f(t)$ to compute any more points on the graph of $f(x)/\int_{x_0}^x f(t) \, dt$? \pause Yes! FTC 1! \pause
+
+      Then we fill in increasingness/concavity based on \pause the sign/derivative (resp.) of $f'(x)/f(t)$!
+  \end{minipage}
+  \vfill
+\end{frame}
+
+\begin{frame}
+  \frametitle{Worksheet Time!}
+
+  Let's get into groups and work on the worksheet!
+\end{frame}
+
+\end{document}

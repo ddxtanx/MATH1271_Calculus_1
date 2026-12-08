@@ -1,0 +1,402 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% % Lines starting with % are comments, which are ignored.
+% % This is a handy way of indicating the date and version of
+% % your document, to wit:
+% %
+% % LaTeX sample file
+% % Modified March, 2002
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{../../tag-template.tex}
+\documentclass{ltx-talk}
+\input{../lecture-macros.tex}
+% % Title and author(s)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\title{Lecture 20 - The First Fundamental Theorem of Calculus}
+\author{Garrett Credi}
+\date{11/19/2026}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %
+% % The next command allows your in import encapsulated
+% % postscript files, .epsf or .eps files, which
+% % contain vector graphic image data.
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %   The first thanks indicates your affiliation
+% %
+% %  Just the name here.
+% %
+% % Your mailing address goes at the end.
+% %
+% % \thanks is also how you indicate grant support
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% $ The next command ensures the margins are 1 inch on
+% % all sides.
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\begin{frame}
+  \maketitle
+\end{frame}
+
+\begin{frame}
+  \frametitle{Quiz Time!}
+
+  Let's spread out, get into neat rows, and slay this quiz!
+\end{frame}
+
+\begin{frame}
+  \frametitle{The Road So Far}
+
+  Recall that we constructed the \textit{definite integral}:
+  \begin{equation}
+    \int\limits_a^b f(x) \, dx := \lim_{\Delta t \rightarrow 0} \sum\limits_{i = 1}^N f(t_i^*) \Delta t_i
+  \end{equation}
+  where $t_i^*$ was a partition of $[a,b]$ into $N$ parts. \pause
+
+  This came from a desire to determine \textit{displacement} functions $s(t) - s(t_0)$ from a given \textit{velocity} function $v(t)$. \pause
+
+  Key to this was the assumption that $v(t)$ was continuous, \pause
+  which allowed us to do a whole bunch of constant value approximations, \pause
+  giving us Riemann Sums and then the above defn.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Integrability I}
+  Again, to mimic our discussion of the derivative, let's do a slight detour
+  into discussing what the ``nice" functions are in the eyes of definite integrals.
+
+  \begin{block}{Integrability on an interval}\index{function!integrability}\index{definite integral!integrability}\index{integrability}
+    Given a function $f(x)$ that is defined on some interval $[a,b]$,
+    we say that $f(x)$ is \textit{integrable on } $[a,b]$ if \pause
+    the definite integral 
+    \begin{equation}
+      \int\limits_a^b f(x) \, dx := \lim\limits_{\Delta t \rightarrow 0} \sum\limits_{i = 1}^N f(t_i^*) \Delta t_i
+    \end{equation}
+    exists.
+  \end{block}
+
+  Because of it's definition as a limit, this means that \pause
+  definite integrals of integrable functions can be computed
+  by choosing \textit{any nice/convenient} limit of Riemann Sums.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Integrability II}
+
+  Recall that when we computed displacement from a nonconstant
+  velocity function, \pause 
+  continuity allowed us to treat is as constant on some small interval
+  to show that the Riemann sums actually converged to the right thing. \pause
+
+  For exactly this reason, we have the following \textit{SUPER} powerful result:
+
+  \begin{alertblock}{Continuous Functions are Integrable}
+    If $f(x)$ is defined on $[a,b]$ and continuous on $(a,b)$,
+    then $f(x)$ is integrable on $[a,b]$.
+  \end{alertblock} \pause
+
+  Furthermore, since integrals at a point are zero $\int\limits_a^a f(x) \, dx$, we can always ignore bad behavior at any number of isolated ``bad points": \pause
+
+  \begin{alertblock}{Almost Continuous Functions are Integrable}
+    If $f(x)$ is defined on $[a,b]$ and continuous on that same interval \textit{except possibly at a finite number of points}, then $f(x)$ is integrable on $[a,b]$.
+  \end{alertblock} 
+\end{frame}
+
+\begin{frame}
+  \frametitle{Integrability III}
+
+  This means that basically every function we've ever seen in class is integrable, \pause and so we can compute definite integrals by whatever Riemann sum is most convenient. \pause
+
+  E.g. the definite integral $\int\limits_0^x (t + t^2) \, dt$ \pause
+
+  \begin{align}
+    \int\limits_0^x (t + t^2) \, dt &= \lim\limits_{\Delta t \rightarrow 0} \sum\limits_{i = 1}^N (t_i^* + (t_i^*)^2)\Delta t_i \\ \pause
+                                    &= \lim\limits_{N \rightarrow \infty} \sum\limits_{i = 1}^N \left(\dfrac{x}{N} i + (\dfrac{x}{N} i)^2\right) \cdot \dfrac{x}{N} \\ \pause
+                                    &= x^2 \cdot \left(\lim\limits_{N \rightarrow \infty} \dfrac{1}{N^2} \sum\limits_{i = 1}^N i\right) + x^3 \cdot \left(\lim\limits_{N \rightarrow \infty} \dfrac{1}{N^3} \sum\limits_{i = 1}^N i^2\right) \\ \pause
+                                    &= x^2 \cdot \left(\lim\limits_{N \rightarrow \infty} \dfrac{1}{N^2} \cdot \dfrac{N(N+1)}{2}\right) + x^3 \cdot \left(\lim\limits_{N \rightarrow \infty} \dfrac{1}{N^3} \cdot \dfrac{N(N+1)(2N+1)}{6}\right) \\ \pause
+                                    &= \dfrac{x^2}{2} + \dfrac{x^3}{3} \pause
+  \end{align}
+
+  Gross!!
+\end{frame}
+
+\begin{frame}
+  \frametitle{Towards FTC 1 I}
+  \begin{equation}
+    \int\limits_0^x (t + t^2) \, dt = \dfrac{x^2}{2} + \dfrac{x^3}{3}
+  \end{equation} \pause
+
+  Note that the function we get out at the end, $F(x) = \dfrac{x^2}{2} + \dfrac{x^3}{3}$ has the property that $F'(t) = t + t^2$ which was our integrand. \pause
+
+  Similarly, from Tuesday we computed that:
+  \begin{equation}
+    \int\limits_{x_0}^{x_1} \left(mx + b\right) \, dx = \left(\dfrac{m}{2}x_1^2 + bx_1\right) - \left(\dfrac{m}{2}x_0^2 + bx_0\right)
+  \end{equation}
+  where, again, if $F(x) = \dfrac{m}{2}x^2 + bx$, we have that $F'(x) = mx + b$ is our integrand.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Towards FTC 1 II}
+  Does this hold more generally? E.g. is
+  \begin{equation}
+    \int\limits_a^b F'(x) \, dx = F(b) - F(a)?
+  \end{equation} \pause
+
+  Note that in the case that $F(t)$ represents a position function,
+  this is how we actually constructed the definite integral,
+  so if we did things right this should be a piece of cake to show. \pause
+
+  In fact, because of how nicely we've set things up, we actually get a \textit{HUGE} payout of two (seemingly) abstract things we've done in class that may have seemed mysterious. \pause
+
+  We can use integrability to \pause choose a clever partition \pause
+  where the corresponding Riemann sums will simplify instantly \pause
+  because of the Mean Value Theorem!
+\end{frame}
+
+\begin{frame}
+  \frametitle{Towards FTC 1 III}
+  Recall the mean value theorem:
+  \begin{alertblock}{Mean Value Theorem}
+    If $f(x)$ is defined on $[a,b]$ and continuously differentiable on $(a,b)$, then there is always some point $a < x_0 < b$ so that
+    \begin{equation}
+      f'(x_0) = \dfrac{f(b) - f(a)}{b - a}.
+    \end{equation}
+  \end{alertblock} \pause
+
+  And if $f(x)$ is continuously differentiable, then $f'(x)$ is \pause \textit{continuous}, so it's integrable and we can compute definite integrals much more easily.
+\end{frame}
+
+\begin{frame}
+  \frametitle{FTC 1 I}
+  Our goal is now to show the following result:
+  \begin{alertblock}{The First Fundamental Theorem of Calculus}\index{First Fundamental Theorem of Calculus}\index{Fundamental Theorems of Calculus!First}\index{definite integral!of a derivative}
+    Let $f(x)$ be defined on $[a,b]$ and continuously differentiable on $(a,b)$ (or even weaker, ask me if interested), \pause then we have that:
+    \begin{equation}
+      \int\limits_a^b f'(x) \, dx = f(b) - f(a).
+    \end{equation}
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}
+  \frametitle{FTC 1 II}
+  Let's analyze this situation graphically first:
+
+  \begin{center}
+    \begin{tikzpicture}
+      \fill (-4, 0) circle (2pt) node[above] {$a$};
+      \fill (4, 0) circle (2pt) node[above] {$b$};
+      \draw (-4, 0) -- (4, 0);
+      \pause
+      \foreach \x [count=\i] in {-3.5, -3, ..., 4.5} {
+        \draw (\x, 0.05) -- (\x, -0.05);
+      }
+      \node[above, font=\tiny] at (-3.5, 0) {$a + \frac{b-a}{N}$};
+      \node[below, font=\tiny] at (-3, 0) {$a + 2 \cdot \frac{b-a}{N}$};
+      \node[above, font=\tiny] at (-2.5, 0) {$\ldots$};
+      \node[below, font=\tiny] at (3.5, 0) {$a + (N - 1) \frac{b-a}{N}$};
+      \pause
+      \foreach \x [count=\i, evaluate=\x as \y using \x + 0.25 + 0.125*sin((0.37*\x * \x + 1.56 * \x) r)] in {-4, -3.5, ..., 3.5} {
+        \fill (\y, 0) circle (1pt) node[above, font=\tiny] {$t_{\i}^*$};
+      }
+    \end{tikzpicture}
+  \end{center}
+  where $t_i^*$ is the point guaranteed by the MVT to have the property that:
+  \begin{equation}
+    f'(t_i^*) = \dfrac{f\left(a + i \cdot \dfrac{b - a}{N}\right) - f\left(a + (i-1) \cdot \dfrac{b - a}{N}\right)}{\frac{b - a}{N}}
+  \end{equation} \pause
+
+  Why? Because 
+  a) this let's us introduct $f$ itself into the equation and 
+  b) the denominator is almost exactly equal to each of the $\Delta t_i$ quantities.
+\end{frame}
+
+\begin{frame}
+  \frametitle{FTC 1 III}
+  We can then compute the Riemann Sum corresponding to this partition:
+  \pause
+  \begin{align}
+    \sum\limits_{i = 1}^N f'(t_i^*) \Delta t_i &= \pause \sum\limits_{i = 1}^N \dfrac{f\left(a + i \cdot \frac{b - a}{N}\right) - f\left(a + (i-1) \cdot \frac{b - a}{N}\right)}{\frac{b - a}{N}} \\ \pause
+                                               &\approx \sum\limits_{i = 1}^N \dfrac{f\left(a + i \cdot \frac{b - a}{N}\right) - f\left(a + (i - 1) \cdot \frac{b - a}{N}\right)}{\frac{b - a}{N}} \cdot \dfrac{b - a}{N} \\ \pause
+                                               &= \sum\limits_{i = 1}^N \left(f\left(a + i \cdot \frac{b - a}{N}\right) - f\left(a + (i - 1) \cdot \frac{b - a}{N}\right)\right) \\ \pause
+                                               &= f(b) - f\left(a + \dfrac{b - a}{N}\right)
+  \end{align} \pause
+  So that:
+  \begin{equation}
+    \int\limits_a^b f'(x) \, dx = \lim\limits_{N \rightarrow \infty} \sum\limits_{i = 1}^N f'(t_i^*)\Delta t_i = \lim\limits_{N \rightarrow \infty} (f(b) - f(a + \frac{b - a}{N})) = f(b) - f(a)
+  \end{equation}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Applying FTC 1 I}
+  Why do we care? \pause
+
+  This allows us to take a shortcut any time we want to compute a definite integral! \pause
+
+  \begin{alertblock}{Definite Integrals via Antiderivatives}\index{First Fundamental Theorem of Calculus!computation corollary}\index{definite integrals!via antiderivatives}
+    Suppose $f(x)$ is defined on $[a,b]$ and continuous (except possibly at finitely many points). Suppose we also have a function $F(x)$ so that $F'(x) = f(x)$. \pause Then
+    \begin{equation}
+      \int\limits_a^b f(x) \, dx = \int\limits_a^b F'(x) \, dx = F(b) - F(a)
+    \end{equation}
+  \end{alertblock} \pause
+
+  Thus to compute definite integrals we need only compute antiderivatives!
+\end{frame}
+
+\begin{frame}
+  \frametitle{Applying FTC 1 II}
+  \begin{block}{Antiderivative}\index{antiderivative}\index{function!antiderivative}
+    Suppose that $f(x)$ is defined on $[a,b]$ and continuous (except possibly at finitely many points). We say a function $F(x)$ defined on $[a,b]$ and differentiable on $(a,b)$ is an \textit{antiderivative}
+    of $f(x)$ if \pause
+    \begin{equation}
+      F'(x) = f(x)
+    \end{equation}
+  \end{block} \pause
+
+  We will now shift our focus almost entirely from computing definite integrals
+  to instead determining how to compute antiderivatives.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Applying FTC 1 III}
+  Let's compute some stuff now! \pause
+
+  E.g. $\int\limits_0^x t^n \, dt$. \pause
+
+  We have $f(t) = t^n$ and want an antiderivative $F(t)$ so that $F'(t) = t^n$. \pause
+
+  \begin{enumerate}
+    \item What kinds of functions have derivatives that are polynomials? \pause
+    \item What kinds of polynomials have derivatives that are polynomial of degree $n$? \pause
+    \item If $F(t) = c \cdot t^{n + 1} + C_0$, and $F'(t) = t^n$? 
+  \end{enumerate} \pause
+
+  \begin{alertblock}{Integral/Antiderivative Power Rule}\index{antiderivative!power rule}\index{definite integral!of polynomials}
+    If $n \neq -1$, every antiderivative to $f(x) = x^n$ is of the form
+    \begin{equation}
+      F(x) = \dfrac{1}{n + 1} x^{n + 1} + C
+    \end{equation}
+    where $C$ is some constant.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Applying FTC 1 IV}
+  We can then compute:
+  \begin{align}
+    \int_0^x t^n \, dt &= F(x) - F(0) \\ \pause
+                       &= \dfrac{1}{n + 1}x^{n + 1} + C - (0 + C) \\ 
+                       &= \dfrac{1}{n + 1}x^{n + 1}
+  \end{align} \pause
+
+  We can also vastly simplify the work we did on Tuesday for the integral of linear functions. \pause
+
+  If $f(x) = mx + b$, then an antiderivative for $f(x)$ could be $F(x) = \pause \dfrac{m}{2} x^2 + bx$. \pause
+
+  Then:
+  \begin{align}
+    \int\limits_{x_0}^{x_1} (mx + b) \, dx &= F(x_1) - F(x_0) \\
+                                           &= (\frac{m}{2}x_1^2 + bx_1) - (\frac{m}{2} x_0^2 + bx_0).
+  \end{align}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Applying FTC 1 V}
+  Be careful when applying this willy-nilly though! E.g.: \pause
+
+  \begin{align}
+    \int\limits_{-1}^2 \dfrac{1}{x^2} \, dx &= \int\limits_{-1}^2 x^{-2} \, dx \\ \pause
+                                            &\stackrel{?}{=} \left(\dfrac{1}{-2 + 1} 2^{-2 + 1}\right) - \left(\dfrac{1}{-2+1} (-1)^{-2 + 1}\right) \\
+                                            &= -1 - \dfrac{1}{2} = -\dfrac{3}{2}
+  \end{align} \pause
+  
+  BUT!
+  \begin{itemize}
+    \item The graph of $\dfrac{1}{x^2}$ sits above the $x$-axis, and thus there are no negative signed area contributions \pause
+    \item The limit of the Riemann Sums \href{https://www.desmos.com/calculator/3cr1w3k53i}{doesn't even converge!} \pause
+  \end{itemize}
+
+  This is because $f(x)=\dfrac{1}{x^2}$ does not satisfy the hypotheses
+  of FTC 1, \pause it is not even defined on $[-1, 2]$ since it is undefined at $x = 0$ (in fact has an infinite discontinuity). \pause
+\end{frame}
+
+\begin{frame}
+  \frametitle{Applying FTC 1 VI}
+
+  What else can we compute? \pause Any function for which we know an antiderivative.
+
+  Because we know:
+  \begin{multicols}{3}
+    \begin{itemize}
+      \item $\dfrac{d}{dx} x^n = nx^{n-1}$
+      \item $\dfrac{d}{dx} a^x = \ln(a) a^x$
+      \item $\dfrac{d}{dx} \ln(x) = \dfrac{1}{x}$
+      \item $\dfrac{d}{dx} \sin(x) = \cos(x)$
+      \item $\dfrac{d}{dx} \cos(x) = -\sin(x)$
+      \item $\dfrac{d}{dx} \tan(x) = \sec^2(x)$
+      \item $\dfrac{d}{dx} \arcsin(x) = \dfrac{1}{\sqrt{1 - x^2}}$
+      \item $\dfrac{d}{dx} \arccos(x) = \dfrac{-1}{\sqrt{1 - x^2}}$
+      \item $\dfrac{d}{dx} \arctan(x) = \dfrac{1}{1+x^2}$
+    \end{itemize}
+  \end{multicols} \pause
+
+  We then know antiderivatives for any of the functions on the RHS of those equalities, \pause and thus can use FTC 1 to compute antiderivatives \pause \textit{where applicable}.
+\end{frame}
+
+\begin{frame}
+  \frametitle{The Road Ahead I}
+
+  What about more complicated functions, like combinations (sums/differences/products/quotient/composites) of the ones on the RHS of the previous slide? \pause
+
+  \begin{alertblock}{Everything Is Not What It Seems}
+    Even a relatively simple combination, like $f(x) = x \sin(x)$
+    does not have an obvious antiderivative. It is \textbf{\color{red}{NOT}}
+    the product of the antiderivatives since
+    \begin{align}
+      \dfrac{d}{dx}(\frac{1}{2}x^2 \cdot -\cos(x)) &= \dfrac{d}{dx}(\frac{1}{2}x^2) \cdot (-\cos(x)) + \frac{1}{2}x^2 \cdot \dfrac{d}{dx}(- \cos(x)) \\
+                                                   &= \dfrac{1}{2}x^2\sin(x) - x\cos(x) \neq x \sin(x)
+    \end{align}
+
+    (In fact we will see later that the antiderivative is really $\sin(x) - x\cos(x) + C$).
+  \end{alertblock}
+  (Proof due to Alex Russo).
+\end{frame}
+
+\begin{frame}
+  \frametitle{The Road Ahead II}
+  In fact, just as we use the atomic derivative rules to 
+  get a bunch of antiderivative computations \pause
+  we'll use the other derivative rules to get as far as we can with 
+  antiderivative rules:
+  \begin{center}
+    Sum/Difference Rule $\rightsquigarrow$ Sum/Difference Rule (nothing new)
+
+    Product Rule $\rightsquigarrow$ Integration by parts
+
+    Chain Rule $\rightsquigarrow$ $u$-substitution/integration by substitution.
+  \end{center} \pause
+
+  Unfortunately this will not let us compute any antiderivative and thus any definite integral, \pause and in fact such a task is hopeless:
+  \begin{alertblock}{Integrals are Hard}
+    Consider the function $f(x) = e^{-x^2}$. While there does exist an antiderivative $F(x)$ of $f(x)$, it cannot be expressed in elementary terms (i.e. it is not a sum/difference/product/quotient/composite of polynomials/roots/trig functions/exponentials/their inverses).
+  \end{alertblock}
+
+  So don't be disheartened if it feels hard to work with integrals, \pause
+  because integrals are literally a mathematically hard thing to compute.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Worksheet Time}
+
+  Let's get into groups and work on the worksheet!
+\end{frame}
+
+\begin{frame}
+  \frametitle{End of Class}
+
+  That's all folks!
+\end{frame}
+\end{document}

@@ -1,0 +1,422 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% % Lines starting with % are comments, which are ignored.
+% % This is a handy way of indicating the date and version of
+% % your document, to wit:
+% %
+% % LaTeX sample file
+% % Modified March, 2002
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{../../tag-template.tex}
+\documentclass{ltx-talk}
+\input{../lecture-macros.tex}
+% % Title and author(s)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\title{Lecture 18 - Position From Velocity and Riemann Sums}
+\author{Garrett Credi}
+\date{11/12/2026}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %
+% % The next command allows your in import encapsulated
+% % postscript files, .epsf or .eps files, which
+% % contain vector graphic image data.
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %   The first thanks indicates your affiliation
+% %
+% %  Just the name here.
+% %
+% % Your mailing address goes at the end.
+% %
+% % \thanks is also how you indicate grant support
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% $ The next command ensures the margins are 1 inch on
+% % all sides.
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\begin{frame}
+  \maketitle
+\end{frame}
+
+\begin{frame}
+  \frametitle{No Quiz Today}
+
+  Since I released the homework later than usual, I'm moving the quiz on Applied Optimization to Next Tuesday. \pause It'll be a 15 minute quiz, 10 mins for the Applied Optimization problem and 5 minutes for the problem relevant to today's material.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Derivative Recap}
+  So far this semester we've been learning about the \textit{derivative} of a function. \pause
+
+  \begin{itemize}
+    \item It represented: \pause
+      \begin{itemize}
+        \item Slope of best linear approximation
+        \item Slope of tangent line
+        \item Instantaneous Velocity
+      \end{itemize} \pause
+    \item Given information about our function we developed rules to compute the derivative: \pause
+      \begin{multicols}{2}
+        \begin{itemize}
+          \item Sum/Difference Rule
+          \item Constant Multiple Rule
+          \item Power Rule
+          \item Product Rule
+          \item Quotient Rule
+          \item Chain Rule
+          \item Inverse Function Rule
+          \item Atomic Rules: $e^x, \sin(x)$ etc.
+        \end{itemize} \pause
+      \end{multicols}
+    \item Used it to: \pause approximate functions, relate rates, optimize functions, etc.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Going Backwards?}
+
+  In the real world, however, phenomena are much more frequently described \textit{by their derivatives} and \textbf{require us to derive information about the original function}. \pause E.g.:
+    \begin{itemize}
+      \item Physics - Newtons Laws $\vec{F} = m \cdot \dfrac{d^2 \vec{x}}{dt^2}$
+      \item Biology - Lotka Volterra Equations modelling predator prey dynamics $\dfrac{dx}{dt} = \alpha x - \beta y$, $\dfrac{dy}{dt} = \delta xy - \gamma y$.
+      \item Finance - Black Scholes equations modelling evolution of derivative prices $\dfrac{\partial V}{\partial t} + \dfrac{1}{2} \sigma^2 S^2 \dfrac{\partial^2 V}{\partial S^2} = rV - rS \dfrac{\partial V}{\partial S}$
+      \item Cars! \pause Your car tells you about its \textit{velocity} ($\dfrac{dx}{dt}$) via its speedometer, for autonomous vehicles this requires us to ``undo" a derivative to get our actual position $x(t)$ back. \pause
+    \end{itemize}
+    Let's work with this last example a bit.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Position from Velocity I}
+  Suppose we're driving a car with \textit{constant acceleration}, so the velocity of the car is \pause \textit{linearly increasing}. \pause
+
+  How might we get position information out of this? \pause
+
+  How does our independent variable (time) relate our two dependent variables of interest (velocity and position)? \pause
+
+  \textit{\textbf{If velocity is a constant $v_0$}} then displacement,
+  which is \textit{the change in position} is equal to velocity times elapsed time (i.e. \textit{the change in time}).
+
+  \begin{equation}
+    \Delta x = v \cdot \Delta t
+  \end{equation} \pause
+
+  But is our velocity constant? \pause \textbf{NO!}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Position from Velocity II}
+  Our velocity function $v(t) = a_0 t$ is not \textit{literally constant},
+  \pause but is there a way that we could approximate it as a constant? \pause
+
+
+  Yes! Since the velocity function is \textit{continuous}, we can use a constant value approximation! \pause
+
+  Around some specific time $t \approx t_0$, we can approximate $v(t)$ as \pause $v(t_0)$. \pause If we're accelerating the car from $t = 0$ to some $t = T_{max}$, which $t_0$ should we choose? 3 options: \pause
+
+  \begin{figure}[H]
+    \centering
+    \includegraphics[height=0.5\textheight]{l1.png} \pause
+    \includegraphics[height=0.5\textheight]{r1.png} \pause
+    \includegraphics[height=0.5\textheight]{m1.png}
+    \caption{Various Constant Value Approximations of $f(x)=x$}
+  \end{figure}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Position from Velocity III}
+  Choosing just a single point around which to approximate
+  unfortunately ignores a bunch of the behavior of the function. \pause
+  But why just choose one point? 
+\end{frame}
+\begin{frame}
+  \frametitle{Approximating at Multiple Points}
+  From \href{https://www.desmos.com/calculator/9hk8unyr2o}{this desmos graph}.
+  \begin{figure}[H]
+    \centering
+    \includegraphics[height=0.2\textheight]{l2.png} 
+    \includegraphics[height=0.2\textheight]{r2.png} 
+    \includegraphics[height=0.2\textheight]{m2.png}
+    \caption{Various Constant Value Approximations of $f(x)=x$ with $2$ points}
+  \end{figure} \pause
+
+    \begin{figure}[H]
+    \centering
+    \includegraphics[height=0.2\textheight]{l4.png} 
+    \includegraphics[height=0.2\textheight]{r4.png} 
+    \includegraphics[height=0.2\textheight]{m4.png}
+    \caption{Various Constant Value Approximations of $f(x)=x$ with $4$ points}
+  \end{figure} \pause
+
+    \begin{figure}[H]
+    \centering
+    \includegraphics[height=0.2\textheight]{l8.png} 
+    \includegraphics[height=0.2\textheight]{r8.png} 
+    \includegraphics[height=0.2\textheight]{m8.png}
+    \caption{Various Constant Value Approximations of $f(x)=x$ with $8$ points}
+  \end{figure} \pause
+\end{frame}
+
+\begin{frame}
+  \frametitle{Position from Velocity IV}
+  Using these approximations, what would our approximated displacements then be? \pause
+
+  \begin{figure}
+    \centering
+    \begin{tabular}{c|c|c}
+      Approx. Type & Picture & Disp. Approx \\
+      \hline
+      Left, $n=1$ & \includegraphics[height=0.2\textheight]{l1.png} & \pause  $\Delta x = v(0) \cdot 1 = 0 \cdot 1 = 0$ \\
+      \hline
+      Right, $n = 1$ & \includegraphics[height=0.2\textheight]{r1.png} & \pause  $\Delta x = v(1) \cdot 1 = 1 \cdot 1 = 1$ \\
+      \hline
+      Middle, $n = 1$ & \includegraphics[height=0.2\textheight]{m1.png} & \pause  $\Delta x = v(0.5) \cdot 1 = 0.5 \cdot 1 = 0.5$
+    \end{tabular}    
+  \end{figure}
+
+\end{frame}
+
+\begin{frame}
+  \frametitle{Position from Velocity V}
+    \begin{figure}
+    \centering
+    \begin{tabular}{c|c|c}
+      approx. type & picture & disp. approx \\
+      \hline
+      left, $n=2$ & \includegraphics[height=0.2\textheight]{l2.png} & \pause  $\delta x = v(0) \cdot 0.5 + v(0.5) \cdot 0.5 = 0 \cdot 0.5 + 0.5 \cdot 0.5 = 0.25$ \\
+      \hline
+      right, $n = 2$ & \includegraphics[height=0.2\textheight]{r2.png} & \pause  $\delta x = v(0.5) \cdot 0.5 + v(1) \cdot 0.5 = 0.25 + 0.5 = 0.75$ \\
+      \hline
+      middle, $n = 2$ & \includegraphics[height=0.2\textheight]{m2.png} & \pause  $\delta x = v(0.25) \cdot 0.5 + v(0.75) \cdot 0.5 = 0.5$
+    \end{tabular}    
+  \end{figure}
+
+\end{frame}
+
+\begin{frame}
+  \frametitle{Position from Velocity VI}
+      \begin{figure}
+    \centering
+    \begin{tabular}{c|c|l}
+      approx. type & picture & disp. approx \\
+      \hline
+      left, $n=4$ & \includegraphics[height=0.15\textheight]{l4.png} & \pause  $\Delta x = v(0)\cdot 0.25 + v(0.25) \cdot 0.25 + v(0.5) \cdot 0.25 + v(0.75) \cdot 0.25 \newline = 0.375$ \\
+      \hline
+      right, $n = 4$ & \includegraphics[height=0.15\textheight]{r4.png} & \pause  $\Delta x = v(0.25) \cdot 0.25 + v(0.5) \cdot 0.25 + v(0.75) \cdot 0.25 + v(1) \cdot 0.25 = 0.625$ \\
+      \hline
+      middle, $n = 4$ & \includegraphics[height=0.15\textheight]{m4.png} & \pause  $\Delta x = v(0.125) \cdot 0.25 + v(0.375) \cdot 0.25 + v(0.625) \cdot 0.25 + v(0.875) \cdot 0.25 = 0.5$
+    \end{tabular}    
+  \end{figure}
+  
+  Writing out all of those computations is taking SOOO long, let's introduce notation to condense it down.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Interlude on Sigma Notation}
+
+  Our sums are all looking like something of the form $v(t_i) \cdot \frac{1}{n}$ where $t_i$ is: \pause
+  \begin{itemize}
+    \item For the left sums: \pause $t_i = 0 + \frac{1}{n} \cdot i$ for $0 \leq i \leq n-1$  \pause
+    \item For the right sums: \pause $t_i = 0 + \frac{1}{n} \cdot i$ for $1 \leq i \leq n$  \pause
+    \item For the middle sums: \pause $t_i = \frac{1}{2n} + \frac{1}{n} \cdot i$ for $0 \leq i \leq n-1$ \pause
+  \end{itemize}
+  
+  We can condense long sums like $v(t_0) \cdot \frac{1}{n} + v(t_1) \cdot \frac{1}{n} + \ldots + v(t_{n-1}) \cdot \frac{1}{n}$ into \textit{Sigma} notation: \pause
+  \begin{block}{Sigma Notation}\index{sigma notation}\index{$\Sigma$ notation}
+    We write $\sum\limits_{i = 0}^{N} f(i)$ to mean
+    \begin{equation}
+      \sum\limits_{i = 0}^N f(i) = f(0) + f(1) + f(2) + \ldots + f(N)
+    \end{equation} 
+  \end{block}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Position from Velocity VII}
+        \begin{figure}
+    \centering
+    \begin{tabular}{c|c|l}
+      approx. type & picture & disp. approx \\
+      \hline
+      left, $n=8$ & \includegraphics[height=0.2\textheight]{l8.png} & \pause  $\Delta x = \sum\limits_{i = 0}^7 v(0 + \frac{1}{8} \cdot i) \cdot \frac{1}{8} = 0.4375$ \\
+      \hline
+      right, $n = 8$ & \includegraphics[height=0.2\textheight]{r8.png} & \pause  $\Delta x = \sum\limits_{i=1}^8 v(0 + \frac{1}{8} \cdot i) \cdot \frac{1}{8} = 0.5625$ \\
+      \hline
+      middle, $n = 8$ & \includegraphics[height=0.2\textheight]{m8.png} & \pause  $\Delta x = \sum\limits_{i = 0}^7 v(\frac{1}{16} + \frac{1}{8} \cdot i) \cdot \frac{1}{8} = 0.5$
+    \end{tabular}    
+  \end{figure}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Position from Velocity VIII}
+
+  For $n = 1,2,4,8, \ldots$:
+  \begin{itemize}
+    \item Our left approximations of displacement went: $0, 0.25, 0.375, 0.4375, \ldots$ 
+    \item Our right approximations went: $1, 0.75, 0.625, 0.5625, \ldots$
+    \item Our middle approximations went: $0.5, 0.5, 0.5, 0.5, \ldots$ \pause
+  \end{itemize}
+
+  To which value does it seem like these approximations converge to? \pause It seems like they're converging to $0.5$. \pause
+
+  When we want to work with some kind of \textit{convergence}, what tool from class is meant to do that? \pause Limits!
+\end{frame}
+
+\begin{frame}
+  \frametitle{Riemann Sums I}
+  
+  Of which quantities are we taking limits? \pause
+
+  \begin{itemize}
+    \item For left endpoints with $N$ subdivisions, \pause $\sum\limits_{i = 0}^{N-1} v(0 + \frac{1}{N} \cdot i) \cdot \frac{1}{N}$ \pause
+    \item For right endpoints, $N$ subdivisions, \pause $\sum\limits_{i = 1}^N v(0 + \frac{1}{N} \cdot i) \cdot \frac{1}{N}$ \pause
+    \item For middle endpoints, $N$ subdivisions \pause $\sum\limits_{i = 0}^{N-1} v(\frac{1}{2N} + \frac{1}{N} \cdot i) \cdot \frac{1}{N}$
+  \end{itemize} \pause
+
+  These types of sums are all examples of \textit{Riemann Sums}.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Riemann Sums II}
+  For a function $f(t)$, and an interval $[a, b]$, \pause
+  a Riemann Sum is an approximation of the displacement of a particle
+  that moves with velocity $v = f(t)$ from $t = a$ to $t = b$. \pause
+
+  Instead of using the specific endpoints we did before, we can instead work with ``any" subdivision into a specified number of points:
+  \begin{block}{Partition of $[a, b]$ into $N$ parts}\index{partition}\index{riemann sum!partition}
+    A partition of the interval $[a,b]$ into $N$ parts is a list of $N$
+    numbers $t_1^*, t_2^*, \ldots t_N^*$ so that:
+    \begin{equation}
+      a = t_0^* \leq t_1^* \leq t_2^* \leq \ldots \leq t_{N-1}^* \leq t_{N}^* \leq t_{N+1}^* = b
+    \end{equation}
+  \end{block}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Riemann Sums III}
+  \begin{block}{Riemann Sum}\index{riemann sum}
+    For a function $f(x)$, an interval $[a,b]$ and a partition of $[a,b]$ into $N$ parts $t_1^*, \ldots, t_N^*$, the Riemann Sum of $f(x)$ along that partition is defined to be:
+    \begin{equation}
+      \sum\limits_{i = 1}^N f(t_i^*) (t_i^* - t_{i-1}^*) = \sum\limits_{i = 1}^N f(t_i^*)\Delta t_i \quad (\Delta t_i = t_i^* - t_{i-1}^*).
+    \end{equation} 
+  \end{block}
+\end{frame}
+\begin{frame}
+  \frametitle{Riemann Sums IV}
+  \begin{block}{Left Riemann Sum}\index{riemann sum!left riemann sum}
+    A \textit{left} Riemann Sum of $f(x)$ along $[a,b]$ is the one where we choose the specific partition, 
+    \begin{equation}t_i^* = a + \dfrac{b - a}{n} \cdot (i - 1).\end{equation} \pause
+
+    This gives us the sum:
+    \begin{equation}
+      \sum\limits_{i = 1}^N f(a + \frac{b - a}{N} \cdot (i - 1)) \cdot \frac{b-a}{N} \pause = \sum\limits_{i = 0}^{N - 1} f(a + \frac{b - a}{N} \cdot i) \cdot \frac{b-a}{N}.
+    \end{equation}
+  \end{block}
+\end{frame}
+\begin{frame}
+  \frametitle{Riemann Sums V}
+  \begin{block}{Right Riemann Sum}\index{riemann sum!right riemann sum}
+    A \textit{right} Riemann Sum of $f(x)$ along $[a,b]$ is the one where we choose the specific partition \begin{equation}t_i^* = a + \dfrac{b - a}{n} \cdot i.\end{equation} \pause
+
+    This gives us the sum:
+    \begin{equation}
+      \sum\limits_{i = 1}^N f(a + \frac{b - a}{N} \cdot i) \cdot \frac{b-a}{N}.
+    \end{equation} 
+  \end{block} 
+\end{frame}
+\begin{frame}
+  \frametitle{Riemann Sums VI}
+  \begin{block}{Middle Riemann Sum}\index{riemann sum!middle riemann sum}
+    A \textit{middle} Riemann Sum of $f(x)$ along $[a,b]$ is the one where we choose the specific partition \begin{equation}t_i^* = a + \dfrac{b - a}{n} \cdot (i - \frac{1}{2}).\end{equation} \pause
+
+    This gives us the sum:
+    \begin{equation}
+      \sum\limits_{i = 1}^N f(a + \frac{b - a}{N} \cdot (i - \frac{1}{2})) \cdot \frac{b-a}{N} = \sum\limits_{i = 0}^N f(a + \frac{b - a}{N} \cdot (i + \frac{1}{2})) \cdot \frac{b-a}{N}.
+    \end{equation}
+  \end{block}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Riemann Sums and The Definite Integral I}
+
+  Going back to our original example of a car constantly accelerating, 
+  we see that the quantities we were computing were the left, right and middle Riemann Sums for $f(x) = x$ along $[0,1]$. \pause That those values seemed to converge to $0.5$ then means that we might have:
+  \begin{equation}
+    \lim\limits_{N \rightarrow \infty} \sum\limits_{i = 0}^{N - 1} v(0 + \frac{i}{N}) \cdot \frac{1}{N} = \lim\limits_{N \rightarrow \infty} \sum\limits_{i = 1}^N v(0 + \frac{i}{N}) \cdot \frac{1}{N} = \lim\limits_{N \rightarrow \infty} \sum\limits_{i = 0}^{N-1} v(\frac{1}{2N} + \frac{i}{N}) \cdot \frac{1}{N} = \dfrac{1}{2}
+  \end{equation} \pause
+
+  This quantity to which the various Riemann sums converge is called \textit{the definite integral}.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Riemann Sums and The Definite Integral II}
+
+  \begin{block}{The Definite Integral}\index{definite integral}\index{riemann sum!definite integral}
+    For a function $f(x)$ and an interval $[a,b]$,
+    we define the \textit{definite integral} of $f(x)$ along $[a,b]$,
+    denote $\int\limits_{a}^b f(x) dx$ to be:
+    \begin{equation}
+      \int\limits_a^b f(x) dx = \lim\limits_{N \rightarrow \infty} \sum_{i = 1}^N f(t_i^*)\Delta t_i 
+    \end{equation}
+    where $t_i^*$ is \textit{any} partition of $[a,b]$ into $N$ parts.
+  \end{block} \pause
+
+  By our discussion of turning velocity back into displacement, 
+  this definite integral quantity is supposed to represent 
+  the distance that a particle travelling with velocity $v = f(t)$ 
+  gets displaced from $t = a$ to $t = b$.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Geometric Interpretation of the Definite Integral I}
+  Let's examine in depth the summands of Riemann sums:
+  \begin{equation}
+    f(t_i^*) \Delta t_i = f(t_i^*) (t_i^* - t_{i - 1}^*).
+  \end{equation} \pause
+
+  The right hand term is like a ``width", \pause what important kind of thing is formed by multiplying by a ``width?"
+  \begin{equation}
+    \text{width} \cdot \underline{\hphantom{height}} = \underline{\hphantom{Area}}.
+  \end{equation}
+
+  And if we graph $y = f(x)$ then $f(t_i^*)$ is \textit{literally} a (signed) height!
+\end{frame}
+
+\begin{frame}
+  \frametitle{Geometric Interpretation of the Definite Integral II}
+
+  Let's actually take a graph and draw out those rectangles and see what geometric quantity Definite Integrals actually approach! \href{https://www.desmos.com/calculator/odkdfkbr2n}{With this desmos graph}. \pause
+
+  \begin{alertblock}{Definite Integral as Area}\index{definite integral!as area}\index{riemann sum!as area}
+    The definite integral $\int\limits_a^b f(x) dx$ is equal to the \textit{signed} area under the curve of $y = f(x)$ from $x = a$ to $x = b$. \pause By ``signed" we mean that area above the $x$ axis counts \textit{positively} and the area below the $x$ axis counts \textit{negatively}. \pause (Assuming that $f(x)$ is continuous along ``enough of" $[a,b]$).
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Finally Computing Car Displacement}
+  We can use the area interpretation to slickly show that those quantities
+  we were computing \textit{actually} is $\dfrac{1}{2}$. \pause
+
+  Our displacement is $\int\limits_0^1 t \, dt$ and so we just need to compute the area under the graph of $y = t$ along $0 \leq t \leq 1$.
+
+  \vfill
+\end{frame}
+
+\begin{frame}
+  \frametitle{Much More to Come}
+  We will spend the remainder of this semester developing techniques to compute definite integrals $\int_a^b f(x) \, dx$ and examining the other important properties of it. Stay tuned!
+\end{frame}
+
+\begin{frame}
+  \frametitle{Worksheet Time}
+
+  Let's get into groups and work on the worksheet!
+\end{frame}
+
+\begin{frame}
+  \frametitle{End of Class}
+  That's all folks!
+\end{frame}
+\end{document}

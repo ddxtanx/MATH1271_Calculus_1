@@ -1,0 +1,390 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% % Lines starting with % are comments, which are ignored.
+% % This is a handy way of indicating the date and version of
+% % your document, to wit:
+% %
+% % LaTeX sample file
+% % Modified March, 2002
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{../../tag-template.tex}
+\documentclass{ltx-talk}
+\input{../lecture-macros.tex}
+% % Title and author(s)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\title{Lecture 22 - U Substitution}
+\author{Garrett Credi}
+\date{12/01/2026}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %
+% % The next command allows your in import encapsulated
+% % postscript files, .epsf or .eps files, which
+% % contain vector graphic image data.
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %   The first thanks indicates your affiliation
+% %
+% %  Just the name here.
+% %
+% % Your mailing address goes at the end.
+% %
+% % \thanks is also how you indicate grant support
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% $ The next command ensures the margins are 1 inch on
+% % all sides.
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\begin{frame}
+  \maketitle
+\end{frame}
+
+\begin{frame}
+  \frametitle{Announcements}
+  Exam 3 next week, 12/8 in class! 
+
+  Review sheet + practice exams out tonight. \pause
+
+  Outstanding quizzes should be graded at latest Thursday night.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Quiz Time}
+
+  Let's get into neat rows, spread out, and slay this quiz!
+\end{frame}
+
+\begin{frame}
+  \frametitle{The Road So Far}
+
+  We've been studying the properties of and computational methods to understand the \textit{definite integral}: \pause
+  \begin{enumerate}
+    \item
+    \item
+    \item
+  \end{enumerate} \pause
+
+  We connected the definite integral to \textit{antiderivatives} and \textit{integral functions} via the Fundamental Theorems of Calculus:
+  \begin{itemize}
+    \item FTC 1:
+    \item FTC 2:
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Undoing Derivative Rules I}
+
+  Because of the connection between \textit{definite integrals} and \textit{antiderivatives} we can:
+  \begin{enumerate}
+    \item Start with the \textit{derivative rules} we spend so much work building up \pause
+    \item ``Undo" them to turn them into \textit{antiderivative rules} \pause
+    \item Rephrase the antiderivatives in terms of definite integrals to get \textit{integral rules}
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Undoing Derivative Rules: Sum/Difference Rule I}
+  Let's start out easy and rediscover the sum/difference rule for definite integrals: \pause
+  \begin{enumerate}
+    \item Sum/Difference Derivative Rule: \pause
+      \[(f(x) \pm g(x))' = f'(x) + g'(x) \] \pause
+    \item Take \textit{indefinite integrals} of both sides (since indefinite integrals are our notation for \textit{all} antiderivatives)
+      \[\int (f(x) \pm g(x))' \, dx = \int (f'(x) \pm g'(x)) \, dx\] \pause
+    \item Simplify LHS and swap the sides
+      \[\int (f'(x) \pm g'(x)) \, dx = f(x) \pm g(x) + C\]
+  \end{enumerate}
+\end{frame}
+\begin{frame}
+  \frametitle{Undoing Derivative Rules: Sum/Difference Rule II} 
+  \begin{enumerate}
+    \setcounter{enumi}{2}
+    \item \[\int(f'(x) \pm g'(x)) \, dx = f(x) \pm g(x) + C\] \pause
+    \item Rephrase derivative $\rightsquigarrow$ function, original function $\rightsquigarrow$ antiderivative:
+      \[\int (f(x) \pm g(x)) \, dx = F(x) \pm G(x) + C\] \pause
+    \item Finally FTC 1 to get definite integral rule:
+      \begin{align}
+        \int_a^b (f(x) \pm g(x)) \, dx &= (F(b) \pm G(b) + C) - (F(a) \pm G(a) + C) \\ \pause
+                                       &= (F(b) - F(a)) \pm (G(b) - G(a)) + (C - C) \\ \pause
+                                       &= \left(\int_a^b f(x) \, dx\right) \pm \left(\int_a^b g(x) \, dx\right)
+      \end{align}
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Comparing to Original Method}
+  Compared to how we originally discovered sum/difference rule, \pause
+  by literally equating the corresponding Riemann sums, \pause
+  this method: \pause
+  \begin{enumerate}
+    \item Took more steps 
+    \item Required FTC 1 + FTC 2
+    \item Required us to somewhat weirdly rewrite an equation from $f'(x), f(x)$ to $f(x), F(x)$ notations... \pause
+    \item Didn't require a use of Riemann Sums
+    \item Connected things to antiderivatives directly
+    \item Will be much more amenable to the other derivative rules!
+  \end{enumerate} \pause
+
+  Exercise: Try this out to show the definite integral version of constant multiple rule:
+  \[\int_a^b c \cdot f(x) \, dx = c \int_a^b f(x) \, dx\]
+\end{frame}
+
+\begin{frame}
+  \frametitle{Undoing Derivatives Rules: Chain Rule I}
+  We'll start with undoing chain rule, as it'll be worth it to spend more time with this setup. \pause
+  \begin{enumerate}
+    \item Derivative Rule:
+      \[\phantom{(g(f(x)))' = f'(x) g'(f(x))}\] \pause
+    \item Take indefinite integrals:
+      \[\int (g(f(x)))' \, dx = \int f'(x) g'(f(x)) \, dx\] \pause
+    \item Simplify and reverse
+      \[\int f'(x) g'(f(x)) \, dx = g(f(x)) + C\] 
+  \end{enumerate}
+\end{frame}
+\begin{frame}
+  \frametitle{Undoing Derivative Rules: Chain Rule II}
+  \begin{enumerate}
+    \setcounter{enumi}{2}
+    \item \[\int f'(x) g(f(x)) \, dx = g(f(x)) + C\] \pause
+    \item Rewrite $g'(x) \rightsquigarrow g(x)$, $g(x) \rightsquigarrow G(x)$ (note we're not doing it for $f(x)$ since $f'(x)$ AND $f(x)$ appear on the LHS) 
+      \[\int f'(x) g(f(x)) \, dx = G(f(x)) + C\]
+    \item FTC 1 to get definite integral rule:
+      \begin{align}
+        \int_a^b f'(x) g(f(x)) \, dx &= (G(f(b)) + C) - (G(f(a)) + C) \\ \pause
+                                     &= (G(f(b)) - G(f(a))) + (C - C) \\ \pause
+                                     &= \int\limits_{f(a)}^{f(b)} g(x) \, dx
+      \end{align}
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}
+  \frametitle{U Substitution I}
+  This rule is so special it gets its own name: \pause
+  \begin{block}{U Substitution}\index{definite integral!u substitution}\index{u substitution}\index{indefinite integral!u substitution}
+    The method of $u$-substitution is a strategy to calculate a wide class of (in)definite integrals. For integrands of the form $f'(x) g(f(x))$
+    where $g(x)$ and $f(x)$ are continuously differentiable, we have:
+
+    Indefinite form:
+    \begin{equation}
+      \int f'(x) g(f(x)) \, dx = G(f(x)) + C
+    \end{equation}
+
+    Definite Form:
+    \begin{equation}
+      \int\limits_a^b f'(x) g(f(x)) \, dx = \int\limits_{f(a)}^{f(b)} g(x) \, dx
+    \end{equation}
+  \end{block}
+\end{frame}
+
+\begin{frame}
+  \frametitle{U Substitution II}
+  It gets its name from a way of organizing this computation: \pause
+
+  Given an integrand of the form $f'(x) g(f(x)) \, dx$, \pause
+  we want to ``simplify" it by somehow treating $f(x)$ as its own variable. \pause
+
+  So we introduce a new variable, commonly $u$, and set $u = f(x)$. \pause
+  Our integrand then becomes
+  \[f'(x) g(f(x)) \, dx = f'(x) g(u) \, dx,\]
+  which still isn't perfect since we have the $f'(x)$ and the $dx$ as unsimplified remnants of the $x$ variable.
+
+  However, since $f'(x) = \dfrac{du}{dx}$, \pause ``morally" we get that
+  \[du = f'(x) \, dx,\]
+
+  so that:
+  \begin{equation}
+    f'(x) g(f(x)) \, dx = g(u) f'(x) \, dx = g(u) \, du.
+  \end{equation}
+\end{frame}
+
+\begin{frame}
+  \frametitle{U Substitution III}
+  \begin{equation}
+    f'(x) g(f(x)) \, dx = g(u) \, du.
+  \end{equation}
+
+  Then, we literally have that:
+  \begin{equation}
+    \int_{x = a}^{x = b} f'(x) g(f(x)) \, dx = \int_{u = f(a)}^{u = f(b)} g(u) \, du.
+  \end{equation} \pause
+
+  Note: our choice of the letter $u$ \textit{does not matter!} For all intents and purposes we could have chosen the poop emoji:
+  \begin{equation}
+    \int_{x = a}^{x = b} f'(x) g(f(x)) \, dx = \int_{\mathemoji{poop} = f(a)}^{\mathemoji{poop} = f(b)} g(\mathemoji{poop}) \, d\mathemoji{poop}.
+  \end{equation} \pause
+
+  But poop substitution doesn't sound like a fancy math thing so alas, $u$-substitution has stuck.
+\end{frame}
+
+\begin{frame}
+  \frametitle{U Substitution Examples I}
+  
+  \begin{equation}
+    \int\limits_a^b f'(x)g(f(x)) \, dx = \int\limits_{f(a)}^{f(b)} g(x) \, dx.
+  \end{equation}
+
+  Let's start with a toy example:
+  \[\int\limits_{0}^1  (4x^3 - 2x^2 - 3x + 1)^{20} \cdot (12x^2 - 4x - 3)\, dx.\] \pause
+
+  In principle, we could painstakingly foil out everything \pause or we can see if we can do $u$-substitution! 
+\end{frame}
+\begin{frame}
+  \frametitle{U Substitution Examples II}
+  \begin{equation}
+    \int_a^b f'(x) g(f(x)) \, dx = \int_{f(a)}^{f(b)} g(x) \, dx \quad \mid \quad  \int\limits_{0}^1  (4x^3 - 2x^2 - 3x + 1)^{20} \cdot (12x^2 - 4x - 3)\, dx.
+  \end{equation}
+  \begin{enumerate}
+    \item What in the integral is currently ugly/bad that would be nice to simplify? \pause $(4x^3 - 2x^2 - 3x + 1)^{20}$. \pause
+    \item What is a nice change of variables that would simplify that ugliness? \pause $u = 4x^3 - 2x^2 - 3x + 1$, so that the ugly part becomes \pause $u^{20}$.
+    \item \textit{Can we make this change of variables?} \pause I.e. do we have the right $du$ factor to pay the price to simplify? \pause
+      Well: $\dfrac{du}{dx} = 12x^2 - 4x - 3$ which is exactly the second factor. \pause So we can!
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}
+  \frametitle{U Substitution Examples III}
+  We then compute:
+  \begin{align}
+    \int\limits_{0}^1  (4x^3 - 2x^2 - 3x + 1)^{20} \cdot (12x^2 - 4x - 3)\, dx
+      &= \int\limits_{u(0)}^{u(1)} u^{20} \, du \pause \\
+      &= \int\limits_{1}{4 \cdot 1^1 - 2 \cdot 1^2 - 3 \cdot 1 + 1} u^{20} \, du \\ \pause
+      &= \int\limits_{1}^{0} u^{20} \, du \\ \pause
+      &= \left(\dfrac{u^{21}}{21}\right)\mid_{u = 1}^{u = 0} \\ \pause
+      &= 0 - \dfrac{1}{21} = - \dfrac{1}{21}
+  \end{align}
+\end{frame}
+
+\begin{frame}
+  \frametitle{U Substitution Examples IV}
+
+  Looking back at that example, we can make note of some more generally applicable strategies: \pause
+  \begin{itemize}
+    \item We see that $u$-substitution applies well to problems whose integrands:
+      \begin{enumerate}
+        \item Have some relatively simple operation (the $g(x)$) applied to a seemingly complicated expression of the original variable (the $f(x)$)
+        \item And where we also have a factor of $f'(x)$ \textit{multiplied} somewhere
+      \end{enumerate} \pause
+    \item We can recognize the $f'(x) \, dx$ terms by looking at the factors of the integrand, and can recognize the $g(f(x))$ terms (hopefully) by noticing which expressions either \textit{fall inside parentheses} or are the base/exponent of a power expression
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{U Substitution Examples V}
+  Let's use those strategies to try a sneakier example:
+  \begin{equation}
+    \int_0^1 \dfrac{\arctan(x)^2}{x^2 + 1} \, dx.
+  \end{equation} \pause
+
+  Questions:
+  \begin{enumerate}
+    \item Can we see a ``complicated" expression of $x$ that is being changed by a relatively ``simple" function?
+    \item Can we recognize a factor of this integrand that looks like the derivative of the ``complicated" expression?
+  \end{enumerate} \pause
+
+  Let's tackle the second one first.
+\end{frame}
+
+\begin{frame}
+  \frametitle{U Substitution Examples VI}
+  \begin{equation}
+    \int_0^1 \dfrac{\arctan(x)^2}{x^2 + 1} \, dx.
+  \end{equation} 
+
+  What are the factors of the integrand? \pause
+  Remember: dividing $f(x)$ by $g(x)$ is the same as \textit{multiplying} $f(x)$ by the \textit{reciprocal} of $g(x)$! \pause
+
+  \begin{equation}
+    \dfrac{\arctan(x)^2}{x^2 + 1} = \arctan(x) \cdot \arctan(x) \cdot \dfrac{1}{x^2 + 1} \pause = \arctan(x)^2 \cdot \dfrac{1}{x^2 + 1}.
+  \end{equation} \pause
+
+  (When doing $u$-substitution problems, it is almost always a great idea to break apart rational functions in this manner). \pause
+
+  Written this way, finding which expression to which we ought to set $u$ becomes much more direct. \pause 
+  We have a very complicated expression of $x$ present in the integrand: \pause $\arctan(x)$. This term appears in the integrand changed in what manner? \pause It's squared! \pause
+
+  Finally, the last factor $\dfrac{1}{x^2 +1}$ is something whose relationship to $\arctan(x)$ we should be able to recognize: $(\arctan(x))' = \dfrac{1}{x^2 + 1}$.
+\end{frame}
+
+\begin{frame}
+  \frametitle{U Substitution Examples VII}
+  We then want to set $u = \arctan(x)$, so that $du = \dfrac{du}{dx} \, dx = \dfrac{dx}{x^2 + 1}$, so that:
+  \begin{align}
+    \int_0^1 \dfrac{\arctan(x)^2}{x^2 + 1} \, dx &= \pause \int_{u(0)}^{u(1)} u^2 \, du \\
+                                                 &= \int_{\arctan(0)}^{\arctan(1)} u^2 \, du \\ \pause
+                                                 &= \int_{0}^{\frac{\pi}{4}} u^2 \, du \\ \pause
+                                                 &= \left(\dfrac{u^3}{3}\right)\mid_{u = 0}^{u = \frac{\pi}{4}} \\ \pause
+                                                 &= \dfrac{\left(\frac{\pi}{4}\right)^3}{3} = \dfrac{\pi^3}{192}
+  \end{align}
+\end{frame}
+
+\begin{frame}
+  \frametitle{U Substitution Examples VIII}
+  Another?
+
+  \begin{align}
+    \int_0^{\sqrt{\pi}} 2 x \sec^2(x^2) \, dx &= \pause \int_{u(0)}^{u(\sqrt{\pi})} \sec^2(u) \, du \quad u = x^2 \\ \pause
+                                              &= \int_{0^2}^{\sqrt{\pi}^2} \sec^2(u) \, du \\ \pause
+                                              &= \int_{0}^{\pi} \sec^2(u) \, du \pause = (\tan(u))\mid_{u = 0}^{u = \pi} = 0 - 0 = 0 
+  \end{align} \pause
+
+  This tells us another important strategy! Our measure of ``complicatedness" should basically be a proxy for how obvious of an antiderivative we have. 
+\end{frame}
+\begin{frame}
+  \frametitle{U Substitution Examples IX}
+  In our example here, setting $u = \sec(x^2)$ sucks for two reasons:
+  \begin{enumerate}
+    \item We split up the $\sec^2$ term, which is overkill since we know $(\tan(x))' = \sec^2(x)$ and so we understand the antiderivative of $\sec^2(x)$. \pause
+    \item For a more computational reason, if $u = \sec(x^2)$, then
+      $du = 2x \sec(x^2)\tan(x^2)$ which is not a factor of our integrand,
+      and thus is too steep a price to pay if we want to change variables.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}
+  \frametitle{U Substitution Examples X}
+  Let's do one last example:
+  \begin{align}
+    \int_{\sqrt[3]{\ln(5) - 1}}^{\sqrt[3]{\ln(5) + 1}} x^2 e^{x^3+2} \, dx 
+      &= \pause \int_{\sqrt[3]{\ln(5) - 1}}^{\sqrt[3]{\ln(5)+1}} \dfrac{1}{3} \cdot 3 x^2 e^{x^3 + 2} \, dx \\ \pause
+      &= \dfrac{1}{3} \int_{u(\sqrt[3]{\ln(5) - 1})}^{u(\sqrt[3]{\ln(5)+1})} e^u \, du \quad u = x^3 + 2, du = 3x^2 dx \\ \pause
+      &= \dfrac{1}{3} \int_{(\sqrt[3]{\ln(5) - 1})^3 + 2}^{(\sqrt[3]{\ln(5) + 1})^3 + 2} e^u \, du \pause = \dfrac{1}{3} \int_{\ln(5) - 1 + 2}^{\ln(5) + 1 + 2} e^u \, du \\ \pause
+      &= \dfrac{1}{3} \int_{\ln(5) + 1}^{\ln(5) + 3} e^{u} \, du \pause = \dfrac{1}{3}(e^u)\mid_{u = \ln(5) + 1}^{u = \ln(5) + 3} \\ \pause 
+      &= \dfrac{1}{3}(e^{\ln(5) + 3} - e^{\ln(5) + 1}) = \dfrac{1}{3}(5e^3 - 5e)
+  \end{align}
+\end{frame}
+
+\begin{frame}
+  \frametitle{U Substitution Wrap Up}
+
+  Unlike applying chain rule, where we just had to identify inner/outer functions and then plug and chug, \pause
+  when we want to apply the method of $u$-substitution we actually
+  need to ensure that our integrand \textit{is of the super special form}
+  to which $u$-substitution actually applies! \pause
+
+  \vspace{.1in}
+
+  We can do this by first guessing what kind of complicated expression $f(x)$ should be our change of variable
+  \pause which hopefully results in a simpler integrand after
+  changing variables to $u = f(x)$ (the $g(x)$) \pause
+  \textbf{\textit{AND}} where hopefully we also can easily find 
+  a $f'(x) \, dx$ factor in the integrand. \pause
+
+  \vspace{.1in}
+
+  Because the only rules we have so far are the sum/difference and constant multiple rules, the only ways we can ``fix" integrands to introduce $f'(x) \, dx$ factors is by adding/subtracting error terms (this rarely ever happens) or by multiplying/dividing missing \textit{constant} coefficients (much more common).
+\end{frame}
+
+\begin{frame}
+  \frametitle{Worksheet Time}
+
+  Let's get into groups and work on the worksheet!
+\end{frame}
+
+\begin{frame}
+  \frametitle{End of Class!}
+
+  That's all folks :)
+\end{frame}
+\end{document}

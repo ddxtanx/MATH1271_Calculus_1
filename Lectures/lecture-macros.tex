@@ -230,7 +230,10 @@
   Ligatures=TeX,
   Numbers={Lining,Monospaced}
 ]
-\setmathfont{LeteSansMath.otf}\usepackage{emoji}
+\setmathfont{LeteSansMath.otf}
+\usepackage{emoji}
+\setemojifont{Noto Emoji}
+\newcommand{\mathemoji}[1]{\text{\emoji{#1}}}
 
 % --- Accessible colors ---------------------------------------------------------------------
 % WCAG-contrast-safe variants of red/green for text on white:

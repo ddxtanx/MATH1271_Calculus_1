@@ -1,0 +1,102 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% % Lines starting with % are comments, which are ignored.
+% % This is a handy way of indicating the date and version of
+% % your document, to wit:
+% %
+% % LaTeX sample file
+% % Modified March, 2002
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{../../tag-template.tex}
+\documentclass[12pt]{article}
+\input{../homework-macros.tex}
+% % Title and author(s)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\title{Homework 15: 11/05 Content}
+\author{MATH 1271, Garrett Credi}
+\date{11/05/2026}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %
+% % The next command allows your in import encapsulated
+% % postscript files, .epsf or .eps files, which
+% % contain vector graphic image data.
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %   The first thanks indicates your affiliation
+% %
+% %  Just the name here.
+% %
+% % Your mailing address goes at the end.
+% %
+% % \thanks is also how you indicate grant support
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% $ The next command ensures the margins are 1 inch on
+% % all sides.
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\maketitle
+
+Problems listed as AC are found in the \href{https://activecalculus.org/single2e/frontmatter.html}{Active Calculus} 
+textbook at the end of the listed topic. You should be finding these in the \textit{Exercises} section of the page.
+
+Problems listed as APEX are found in the \href{https://opentext.uleth.ca/apex-calculus/apex-calculus.html}{APEX Calculus Textbook}
+again at the end of the listed topic. You should be finding these in the \textit{Exercises} section of the page.
+
+Problems listed as PAULS-PRACT are found in \href{https://tutorial.math.lamar.edu/Problems/CalcI/CalcI.aspx}{Paul's Online Math Notes - Review Problems}
+while problems listed as PAULS-ASSIGN are found in \href{https://tutorial.math.lamar.edu/ProblemsNS/CalcI/CalcI.aspx}{Paul's Online Math Notes - Assignment Problems}
+and are indexed via [Topic]-[Section]-[Problem Number]
+
+\section{Type 1 - Local Optimization}
+Choose 5 of the following problems to solve.
+
+\begin{enumerate}
+  \item AC 3.3.2
+  \item AC 3.3.7
+  \item AC 3.3.8
+  \item AC 3.3.12
+  \item AC 3.3.13
+  \item PAULS-ASSIGN.Applications of Derivatives.Critical Points.1-43 in addition classify each critical point as a local maxima, minima, or neither using either the first or second derivative test where applicable (each of these counts as one problem)
+\end{enumerate}
+
+\section{Type 2 - Global Optimization}
+Choose 5 of the following problems to solve.
+
+\begin{enumerate}
+  \item AC 3.5.5-10 (each of these counts as one problem)
+  \item PAULS-ASSIGN.Applications of Derivatives.Minimum and Maximum Values.5-8 you need not sketch any graphs nor do you need to do the parts of each question where the domain is $(-\infty, \infty)$ (each of these counts as one problem)
+  \item PAULS-ASSIGN.Applications of Derivatives.Finding Absolute Extrema.1-31 (each of these counts as one problem)
+\end{enumerate}
+
+\section{Challenge Problem}
+One deficit of the \textit{second derivative test} is that it is inconclusive when $f''$ vanishes at a critical point.
+One might hope to have some sort of \textit{third derivative test} which would classify points where $f'(x_0) = f''(x_0) = 0$
+as maxima/minima depending on the sign of $f'''(x_0)$.
+
+Show that there \textit{cannot} be such a test by providing functions $f(x)$ and points $x_0$ where, in addition
+to $f'(x_0) = f''(x_0) = 0$ and $f(x)$ being three times continuously differentiable:
+\begin{enumerate}
+  \item $f'''(x_0) > 0$ and yet $x_0$ is neither a local minimum or local maximum
+  \item $f'''(x_0) < 0$ and yet $x_0$ is neither a local minimum or a local maximum.
+\end{enumerate}
+
+(It turns out that one instead has a fourth, sixth, eighth, etc. derivative test. If you want a fun additional challenge, try formulating these and proving them.)
+
+% Most people don't use these, so they are "commented out"
+% by starting the lines with a "%"
+%\begin{keywords}
+%   \LaTeX, typesetting
+%\end{keywords}
+
+%\begin{AMS}
+%   50C60, 18C25
+%\end{AMS}
+
+%%%%%%%%%%%%%%%%%%%%%%
+% % Here is the start of the Text
+%%%%%%%%%%%%%%%%%%%%%%
+
+\end{document}

@@ -1,0 +1,47 @@
+\input{../../tag-template.tex}
+\documentclass[addpoints,12pt]{exam}
+\input{../../Quizzes/quiz-macros.tex}
+\usepackage{amsmath, amssymb, amsthm, graphicx, float}
+
+\title{Quiz 17: 11/19 Content}
+\author{Garrett Credi}
+\CourseName{MATH 1271}
+\TimeLimit{5 minutes}
+\Semester{Fall 2026}
+\date{11/24/2026}
+\IsQuiz
+
+\begin{document}
+
+\maketitle
+
+\newpage
+
+\begin{questions}
+  \question[5]
+  A velocity function is given for an object moving along a straight line as:
+  \begin{equation*}
+    v(t) = \sin(t) \dfrac{\mathrm{ft}}{\mathrm{s}}.
+  \end{equation*}
+  Find the displacement of the object over the time interval from $t = 0$ seconds to $t = \pi$ seconds.
+  \begin{solution}
+    The displacement is given as
+    \begin{equation}
+      s(\pi) - s(0) = \int_{0}^{\pi} s'(t) \, dt = \int_0^{\pi} v(t) \, dt = \int_0^\pi \sin(t) \, dt.
+    \end{equation}
+    To calculate that definite integral, we appeal to FTC 1, which requires us to have an antiderivative of $\sin(x)$. We know that $\dfrac{d}{dx} \cos(x) = -\sin(x)$, and so $-\cos(x)$ is an antiderivative of $\sin(x)$.
+    We then compute:
+    \begin{align}
+      s(\pi) - s(0) &= \int_0^\pi \sin(t) \, dt \\
+                    &= (-\cos(t))\mid_{t = 0}^{t = \pi} \\
+                    &= -\cos(\pi) - (- \cos(0)) \\
+                    &= - (-1) - (- 1) \\
+                    &= 1 + 1 \\
+                    &= 2
+    \end{align}
+    so the object was displaced by $2$ ft over the interval from $t = 0$ to $t = \pi$ seconds.
+  \end{solution}
+\end{questions}
+
+
+\end{document}

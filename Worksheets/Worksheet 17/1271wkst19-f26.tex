@@ -1,0 +1,129 @@
+\documentclass[10pt, oneside]{amsart}
+\pagestyle{plain}
+\usepackage{parskip, graphicx, amssymb, amsmath, epstopdf, enumitem, amsthm, pgfplots, tikz, tcolorbox, caption, subcaption, multicol, hyperref}
+\usepackage[all,cmtip]{xy}
+\usepackage[mathscr]{euscript}
+\DeclareGraphicsRule{.tif}{png}{.png}{`convert #1 `dirname #1`/`basename #1 .tif`.png}
+\usetikzlibrary{shapes.geometric}
+
+    
+\newtheorem{thm}{Theorem}
+
+\setlength{\tabcolsep}{20pt}
+\renewcommand{\arraystretch}{1.5}
+
+\textheight 642pt
+\footskip 35pt
+\voffset = -40pt
+\addtolength{\oddsidemargin}{-.25in}
+\addtolength{\textwidth}{0.5in}
+
+\begin{document}
+
+{\bf Math 1271 - Worksheet 19} \hfill \emph{11/17/2026}
+
+{\bf\Large 4.2 - Riemann Sums}
+
+\medskip
+
+
+\begin{enumerate}[leftmargin=0pt]
+
+\item[1.] 
+
+\begin{enumerate}
+
+\item[(a)] Evaluate each sum written in sigma notation below:
+
+\begin{enumerate}
+
+\item[(i)] $\displaystyle\sum_{k=1}^5(k^2+2)$
+
+\vspace{1.25in}
+
+\item[(ii)] $\displaystyle\sum_{i=3}^6 (2i-1)$
+
+\vspace{1.25in}
+
+\item[(iii)] $\displaystyle\sum_{n=1}^3\frac{1}{2^n}$
+
+\vspace{1.25in}
+
+\end{enumerate}
+
+\item[(b)] Each sum written in expanded form below can be written as a sum in sigma notation that starts at $i=1$ and runs up to $i=7$. In each case, fill in the formula for the terms being summed up. (Remember to use the index of summation, $i$, as your variable.)
+
+\bigskip
+
+\begin{enumerate}
+
+\item[(i)] $3+7+11+15+\cdots+27=\displaystyle\sum_{i=1}^7$
+
+\bigskip
+\bigskip
+
+\item[(ii)] $4+8+16+32+\cdots+256=\displaystyle\sum_{i=1}^7$
+
+\bigskip
+\bigskip
+
+\end{enumerate}
+
+\end{enumerate}
+
+
+\newpage
+
+\item[2.] Suppose that an object moving along a straight line path has its velocity (in feet per second) at time $t$ (in seconds) given by
+$$v(t)=\frac{1}{2}t^2-3t+\frac{7}{2}$$
+In the following problems, it will be helpful to use the following Riemann Sum calculator: \href{https://www.desmos.com/calculator/a704eeb570}{https://www.desmos.com/calculator/a704eeb570}
+
+\begin{enumerate}
+
+\item[(a)] Compute $M_5$, the midpoint Riemann sum, for $v(t)$ on the time interval $[1,5]$. Be sure to clearly identify the value of $\Delta t$ as well as the sample points $t_1^*, t_2^*,\dots, t_5^*$ that you choose.
+
+\vfill
+
+\item[(b)] Use the Riemann sum calculator to compute $M_{10}$ and $M_{20}$. What exact value do you think the midpoint sum eventually approaches as $n$ increases without bound? What does that number represent in the physical context of the overall problem?
+
+\vspace{1.5in}
+
+\item[(c)] As $n$ increases without bound, does the right sum $R_n$ seem to approach the same value as what you found in the previous part? How about the left sum, $L_n$? Use the Riemann sum calculator to change the sample points to right/left endpoints. 
+
+\vspace{1.5in}
+
+\end{enumerate}
+
+\newpage
+
+\item[3.] Let $f(x)=e^{2x}$ and consider the area between the graph of $f(x)$ and the $x$-axis from $x=-1$ to $x=3$. 
+
+\begin{enumerate}
+
+\item[(a)] Use a right Riemann sum with $n=4$ rectangles to approximate this area. Is this an underapproximation or an overapproximation to the actual value of the area?
+
+\vfill
+
+\item[(b)] Use a left Riemann sum with $n=4$ rectangles to approximate this area. Is this an underapproximation or an overapproximation to the actual value of the area?
+
+\vfill
+
+\item[(c)] Now suppose that $f(x)$ is \emph{any} continuous function that is positive and increasing on the interval $[a,b]$.
+
+\begin{enumerate}
+
+\item[(i)] Under these assumptions, will a right Riemann sum $R_n$ always overapproximate or always underapproximate the exact area under $f(x)$ on $[a,b]$?
+
+\vspace{1.25in}
+
+\item[(i)] Under these assumptions, will a left Riemann sum $L_n$ always overapproximate or always underapproximate the exact area under $f(x)$ on $[a,b]$?
+
+\vspace{1.25in}
+
+\end{enumerate}
+
+\end{enumerate}
+
+\end{enumerate}
+
+\end{document}  

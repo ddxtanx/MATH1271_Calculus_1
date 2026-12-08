@@ -1,0 +1,337 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% % Lines starting with % are comments, which are ignored.
+% % This is a handy way of indicating the date and version of
+% % your document, to wit:
+% %
+% % LaTeX sample file
+% % Modified March, 2002
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{../../tag-template.tex}
+\documentclass{ltx-talk}
+\input{../lecture-macros.tex}
+% % Title and author(s)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\title{Lecture 23: Integration by Parts}
+\author{Garrett Credi}
+\date{12/03/2026}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %
+% % The next command allows your in import encapsulated
+% % postscript files, .epsf or .eps files, which
+% % contain vector graphic image data.
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %   The first thanks indicates your affiliation
+% %
+% %  Just the name here.
+% %
+% % Your mailing address goes at the end.
+% %
+% % \thanks is also how you indicate grant support
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% $ The next command ensures the margins are 1 inch on
+% % all sides.
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\begin{frame}
+  \maketitle
+\end{frame}
+
+\begin{frame}
+  \frametitle{Announcements}
+
+  Exam 3 next week, 12/8 in class at our normal time!
+
+  Review Session from 4-6 PM on Monday 12/7 in Vincent Hall 206.
+
+  No scheduled office hours next week, but if you want to meet w/ me I'm happy to set up a time to meet via email/verbally :)
+\end{frame}
+
+\begin{frame}
+  \frametitle{Quiz Time}
+
+  Let's get into neat rows, spread out, and slay this quiz!
+\end{frame}
+
+\begin{frame}
+  \frametitle{Last Time}
+
+  Last time we discussed how to convert \textit{derivative rules} to \textit{definite integral rules} \pause
+  by ``undoing" the derivative rules via taking antiderivatives \pause
+  and then using FTC 1 to turn \textit{antiderivative rules} into our intended definite integral rules. \pause
+
+  Importantly, we did this in depth for the definite integral version of chain rule: $u$-substitution. 
+
+  \begin{equation}
+    \int\limits_a^b f'(x)g(f(x)) \, dx = \int\limits_{f(a)}^{f(b)} g(u) \, du.
+  \end{equation}
+
+  We then did a myriad of examples.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Today's Goals}
+
+  Today we will start by applying our rule transformation process to 
+  \textit{product rule} and derive the \textit{method of integration by parts.} \pause
+
+  We'll then see how to actually use this method by way of doing maaany MAAANY examples, \pause and culminate our work by determining
+  the best ``hierarchy" of functions that we ought to choose to 
+  simplify during the process of applying the method.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Towards Integration By Parts I}
+  Let's start applying the procedure from last lecture: \pause
+
+  \begin{enumerate}
+    \item Derivative Rule:
+      \[\phantom{(f(x)g(x))' = f'(x)g(x) + f(x)g'(x)}\] \pause
+    \item Derivative Rule $\rightsquigarrow$ Antiderivative Rule by taking Indefinite Integrals: \pause
+      \begin{align}
+        (f(x)g(x))' &= f'(x) g(x) + f(x)g'(x) \\ 
+                    &\downarrow \quad \text{apply indefinite integrals to both sides} \\ \pause
+        \int (f(x)g(x))' \, dx &= \int (f'(x) g(x) + f(x) g'(x)) \, dx \\ \pause
+                               &= \int g(x) f'(x) \, dx + \int f(x) g'(x) \, dx
+      \end{align} \pause
+    \item Simplify LHS and swap sides: \pause
+      \begin{equation}
+        \int g(x) f'(x) \, dx + \int f(x) g'(x) \, dx = f(x)g(x) + C
+      \end{equation}
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Towards Integration by Parts II}
+  \begin{enumerate}
+    \setcounter{enumi}{2}
+    \item \[\int g(x) f'(x) \, dx + \int f(x) g'(x) \, dx = f(x)g(x) + C\] \pause
+
+    \item We actually run into a problem here! \pause On the LHS we have both the normal functions $f(x), g(x)$ \textit{AND} their derivatives $f'(x), g'(x)$ and so we can't really change notation effectively like we could with the other rules. \pause \textbf{This is the fundamental reason why applying integration by parts is going to feel different than applying the other definite integral rules.} \pause
+      
+    \item We \textit{can} at least isolate one of the integral expressions to get
+      \[\int f(x) g'(x) \, dx = f(x) g(x) - \int g(x) f'(x) \, dx + C\] \pause
+    \item FTC 1 to get definite integral rule:
+      \begin{equation}
+        \left.\int\limits_a^b f(x) g'(x) \, dx = (f(x)g(x)) \right\rvert_{x = a}^{x = b} - \int\limits_a^b g(x) f'(x) \, dx
+      \end{equation}
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Integration By Parts}
+  \begin{block}{Integration by Parts}\index{definite integral!integration by parts}\index{integration by parts}
+    The method of integration by parts is a way to compute a difficult integral in terms of a hopefully simpler integral. It takes the form of
+
+    \begin{equation}
+      \left.\int\limits_a^b f(x) g'(x) \, dx = (f(x)g(x))\right\rvert_{x = a}^{x = b} - \int\limits_a^b g(x) f'(x) \, dx.
+    \end{equation} \pause
+
+    A mnemonic to remember it is to introduce simpler variables $u = f(x), v = g(x)$ where, since $f'(x) \, dx = du, g'(x) \, dx = dv$, we get:
+    \begin{equation}
+      \left. \int\limits_a^b u \, dv = (uv)\right\rvert_{a}^b - \int\limits_a^b v \, du \quad \text{or its indefinite form} \quad \int\limits u \, dv = uv - \int v \, du 
+    \end{equation}
+  \end{block}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Applying Integration by Parts I}
+  Not gonna lie, at first glance this seems kind of useless. However, let's start with one of the most famous (and honestly a little sneaky) example of applying it. \pause
+
+  We're going to compute \[\int \ln(x) \, dx\] using integration by parts. \pause
+
+  First, we need to recognize how to fit our intended integral into the form expected by the method of integration by parts
+  \begin{equation}
+    \int \ln(x) \, dx \stackrel{?}{=} \int u \, dv = \int f(x) g'(x) \, dx.
+  \end{equation}
+
+  What must $u,v$ (equivalently $f(x), g(x)$) be then?
+\end{frame}
+
+\begin{frame}
+  \frametitle{Applying Integration by Parts II}
+  If we want
+  \begin{equation}
+    \int \ln(x) \, dx \stackrel{?}{=} \int u \, dv = \int f(x) g'(x) \, dx
+  \end{equation}
+  then, just like with $u$-substitution, we can determine what our ``change of variables" needs to be by \textit{factoring} the integrand. \pause
+
+  How can we factor $\ln(x)$ into a product of two functions? (Equivalently $\ln(x) \, dx$ into a product of a function and the differential of another function?) \pause
+
+  Well, because we're in a simple enough case, there's really only one way to factor $\ln(x)$ into the desired form:
+  \[\ln(x) = \ln(x) \cdot 1 = 1 \cdot \ln(x) \pause \quad \text{or equivalently} \quad \ln(x) \, dx = \ln(x) \cdot (1 \,  dx) = 1 \cdot (\ln(x) \, dx)\]
+\end{frame}
+
+\begin{frame}
+  \frametitle{Applying Integration by Parts III}
+  \begin{equation}
+    \int u \, dv = uv - \int v \, du
+  \end{equation}
+  How can we choose which factorization we ought to use?
+  Well, it turns out that it's in fact forced on us! \pause
+
+  We have exactly two options: either $f(x) = \ln(x), g'(x) = 1$ 
+  or $f(x) = 1, g'(x) = \ln(x)$. \pause
+  From these choices we need to be able to compute the RHS
+  of the integration by parts equation, 
+  so we need to compute $f(x)g(x)$ AND $\int g(x) f'(x) \, dx$. \pause
+
+  If we choose $f(x) = 1, g'(x) = \ln(x)$ do we know what $f(x) g(x)$ and $g(x)f'(x)$ are? \pause The latter is obviously zero, \pause but we have no clue what $g(x)$ is just given that $g'(x) = \ln(x)$ \textit{since that's the indefinite integral we're trying to compute!}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Applying Integration by Parts IV}
+  \begin{gather*}
+    \int u \, dv = uv - \int v \, du \\ \pause
+    u = \ln(x) \quad dv = 1 \cdot dx. \\ \pause
+    du = \pause \frac{dx}{x} \quad v = x. \pause
+  \end{gather*}
+
+  We then compute:
+  \begin{align}
+    \int \ln(x) \, dx &= uv - \int v \, du \\ \pause
+                      &= (\ln(x) \cdot x) - \int x \cdot \frac{dx}{x} \\ \pause
+                      &= x \ln(x) - \int 1 \, dx \\ \pause
+                      &= x \ln(x) - x + C.
+  \end{align} \pause
+\end{frame}
+
+\begin{frame}
+  \frametitle{Applying Integration by Parts V}
+  Notice that the choice $u = \ln(x)$ was super nice,
+  because of the fact that $du = \frac{x}{dx}$, when compared to $\ln(x)$
+  is substantially ``simpler" \pause - we've reduced from a transcendental logarithmic function to a super simple degree $-1$ rational function. \pause
+
+  Let's try $\int \sqrt{x}\ln(x) \, dx$. \pause
+  Now that our integrand is literally a product of factors, we have two obvious choices for how to proceed with integration by parts:
+  \begin{align}
+    u &= \sqrt{x} & dv &= \ln(x) \, dx & \text{OR} \quad u &= \ln(x) & dv &= \sqrt{x} \, dx \\ \pause
+    du &= \frac{dx}{2\sqrt{x}} & v &= x\ln(x) - x & \text{OR} \quad  du &= \frac{dx}{x} & v &= \frac{2}{3}x^{\frac{3}{2}} \\ \pause
+    uv &= \sqrt(x)(x \ln(x) - x) & v \, du &= \dfrac{x \ln(x) - x}{2 \sqrt{x}} & \text{OR} \quad uv &= \dfrac{2}{3} x^{\frac{3}{2}} \ln(x) & v \, du &= \dfrac{2}{3} \sqrt{x} \, dx.
+  \end{align} \pause
+
+  Between
+  \[\dfrac{x \ln(x) - x}{2 \sqrt{x}} \quad \text{OR} \quad \dfrac{2}{3} \sqrt{x}\]
+  which antiderivative do we understand better? \pause The latter!
+\end{frame}
+
+\begin{frame}
+  \frametitle{Applying Integration by Parts VI}
+
+  Note, there is a way we could have guessed the latter choice of $u = \ln(x), dv = \sqrt{x} \, dx$ would have been a better choice than $u = \sqrt{x}, dv = \ln(x) \, dx$. \pause
+
+  It comes down to interpreting the method of integration of parts
+  as a sort of ``negotiation":
+  \begin{enumerate}
+    \item An integration problem offers you an integrand $u \, dv$
+      which you may like, or (more likely) you may find too complicated. \pause
+    \item So you counter-offer and instead try to compute the integral of $v \, du$.
+      \begin{gather*}
+        u \xrightarrow{\text{usually simpler}} du \\ \pause
+        dv \xrightarrow{\text{usually more complicated}} v \pause
+      \end{gather*}
+      So you want to negotiate just right (choose the right $u, dv$)
+      so what you give up in your choice of $dv$ (the complexity of the antiderivative) \pause you more than make up in what you gain from simplifying $u \mapsto du$.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Applying Integration by Parts VII}
+  If we were offered $u \, dv = \sqrt{x} \ln(x) \, dx$
+  and we chose $u = \sqrt{x}$ \pause 
+  then think of what we would gain (from simplification)
+  by countering with $du = \dfrac{1}{2\sqrt{x}}$ \pause
+  NOTHING! In fact arguably we made things more complicated
+  by putting a function in a denominator! \pause
+
+  Instead, if we chose $u = \ln(x)$ then, like before, 
+  we could gain a lot in the deal since $du = \frac{dx}{x}$ - a nice simple rational function. \pause
+
+  For fans of greek myths: choosing $u = \sqrt{x}$ is like if Hercules tried to slay the hydra by just cutting off its heads \pause - $u \mapsto du$ turns the one head of $\sqrt{x}$ into even more heads of $\dfrac{1}{2\sqrt{x}}$. \pause Choosing $u = \ln(x)$ is Hercules realizing he can burn off the head stumps and make $du = \frac{dx}{x}$ to prevent more heads from popping up.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Applying Integration by Parts VIII}
+  Let's beat this Hydra now and compute the integral with our correct choice! \pause
+
+  \begin{align}
+    \int \sqrt{x} \ln(x) \, dx &= uv - \int v \, du & u &= \ln(x), dv = \sqrt{x} \, dx \\ \pause
+                               & & du &= \frac{dx}{x}, v = \frac{2}{3} x^{\frac{3}{2}} \\ \pause
+                               &= \frac{2}{3} x^{\frac{3}{2}} \ln(x) - \int \frac{2}{3} x^{\frac{3}{2}} \cdot \frac{1}{x} \, dx \\ \pause
+                               &= \frac{2}{3}x^{\frac{3}{2}} \ln(x) - \frac{2}{3} \int x^{\frac{1}{2}} \, dx \\ \pause
+                               &= \frac{2}{3}(x^{\frac{3}{2}} \ln(x) - \frac{2}{3} x^{\frac{3}{2}}) + C \\
+                               &= \dfrac{2x^{\frac{3}{2}}}{3}(\ln(x) - \frac{2}{3}) +C
+  \end{align}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Applying Integration by Parts IX}
+  Just as with $u$-substitution, sometimes we need to apply integration by parts multiple times: \pause
+  \begin{align}
+    \int x^2 e^x \, dx &= uv - \int v \, du \pause & u &= x^2, dv = e^x \, dx \\ \pause
+                       & & du &= 2x \, dx, v = e^x \\ \pause
+                       &= x^2 e^x - \int 2x e^x \, dx \\ \pause
+                       &= x^2 e^x - 2 \int x e^x \, dx \\ \pause
+                       &= x^2 e^x - 2 (\mathemoji{poop}\mathemoji{b} - \int \mathemoji{b} \, d \mathemoji{poop}) \pause & \mathemoji{poop} &= x, d\mathemoji{b} = e^x \, dx \\ \pause
+                       & & d \mathemoji{poop} &= dx, \mathemoji{b} = e^x \\ \pause
+                       &= x^2 e^x - 2(x e^x - \int  e^x \, dx) \\ \pause
+                       &= x^2 e^x - 2xe^x + 2e^x + C
+  \end{align}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Applying Integration by Parts X}
+  Sometimes we end up with an equation to solve: \pause
+  \begin{align}
+    \int \sin(x) e^x \, dx &= uv - \int v \, du \pause & u &= \sin(x), dv = e^x \, dx \\ \pause
+                           & & du &= \cos(x) \, dx, v = e^x \\ \pause
+                           &= \sin(x)e^x - \int \cos(x) e^x \, dx \\ \pause
+                           &= \sin(x) e^x - (wz - \int z \, dw) & w &= \cos(x), dz = e^x \, dx \\ \pause
+                           & & dw &= - \sin(x) \, dx  z = e^x \\ \pause
+                           &= \sin(x) e^x - (\cos(x)e^x - \int - \sin(x) e^x \, dx) \\ \pause
+    \int \sin(x) e^x \, dx &= \sin(x)e^x - \cos(x)e^x - \int\sin(x)e^x \, dx \\ \pause
+    \int\sin(x) e^x \, dx &= \dfrac{\sin(x)e^x - \cos(x)e^x}{2} + C
+  \end{align}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Applying Integration by Parts XI}
+  And sometimes... \pause
+  \begin{align}
+    \int x^7 e^{x^8} \, dx &= uv - \int v \, du & u &= x^7, dv = e^{x^8} \, dx \\ \pause
+                           & & du &= 7x^6 \, dx, dv = \pause ? \\ \pause
+  \end{align}
+  we do too much work when we can use $u$-substitution!
+  \begin{align}
+    \int x^7 e^{x^8} \, dx &= \int e^u \frac{du}{7} & u&=x^8, du = 7x^7 \, dx \\ \pause
+                           &= \frac{1}{7} e^u + C \\ \pause
+                           &= \frac{1}{7}e^{x^8} + C
+  \end{align}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Hierarchy of Evil}
+  We saw in previous examples that functions like $\sqrt{x}$ and $e^x$
+  are particularly ``evil" when it comes to the choosing them as ``the $u$"
+  in an integration by parts problem. Let's draw a useful diagram that'll help remind us what functions are ``good candidates" when it comes to choosing them as ``the $u$".
+
+  \vspace{5in}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Worksheet Time!}
+
+  Let's get into groups and work on the worksheet.
+\end{frame}
+
+\begin{frame}
+  \frametitle{End of Class!}
+
+  That's all folks! :)
+\end{frame}
+\end{document}

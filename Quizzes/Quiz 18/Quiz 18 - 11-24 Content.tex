@@ -1,0 +1,43 @@
+\input{../../tag-template.tex}
+\documentclass[addpoints,12pt]{exam}
+\input{../../Quizzes/quiz-macros.tex}
+\usepackage{amsmath, amssymb, amsthm, graphicx, float}
+
+\title{Quiz 18: 11/24 Content}
+\author{Garrett Credi}
+\CourseName{MATH 1271}
+\TimeLimit{5 minutes}
+\Semester{Fall 2026}
+\date{12/01/2026}
+\IsQuiz
+
+\begin{document}
+
+\maketitle
+
+\newpage
+
+\begin{questions}
+  \question[5] Let 
+  \[f(x) = \int\limits_1^x t^7 \, dt.\]
+  Evaluate the following:
+  \begin{itemize}
+    \item $f'(x) = \underline{\hspace{3in}}$
+    \item $f'(-6) = \underline{\hspace{3in}}$
+  \end{itemize}
+  You do not need to simplify any arithmetic expressions.
+  
+  \begin{solution}
+    By FTC 2:
+    \begin{align}
+      \dfrac{d}{dx} f(x) &= \dfrac{d}{dx} \int_1^x t^7 \, dt \\
+                         &= x^7
+    \end{align}
+
+    and so $f'(-6) = (-6)^7$
+  \end{solution}
+
+\end{questions}
+
+
+\end{document}

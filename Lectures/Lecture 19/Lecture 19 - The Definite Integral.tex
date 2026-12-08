@@ -1,0 +1,418 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% % Lines starting with % are comments, which are ignored.
+% % This is a handy way of indicating the date and version of
+% % your document, to wit:
+% %
+% % LaTeX sample file
+% % Modified March, 2002
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{../../tag-template.tex}
+\documentclass{ltx-talk}
+\input{../lecture-macros.tex}
+% % Title and author(s)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\title{Lecture 19 - The Definite Integral}
+\author{Garrett Credi}
+\date{11/17/2026}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %
+% % The next command allows your in import encapsulated
+% % postscript files, .epsf or .eps files, which
+% % contain vector graphic image data.
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %   The first thanks indicates your affiliation
+% %
+% %  Just the name here.
+% %
+% % Your mailing address goes at the end.
+% %
+% % \thanks is also how you indicate grant support
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% $ The next command ensures the margins are 1 inch on
+% % all sides.
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\begin{frame}
+  \maketitle
+\end{frame}
+
+\begin{frame}
+  \frametitle{Announcements}
+
+  Exam 2 is fully graded, regrade requests open until 11/24 at 11:59PM.
+
+  I currently have no plans to curve or otherwise adjust the weights of questions on the exam
+  as there are factors that more obviously correlate with the distribution than difficulty of the exam.
+
+  If you have questions or concerns about your performance, please chat with me in office hours, after the lecture portion of class,
+  or we can choose a different meeting time via email.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Quiz Time}
+
+  Reminder: 15 minute quiz today. Recommended breakdown: 10 mins for the applied optimization problem,
+  5 mins for the Riemann Sums problem.
+
+  Let's get into neat rows, spread out, and slay this quiz!
+\end{frame}
+
+\begin{frame}
+  \frametitle{Previous Class Review I}
+
+  Last class: \pause
+  \begin{itemize}
+    \item Constructed a way to take a non-constant velocity function and compute the displacement
+      it induces. \pause
+    \item This used \textit{Riemann Sums}: $\sum\limits_{i = 1}^N f(t_i^*) \Delta t_i$
+    \item We had \textcolor{red}{left}, \textcolor{blue}{right} and \textcolor{green}{middle} (resp.) Riemann sums specifically:
+      \begin{equation}
+        \color{red} \sum\limits_{i = 0}^{N - 1} f(a + \dfrac{b - a}{N} \cdot i) \cdot \dfrac{b - a}{N}, \quad
+        \color{blue} \sum\limits_{i = 1}^N f(a + \dfrac{b - a}{N} \cdot i) \cdot \dfrac{b - a}{N}, \quad
+        \color{green}\sum\limits_{i = 0}^{N - 1} f((a + \dfrac{b - a}{2N}) + \dfrac{b - a}{N} \cdot i) \cdot \dfrac{b - a}{N}
+      \end{equation} \pause
+    \item The \textit{definite integral} was the limit of these Riemann Sums: 
+      \begin{equation}
+        \int\limits_a^b f(x) \, dx := \lim\limits_{\Delta t_i \rightarrow 0} \sum_{i = 1}^N f(t_i^*) \Delta t_i
+      \end{equation}
+      Here $f(x)$ is called the \textit{integrand}\index{definite integral!integrand}\pause
+    \item We saw that $\int_a^b f(x) \, dx$ also computed the \textit{signed area under the curve} of $y = f(x)$ from $x = a$ to $x = b$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Intuition}
+  The intuition behind what we did yesterday is similar to the intuition for derivatives: \pause
+  \begin{minipage}{0.45\textwidth}
+    Derivatives: 
+    \begin{itemize}
+      \item Have a limit definition: 
+        \begin{equation}
+         f'(x) = \lim\limits_{h \rightarrow 0} \dfrac{f(x+h) - f(x)}{h} 
+        \end{equation}
+      \item Have important analytical properties: $f'(x_0)$ is the slope of the best linear approx. to $f(x)$ at $x = x_0$
+      \item Have important geometric properties: $f'(x_0)$ is the slope of the line tangent to $y = f(x)$ at $x = x_0$
+      \item Have important physical properties: if $s(t)$ is a position function, $s'(t)$ is a velocity function
+    \end{itemize}
+  \end{minipage}\pause %
+  \begin{minipage}{0.45\textwidth}
+    Definite Integrals:
+    \begin{itemize}
+      \item Have a limit definition: $\int\limits_a^b f(x) \, dx = \lim_{\Delta t_i \rightarrow 0} \sum\limits_{i = 1}^N f(t_i^*)\Delta t_i$
+      \item Have important analytical properties: ``they undo derivatives" (next lecture!)
+      \item Have important geometric properties: $\int\limits_a^b f(x) \, dx$ is the signed area under the curve of $y = f(x)$ from $x = a$ to $x = b$
+      \item Have important physical properties: if $v(t)$ is a velocity function, $\int\limits_a^b v(t) \, dt$ gives the displacement from $t = a$ to $t = b$
+    \end{itemize}
+  \end{minipage}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Today's Goals}
+  Just like we did with derivatives,
+  we'll start our exploration of the definite integral by: \pause
+  \begin{itemize}
+    \item Developing some useful properties of it \pause
+    \item Connecting it to a (seemingly) unrelated useful concept \pause
+    \item Seeing how much we can actually use the limit definition \pause
+  \end{itemize}
+
+  We'll avoid using the limit definition as much as possible for most of today, and instead use the (hopefully more intuitive) interpretation as area under the curve.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Definite Integrals of Linear Functions I}
+  Recall from last lecture that we computed:
+  \begin{equation}
+    \int\limits_0^1 t \, dt = \dfrac{1}{2}
+  \end{equation}
+  by recognizing the signed area under the graph of $y = x$ from $x = 0$
+  to $x = 1$ was \pause a \textit{triangle}! \pause
+
+  What about a general linear function $y = mx + b$ between any bounds $x = x_0$ to $x = x_1$? What shape is formed under the graph in that case? \pause
+
+  \textit{A trapezoid!}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Definite Integrals of Linear Function II}
+  \vspace{\stretch{1}}
+  Given some trapezoid: 
+  \vspace{\stretch{1}}
+
+  What is the formula for it's area? \pause It's $\dfrac{1}{2} (\ell_0 + \ell_1) h$! \pause
+
+  In our case, for the area under the graph of $y = f(x) = mx + b$ from $x = x_0$ to $x = x_1$, this means: \pause
+  \begin{equation}
+    \ell_0 = f(x_0) = mx_0 + b, \quad \pause \ell_1 = f(x_1) = mx_1 + b, \quad \pause h = x_1 - x_0
+  \end{equation} 
+  \vspace{\stretch{0.75}}
+\end{frame}
+\begin{frame}
+  \frametitle{Definite Integrals of Linear Functions III}
+  Simplifying the resulting expression, we get:
+  \begin{align}
+    \int\limits_{x_0}^{x_1} (mx + b) \, dx &= \dfrac{1}{2}(\ell_0 + \ell_1) \cdot h \\ \pause
+                                           &= \dfrac{1}{2}(mx_0 + b + mx_1 + b)\cdot(x_1 - x_0) \\ \pause
+                                           &= \left(\dfrac{m}{2}x_1^2 + bx_1\right) - \left(\dfrac{m}{2}x_0^2 + bx_0\right)
+  \end{align} \pause
+
+  (Spoiler Alert: the expressions inside the parentheses
+  that look like $F(x) = \dfrac{m}{2}x^2 + bx$ have the property
+  that $F'(x) = f(x) = mx + b$)
+\end{frame}
+
+\begin{frame}
+  \frametitle{Definite Integrals of Linear Functions IV}
+  (For searching later).
+
+  \begin{alertblock}{Definite Integrals of Linear Functions}\index{definite integral!of linear function}
+    \begin{equation}
+      \int\limits_{x_0}^{x_1} (mx + b) \, dx = \left(\dfrac{m}{2}x_1^2 + bx_1\right) - \left(\dfrac{m}{2}x_0^2 + bx_0\right)
+    \end{equation}
+  \end{alertblock} \pause
+
+  We did this without computing any limits of Riemann sums which is nice! \pause
+
+  Unfortunately, there are only so many shapes with nice area formulae, and even fewer functions which have the areas under their graphs in these shapes, so we need to start making more general statements.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Integral Properties I}
+
+  In fact, we actually can already compute definite integrals of \textit{any} function \pause over very specific regions. \pause
+
+  \begin{alertblock}{Definite Integrals Over A Point}\index{definite integral!over a point}
+    For any function $f(x)$, 
+    \begin{equation}
+      \int\limits_{a}^a f(x) \, dx = \pause 0
+    \end{equation}
+  \end{alertblock} \pause
+
+  Why?
+  \begin{itemize}
+    \item Geometrically:
+    \item Limit Defn. Wise:
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Integral Properties II}
+
+  Motivated by that previous example, let's try and see how much we can learn about how the definite integral changes \textit{as we change the bounds} for some specific, general function $f(x)$! \pause
+
+  What are the different ways we can change/break up the bounds of our definite integral/the interval against which we're integrating? \pause
+
+  \begin{itemize}
+    \item 
+    \item 
+  \end{itemize} \pause
+
+  How can we change the integrand or combine it with other functions?
+
+  \begin{itemize}
+    \item
+    \item 
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Integral Properties: Subdivision I}
+  Say we have some interval $[a, b]$ and a function $f(x)$
+  we want to integrate along that interval.
+  We'll assume that $a \leq b$, and that we have some
+  point $c$ where $a \leq c \leq b$ so that
+  $[a,b]$ divides into $[a,c]$ then $[c,b]$.
+
+  How might
+  \begin{equation*}
+    \int\limits_a^b f(x)\, dx, \quad \int\limits_a^c f(x)\, dx, \quad \int\limits_c^b f(x)\, dx
+  \end{equation*}
+  relate?
+\end{frame}
+
+\begin{frame}
+  \frametitle{Integral Properties: Subdivision II}
+  Let's think of it in terms of signed area!
+  \vspace{\stretch{0.75}} \pause
+  
+  So the (signed) area under the graph of $f(x)$ from $x = a$ to $x = b$
+  is \pause \textit{literally} just the (signed) area from $x = a$ to $x = c$ plus the (signed) area from $x = c$ to $x = b$! \pause
+
+  \begin{alertblock}{Subdividing Interval of Integration}\index{definite integral!subdividing interval}
+    For a function $f(x)$ and real numbers $a \leq c \leq b$,
+    \begin{equation}
+      \int\limits_a^b f(x) \, dx = \int\limits_a^c f(x) \, dx + \int\limits_c^b f(x) \, dx
+    \end{equation} \pause
+
+    (If they all exist)
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Integral Properties: Reversal I}
+  We can also \textit{reverse the direction} of an interval $[a,b]$
+  \pause where instead of starting at $x = a$ and going to $x = b$, \pause
+  we start at $x = b$ and go to $x = a$. \pause
+
+  How does this affect the definite integral/geometry/Riemann sum?
+\end{frame}
+
+\begin{frame}
+  \frametitle{Integral Properties: Reversal II}
+  Recall that the definite integral gave \textit{signed} area \pause -
+  heights that started at $y = 0$ and went \textit{below} the $x$-axis
+  gave areas that \textit{negatively} contributed. \pause
+
+  If $a \leq b$ then since going from $x = a$ to $x = b$
+  is a \textit{positive} change in $x$, this means the
+  ``widths" of all the tiny rectangle areas are positive. \pause
+
+  If we go from $x = b$ to $x = a$ instead, then we get a \textit{negative}
+  change in $x$, giving a \textit{negative} width of the tiny rectangles.
+  This would \textit{reverse} the sign on the area of the rectangles.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Integral Properties: Reversal III}
+  In terms of the Riemann Sum,
+  if we change from starting at $x = a$ and ending at $x = b$,
+  to instead starting at $x = b$ and ending at $x = a$ then: \pause
+
+  \begin{itemize}
+    \item The points in any partition \pause stay the same \pause
+    \item The order in which we sum them \pause reverses \pause
+  \end{itemize}
+
+  So: \pause
+  \begin{itemize}
+    \item The terms $f(t_i^*)$ inside the Riemann sum \pause stay the same \pause
+    \item The terms $\Delta t_i = t_{i +1} - t_i$ \pause instead turn into $t_i - t_{i +1}$ (order reversed) \pause and since $t_i - t_{i + 1} = -(t_{i + 1} - t_i)$ this introduces a negative sign to each summand of the Riemann Sum.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Integral Properties: Reversal IV}
+
+  We could also try using our subdivision properties!
+
+  \begin{align}
+    0 &= \int\limits_a^a f(x) \, dx \\ \pause
+      &= \int\limits_a^b f(x) \, dx + \int\limits_b^a f(x) \, dx.
+  \end{align} \pause
+
+  All of these different reasons then give us:
+
+  \begin{alertblock}{Reversal Of Integration}\index{definite integral!reversal}
+    \begin{equation}
+      \int\limits_b^a f(x) \, dx = - \int\limits^b f(x) \, dx
+    \end{equation}
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Integral Properties: Linearity I}
+  Now let's change our integrand!
+
+  If we take a shape and scale it's height by some constant factor $c$, how does it's area change? \pause Scaling the height $\implies$ scaling the area by a factor of $c$. \pause
+
+  \begin{alertblock}{Scaling Integrands}\index{definite integral!scaling}
+    For a constant factor $c$,
+    \begin{equation}
+      \int\limits_a^b c \cdot f(x) \, dx = c \int\limits_a^b f(x) \, dx
+    \end{equation} 
+  \end{alertblock} \pause
+
+  (Exercise: What does this look like in terms of the Riemann Sum?)
+\end{frame}
+
+\begin{frame}
+  \frametitle{Integral Properties: Linearity II}
+  Now let's combine integrands!
+
+  If we take two functions $f(x)$ and $g(x)$ and add them, how does the integral change? \pause
+
+  In terms of Riemann Sums: \pause
+  \begin{align}
+    \int\limits_a^b (f(x) + g(x)) \, dx &= \lim\limits_{\Delta t \rightarrow 0} \sum\limits_{i = 1}^N (f(t_i^*) + g(t_i^*))\Delta t_i \\ \pause
+                                        &=\lim\limits_{\Delta t \rightarrow 0} \sum\limits_{i = 1}^N (f(t_i^*) \Delta t_i + g(t_i^*) \Delta t_i) \\ \pause
+                                        &= \left(\lim\limits_{\Delta t \rightarrow 0} \sum\limits_{i = 1}^N f(t_i^*) \Delta t_i\right) + \left(\lim\limits_{\Delta t \rightarrow 0} \sum\limits_{i = 1}^N g(t_i^*) \Delta t_i\right) \\ \pause
+                                        &= \left(\int_a^b f(x) \, dx\right) + \left(\int_a^b g(x) \, dx\right)
+  \end{align}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Integral Properties: Linearity III}
+  This means that:
+  \begin{alertblock}{Additivity of the Definite Integral}\index{definite integral!additivity}
+    \begin{equation}
+      \int\limits_a^b (f(x) + g(x)) \, dx = \left(\int\limits_a^b f(x) \, dx\right) + \left(\int\limits_a^b g(x) \, dx\right)
+    \end{equation} \pause
+    (Assuming both exist)
+  \end{alertblock} \pause
+
+  (Exercise: What does this look like in terms of (signed) areas?)
+\end{frame}
+
+\begin{frame}
+  \frametitle{Average Value I}
+  The integral also has a neat and unexpected connection to the average value of a function $f(x)$ over an interval $[a,b]$. \pause
+
+  Recall the average value (or mean) of a list of numbers
+  $y_1, y_2, \ldots, y_N$ is defined to be:
+  \begin{equation}
+    AVG := \dfrac{\sum\limits_{i = 1}^N y_i}{N}
+  \end{equation} \pause
+
+  How might we extend this to the average value of a function?
+\end{frame}
+
+\begin{frame}
+  \frametitle{Average Value II}
+  First, we should come up with some ``random sample" of points
+  $x_i$ in $[a,b]$ at which to evaluate $f(x)$, \pause
+  and then average those $f(x_i)$ values we find. \pause
+
+  Do we already have a notion of ``a choice of $N$ points" in $[a,b]$? \pause
+  Yes! A partition!
+\end{frame}
+
+\begin{frame}
+  \frametitle{Average Value III}
+  Let's define the average value of a function $f(x)$ along an interval $[a,b]$ to be the limit of that approximate average over partitions $P$ as $\Delta t \rightarrow 0$: \pause
+
+  \begin{align}
+    AVG_{[a,b]}(f(x)) &= \lim\limits_{\Delta t \rightarrow 0} \dfrac{\sum_{i = 1}^N f(t_i^*)}{N} \\ \pause
+                      &= \lim\limits_{\Delta t \rightarrow 0} \sum\limits_{i = 1}^n f(t_i^*) \cdot \dfrac{1}{N} \\ \pause
+                      &= \dfrac{1}{b - a}\lim\limits_{\Delta t \rightarrow 0} \sum\limits_{i = 1}^n f(t_i^*) \cdot \dfrac{b - a}{N} \\ \pause
+                      &= \dfrac{\int_a^b f(x) \, dx}{b - a}
+  \end{align}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Average Value IV}
+  This then gives us, 
+  \begin{alertblock}{Average Value of a Function}\index{average value of a function}\index{definite integral!giving average value}
+    \begin{equation}
+      AVG_{[a,b]}(f(x)) = \dfrac{\int\limits_a^b f(x) \, dx}{b - a}
+    \end{equation}
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Worksheet Time}
+
+  Let's get into groups and work on the worksheet!
+\end{frame}
+
+\begin{frame}
+  \frametitle{End of Class1}
+
+  That's all folks!
+\end{frame}
+\end{document}

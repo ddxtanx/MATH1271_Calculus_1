@@ -1,0 +1,145 @@
+\documentclass[10pt, oneside]{amsart}
+\pagestyle{plain}
+\usepackage{parskip, graphicx, amssymb, amsmath, epstopdf, enumitem, amsthm, pgfplots, tikz, tcolorbox, caption, subcaption, multicol, hyperref}
+\usepackage[all,cmtip]{xy}
+\usepackage[mathscr]{euscript}
+\DeclareGraphicsRule{.tif}{png}{.png}{`convert #1 `dirname #1`/`basename #1 .tif`.png}
+\usetikzlibrary{shapes.geometric}
+
+    
+\newtheorem{thm}{Theorem}
+
+\setlength{\tabcolsep}{20pt}
+\renewcommand{\arraystretch}{1.5}
+
+\textheight 642pt
+\footskip 35pt
+\voffset = -40pt
+\addtolength{\oddsidemargin}{-.25in}
+\addtolength{\textwidth}{0.5in}
+
+\begin{document}
+
+{\bf Math 1271 - Worksheet 22} \hfill \emph{12/1/2026}
+
+{\bf\Large 5.1, 5.2 - Antiderivatives \& The Second Fundamental Theorem of Calculus}
+
+\medskip
+
+
+\begin{enumerate}[leftmargin=0pt]
+
+\item[1.] The function $f$ is pictured below. Assume that $f$ is a piecewise function whose parts are either portions of straight lines or portions of circles, as pictured.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+ Grid
+\draw[dotted] (0,-1.75) grid (7.5,1.75); 
+ Axes
+\draw[->] (0,0) -- (7.6,0)node[anchor=north] {\footnotesize{$\;$}};
+\draw[->] (0,-1.75)--(0,1.75)node[anchor=east] {\footnotesize{$\;$}};
+
+\draw[very thick,-] [smooth,samples=100,domain=0:1] plot({\x},{\x});
+\draw[very thick,-] [smooth,samples=100,domain=1:2] plot({\x},{sqrt(1-((\x)-1)^2)});
+\draw[very thick,-] [smooth,samples=100,domain=2:3] plot({\x},{2-(\x)});
+\draw[very thick,-] [smooth,samples=100,domain=3:4] plot({\x},-1);
+\draw[very thick,-] [smooth,samples=100,domain=4:5] plot({\x},{(\x)-5});
+\draw[very thick,-] [smooth,samples=100,domain=5:7] plot({\x},{sqrt(1-((\x)-6)^2)});
+
+
+\node[anchor=north] at (1,0)  {$1$};
+\node[anchor=north] at (2,0)  {$2$};
+\node[anchor=north] at (3,0)  {$3$};
+\node[anchor=north] at (4,0)  {$4$};
+\node[anchor=north] at (5,0)  {$5$};
+\node[anchor=north] at (6,0)  {$6$};
+\node[anchor=north] at (7,0)  {$7$};
+
+\node[anchor=east] at (0,-1)  {$-1$};
+\node[anchor=east] at (0,1)  {$1$};
+\end{tikzpicture}
+\end{center}
+
+In addition, let $A$ be the integral function defined by the rule $A(x)=\displaystyle\int_2^x f(t)\;dt$.
+
+\begin{enumerate}
+
+\item[(a)] Compute the exact values of $A(1)$ and $A(3)$. 
+
+\vfill
+
+\item[(b)] Compute the exact values of $A'(1)$ and $A'(3)$.
+
+\vfill
+
+\item[(c)] On which intervals is $A(x)$ increasing? On which intervals is it decreasing?
+
+\vfill
+
+\item[(d)] On which intervals is $A(x)$ concave up? On which intervals is it concave down?
+
+\vfill
+
+\newpage
+
+\item[(e)] Find the absolute maximum value and the absolute minimum value of $A(x)$ on the interval $[0,7]$.
+
+\vfill
+
+\item[(f)] If $B(x)=\displaystyle\int_0^{2x+1}f(t)\;dt$, then what is the exact value of $B'(1)$?
+
+\vfill
+
+\end{enumerate}
+
+\newpage
+
+
+
+\item[2.] 
+
+\begin{enumerate}
+
+\item[(a)] Suppose that $f'(t)=\sin(t)+\cos(t)$ and $f(\tfrac{\pi}{2})=3$. What is $f(t)$?
+
+\vspace{3.5in}
+
+\item[(b)] Suppose that $g''(x)=8x^3+5$, $g'(1)=8$, and $g(1)=0$. What is $g(x)$?
+
+\vfill
+
+\end{enumerate}
+
+
+
+\newpage
+
+\item[3.] Evaluate each of the following derivatives and definite integrals. In each case, be careful about the order of the derivative and the integral.
+
+\begin{enumerate}
+
+\item[(a)] $\displaystyle\frac{d}{dx}\left[\int_4^x e^{t^2}\;dt\right]$
+
+\vfill
+
+\item[(b)] $\displaystyle\int_{-2}^x \frac{d}{dt}\left[\frac{t^4}{1+t^4}\right]\;dt$
+
+\vfill
+
+\item[(c)] $\displaystyle\frac{d}{dx}\left[\int_x^1 \cos(t^3)\right]\;dt$
+
+\vfill
+
+\item[(d)] $\displaystyle\int_3^x \frac{d}{dt}\left[\ln(1+t^2)\right]\;dt$
+
+\vfill
+
+\item[(e)] $\displaystyle\frac{d}{dx}\left[\int_4^{x^3} \sin(t^2)\;dt\right]$
+
+\vfill
+
+\end{enumerate}
+
+\end{enumerate}
+
+\end{document}  

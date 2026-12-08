@@ -1,0 +1,94 @@
+\documentclass[10pt, oneside]{amsart}
+\pagestyle{plain}
+\usepackage{parskip, graphicx, amssymb, amsmath, epstopdf, enumitem, amsthm, pgfplots, tikz, tcolorbox, caption, subcaption, multicol, hyperref}
+\usepackage[all,cmtip]{xy}
+\usepackage[mathscr]{euscript}
+\DeclareGraphicsRule{.tif}{png}{.png}{`convert #1 `dirname #1`/`basename #1 .tif`.png}
+\usetikzlibrary{shapes.geometric}
+
+    
+\newtheorem{thm}{Theorem}
+
+\setlength{\tabcolsep}{20pt}
+\renewcommand{\arraystretch}{1.5}
+
+\textheight 642pt
+\footskip 35pt
+\voffset = -40pt
+\addtolength{\oddsidemargin}{-.25in}
+\addtolength{\textwidth}{0.5in}
+
+\begin{document}
+
+{\bf Math 1271 - Worksheet 24} \hfill \emph{12/10/2026}
+
+{\bf\Large 5.3, 5.4 - Integration Techniques}
+
+\medskip
+
+
+\begin{enumerate}[leftmargin=0pt]
+
+\item[1.] Use Integration by Parts to evaluate each of the following integrals.
+
+\begin{enumerate}
+
+\item[(a)] $\displaystyle\int te^{-t}\;dt$
+
+\vfill
+
+\item[(b)] $\displaystyle\int 4x\sin(3x)\;dx$
+
+\vfill
+
+\item[(c)] $\displaystyle\int z\sec^2(z)\;dz$
+
+\vfill
+
+\item[(d)] $\displaystyle\int_1^e x\ln(x)\;dx$
+
+\vfill
+
+\end{enumerate}
+
+\newpage
+
+
+
+\item[2.] Use the integration techniques covered this semester to evaluate each of the following integrals. Note that sometimes a $u$-substitution and/or integration by parts is not required!
+
+\begin{enumerate}
+
+\item[(a)] $\displaystyle\int \dfrac{8x^3}{(1+x^4)^2}\;dx$
+
+\vfill
+
+\item[(b)] $\displaystyle\int_1^2 \dfrac{x}{x^2-9}\;dx$
+
+\vfill
+
+\item[(c)] $\displaystyle\int_1^9 \dfrac{\sqrt{x}-2x^2}{x}\;dx$
+
+\vfill
+
+\newpage
+
+\item[(d)] $\displaystyle\int x^2\cos(x/2)\;dx$
+
+\vfill
+
+\item[(e)] $\displaystyle\int_0^1 \frac{e^x}{1+e^{2x}}\;dx$ \quad (Hint: $e^{2x}=(e^x)^2$)
+
+\vfill
+
+\item[(f)] $\displaystyle\int \left(\dfrac{1-x}{x}\right)^2\;dx$
+
+\vfill
+
+\end{enumerate}
+
+
+
+\end{enumerate}
+
+\end{document}  

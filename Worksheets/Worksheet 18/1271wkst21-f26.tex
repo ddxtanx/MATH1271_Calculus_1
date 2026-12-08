@@ -1,0 +1,164 @@
+\documentclass[10pt, oneside]{amsart}
+\pagestyle{plain}
+\usepackage{parskip, graphicx, amssymb, amsmath, epstopdf, enumitem, amsthm, pgfplots, tikz, tcolorbox, caption, subcaption, multicol, hyperref}
+\usepackage[all,cmtip]{xy}
+\usepackage[mathscr]{euscript}
+\DeclareGraphicsRule{.tif}{png}{.png}{`convert #1 `dirname #1`/`basename #1 .tif`.png}
+\usetikzlibrary{shapes.geometric}
+
+    
+\newtheorem{thm}{Theorem}
+
+\setlength{\tabcolsep}{20pt}
+\renewcommand{\arraystretch}{1.5}
+
+\textheight 642pt
+\footskip 35pt
+\voffset = -40pt
+\addtolength{\oddsidemargin}{-.25in}
+\addtolength{\textwidth}{0.5in}
+
+\begin{document}
+
+{\bf Math 1271 - Worksheet 21} \hfill \emph{11/24/2026}
+
+{\bf\Large 4.4 - The Fundamental Theorem of Calculus}
+
+\medskip
+
+
+\begin{enumerate}[leftmargin=0pt]
+
+\item[1.]
+
+\begin{enumerate}
+
+\item[(a)] Use your knowledge of derivatives of basic functions to complete the table of antiderivatives below.  
+
+\begin{center}
+\begin{tabular}{c|c}
+Original function $f(x)$ & Antiderivative $F(x)$\\
+\hline\\[-9pt]
+$k$ (where $k$ is a constant) & \\[5pt]
+$x^n$ ($n\neq-1$) & \\[5pt]
+$x^{-1}=\frac{1}{x}$ ($x>0$) & \\[5pt]
+$\sin(x)$ & \\[5pt]
+$\cos(x)$ & \\[5pt]
+$\sec(x)\tan(x)$ & \\[5pt]
+$\csc(x)\cot(x)$ & \\[5pt]
+$\sec^2(x)$ & \\[5pt]
+$\csc^2(x)$ & \\[5pt]
+$e^x$ & \\[5pt]
+$a^x$ ($a>1$) & \\[5pt]
+$\frac{1}{1+x^2}$ & \\[10pt]
+$\frac{1}{\sqrt{1-x^2}}$ & \\[5pt]
+\end{tabular}
+\end{center}
+
+\item[(b)] Use this table to help you compute the following definite integrals:
+
+\begin{enumerate}
+
+\item[(i)] $\displaystyle\int_0^1 x^3-x-e^x+2\;dx$
+
+\vfill
+
+\item[(ii)] $\displaystyle\int_0^{\pi/3} 2\sin(t)-4\cos(t)+\sec^2(t)-\pi\;dt$
+
+\vfill
+
+\newpage
+
+\item[(iii)] $\displaystyle\int_0^8 \sqrt[3]{x}-x^2\;dx$
+
+\vfill
+
+\item[(iv)] $\displaystyle\int_1^{\sqrt{3}}\dfrac{3}{1+z^2}\;dz$
+
+\vfill
+
+\item[(v)] $\displaystyle\int_0^1 2^x(1+2^{-x})\;dx$
+
+\vfill
+
+\item[(vi)] $\displaystyle\int_0^{\pi/4} \frac{1+\cos^2(x)}{\cos^2(x)}\;dx$
+
+\vfill
+
+\end{enumerate}
+
+\end{enumerate}
+
+\newpage
+
+
+\item[2.] During a 40-minute workout, a person riding an exercise machine burns calories at a rate of 
+$c(t)$ calories per minute, where $c(t)$ is given by the formula
+$$c(t)=\begin{cases} -0.05t^2+t+10 &\text{if $0\leq t\leq 10$}\\ 15 &\text{if $10<t<30$}\\ -0.05t^2+3t-30 &\text{if $30\leq t\leq 40$}\end{cases}$$
+A graph of $c(t)$ is given below:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.25]
+ Grid
+\draw[dotted] (0,0) grid (43,23); 
+ Axes
+\draw[->] (0,0) -- (43,0)node[anchor=north] {\footnotesize{$t$}};
+\draw[->] (0,0)--(0,23)node[anchor=east] {\footnotesize{$c(t)$}};
+
+\draw[very thick,-] [smooth,samples=100,domain=0:10] plot({\x},{-0.05*(\x)^2+(\x)+10});
+\draw[very thick,-] [smooth,samples=100,domain=10:30] plot({\x},{15});
+\draw[very thick,-] [smooth,samples=100,domain=30:40] plot({\x},{-0.05*(\x)^2+3*(\x)-30});
+
+\node[anchor=north] at (5,0)  {$5$};
+\node[anchor=north] at (10,0)  {$10$};
+\node[anchor=north] at (15,0)  {$15$};
+\node[anchor=north] at (20,0)  {$20$};
+\node[anchor=north] at (25,0)  {$25$};
+\node[anchor=north] at (30,0)  {$30$};
+\node[anchor=north] at (35,0)  {$35$};
+\node[anchor=north] at (40,0)  {$40$};
+
+\node[anchor=east] at (0,5)  {$5$};
+\node[anchor=east] at (0,10)  {$10$};
+\node[anchor=east] at (0,15)  {$15$};
+\node[anchor=east] at (0,20)  {$20$};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+
+\item[(a)] What is the (exact) total number of calories the person burns during the first 10 minutes of their workout?
+
+\vfill
+
+\item[(b)] Let $C(t)$ be an antiderivative of $c(t)$. What is the meaning of $C(40)-C(0)$ in the context of the person exercising?
+
+\begin{enumerate}
+\item[(i)] It measures the rate at which the person is burning calories after 40 minutes of working out.
+\item[(ii)] It measures the rate at which the person is burning calories after 40 seconds of working out.
+\item[(iii)] It measures the total calories burned during the 40-minute workout.
+\item[(iv)] It measures the total calories burned during the first 40 seconds of the workout.
+\end{enumerate}
+
+\bigskip
+
+\item[(c)] Determine the (exact) value of $C(40)-C(0)$.
+
+\vfill
+
+\newpage
+
+\item[(d)] Determine the (exact) average rate at which the person burned calories during the $40$-minute workout.
+
+\vfill
+
+\item[(e)] At what time(s), if any, is the instantaneous rate at which the person is burning calories equal to the average rate at which they burn calories on the time interval $[0,40]$? (Round your answer(s) to three decimal places.)
+
+\vfill
+
+\end{enumerate}
+
+
+\end{enumerate}
+
+\end{document}  
