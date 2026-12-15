@@ -1,0 +1,358 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% % Lines starting with % are comments, which are ignored.
+% % This is a handy way of indicating the date and version of
+% % your document, to wit:
+% %
+% % LaTeX sample file
+% % Modified March, 2002
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{../../tag-template.tex}
+\documentclass{ltx-talk}
+\input{../lecture-macros.tex}
+% % Title and author(s)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\title{Lecture 24: Approximating Integrals and Functions} 
+\author{Garrett Credi}
+\date{12/10/2026}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %
+% % The next command allows your in import encapsulated
+% % postscript files, .epsf or .eps files, which
+% % contain vector graphic image data.
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %   The first thanks indicates your affiliation
+% %
+% %  Just the name here.
+% %
+% % Your mailing address goes at the end.
+% %
+% % \thanks is also how you indicate grant support
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% $ The next command ensures the margins are 1 inch on
+% % all sides.
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\begin{frame}
+  \maketitle
+\end{frame}
+
+\begin{frame}
+  \frametitle{Announcements}
+  \begin{itemize}
+    \item Exam 3 grading still going along
+    \item Canvas Announcement!
+    \begin{enumerate}
+      \item Finals Review Session Scheduling
+      \item Final Exam Info
+      \item Post-Semester Timeline
+      \item RMP feedback?
+    \end{enumerate}
+  \item Final exam next week! Details on Canvas Calendar.
+  \item SRTs due next week 12/16 @ 11:59 PM. Also on Canvas Calendar.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Quiz Time}
+  Let's get into neat rows, spread out, and slay this quiz!
+\end{frame}
+
+\begin{frame}
+  \frametitle{The Road So Far}
+  In this last unit of class, we've worked a lot with the (in)definite integral:
+  \begin{equation*}
+    \int\limits_a^b f(x) \, dx.
+  \end{equation*} \pause
+
+  To avoid limits of Riemann sums, we learned how to analytically compute these via two important theorems that rephrased things in terms of antiderivatives: \pause FTC I/II. \pause
+  \begin{equation}
+    \int\limits_a^b f'(x) \, dx = f(b) - f(a) \pause \quad \text{and} \quad \dfrac{d}{dx} \int\limits_0^x f(t) \, dt = f(x).
+  \end{equation} \pause
+  We then derived four important techniques that helped us analytically compute antiderivatives:
+  \begin{multicols}{2}
+    \begin{enumerate}
+      \item Sum/Difference Rule
+      \item Constant Multiple Rule
+      \item $u$-Substitution
+      \item Integration by Parts
+    \end{enumerate}
+  \end{multicols}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Problems Down the Road}
+  However, these methods can only help us so much and hit roadblocks unfortunately quickly, e.g.:
+  \[ \int e^{-x^2} \, dx\] \pause
+
+  There is \textit{\textbf{no way}} to express this indefinite integral in terms of any standard combination (sum/difference/product/quotient/power/composite/etc) of any ``elementary" function (polynomials, trig, exponentials, logs, inverses, etc). \pause
+
+  Okay... who cares about integrating $e^{-x^2}$? \pause Unfortunately every scientist ever.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Why Integrate the Exponential?}
+  One of the most important parts of studying probability comes from studying the ``normal distribution":
+  \begin{equation}
+    \mathscr{N}(x \mid \mu, \sigma^2) := \dfrac{1}{\sqrt{2\pi\sigma^2}} e^{- \dfrac{(x - \mu)^2}{2 \sigma^2}}
+  \end{equation}
+  which comes up (literally all the time) in modeling data with mean $\mu$ and variance $\sigma^2$. \pause
+
+  One reason it is so important is because modeling data as a normal distribution allows you to estimate the probability your data will fall between two extremes $X_0$ and $X_1$ - given as an integral:
+  \begin{equation}
+    X \sim \mathscr{N}(\mu, \sigma^2) \implies P(X_0 \leq X \leq X_1) = \int\limits_{X_0}^{X_1} \dfrac{1}{\sqrt{2\pi\sigma^2}} e^{-\dfrac{(x - \mu)^2}{2\sigma^2}} \, dx
+  \end{equation} \pause
+
+  In other words, any time you want to compute the likelihood of seeing data sampled from a normal distribution lying between two extremes, you need to integrate a function that looks like $e^{-x^2}$.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Numerically Approximating Integrals I}
+
+  So if we can't compute exact antiderivatives of functions like $e^{-x^2}$
+  (and so by FTC 1 can't compute definite integrals of those functions exactly)
+  what can we do? \pause
+
+  Idea 1: The definite integral is a \textit{limit of Riemann Sums} and so we can approximate it just how we approximated limits, by calculating closer and closer values to the true value.
+  Since
+  \[\int\limits_a^b f(x) \, dx := \lim_{N \rightarrow \infty} \sum\limits_{i = 1}^N f(a + \frac{b - a}{N} \cdot i) \cdot \dfrac{b-a}{N} \]
+  this means we need to calculate Riemann sums with $N >> 0$.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Numerically Approximating Integrals II}
+
+  This is exactly what we did when we first worked with definite integrals,
+  we calculated a couple left/right Riemann sums explicitly and noticed that as $N \rightarrow \infty$ 
+  those values all started converging on the actual value of the definite integral. \pause
+
+  For instance, we could approximate $\int_0^1 e^{-x^2} \, dx$
+  with $N = 4$ as $\dfrac{1}{4} \cdot (e^{-0^2} + e^{-(\frac{1}{4})^2} + e^{-(\frac{1}{2})^2} + e^{-(\frac{3}{4})^2}) \approx 0.821999$. \pause
+  However, we can compare this to the ``true" value $\int_0^1 e^{-x^2} \, dx \approx 0.746824$
+  to see that this strategy isn't the best. \pause
+
+  Because $e^{-x^2}$ is increasing/decreasing on  $[0,1]$ we could already know that the left riemann sum approximation would be
+  an under/overapproximation. \pause
+
+  We can balance this out by taking a \pause \textit{middle} riemann sum!
+\end{frame}
+
+\begin{frame}
+  \frametitle{Numerically Approximating Integrals III}
+  The middle Riemann sum approximating $\int_0^1 e^{-x^2} \, dx$ with $N = 4$ terms gives: \pause
+  \[\dfrac{1}{4} \cdot (e^{-(\frac{1}{8})^2} + e^{-(\frac{3}{8})^2} + e^{-(\frac{5}{8})^2} + e^{-(\frac{7}{8})^2}) \pause \approx 0.748747.\] \pause
+
+  We're now two decimal places accurate, which we earned by changing the kind of sum we're using to approximate the integral. \pause
+
+  However, for larger numbers or numbers in more sensitive contexts (e.g. dosing calculations, maximum weights, stresses, etc)
+  we will need to be \textit{much} more accurate than just two decimal places. How can we make our approximation more accurate? 
+\end{frame}
+\begin{frame}
+  \frametitle{Numerically Approximating Integrals IV}
+  One strategy could be to just further increase $N$ - however it turns out that the left, right, and middle Riemann sums on their own
+  actually take *a lot* of effort (i.e. large $N$) to get relatively smaller accuracy: \pause
+
+  \begin{figure}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|}
+      Sum Type & \multicolumn{5}{c}{$N$ required for $D$ decimal places of accuracy} \\
+               & $D=1$ & $D=2$ & $D=3$ & $D=4$ & $D=5$ \\
+               \hline
+      Left & 6 & 100 & 1797 & 4166 & 53869 \\
+      \hline
+      Right & 7 & 47 & 374 & 13097 & 76477 \\
+      \hline
+      Middle & 1 & 4 & 14 & 21 & 73 \\
+      \hline
+    \end{tabular}
+    \caption{How big of $N$ needed to get $D$ decimal points of accuracy for $\int_0^1 e^{-x^2} \, dx$}
+  \end{figure} \pause
+
+  So sure, middle Riemann sums definitely take less effort to make accurate than left/right sums,
+  but we're still ~doubling the effort just to add one digit of accuracy. To get better \textit{asymptotic}
+  (i.e. for large $D$) performance, we need to switch strategies.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Trapezoid Rule I}
+
+  One fairly important downside of the left/right/middle Riemann sums
+  is that they choose to approximate $f(x)$ along an interval $[x_i^*, x_{i+1}^*]$
+  just as $f(x) \approx f(t_i^*)$ for some $x_i^* \leq t_i^* \leq x_{i + 1}^*$.
+  Correspondingly:
+  \begin{enumerate}
+    \item Left RS $\rightarrow$ $t_i^* = x_i^* = a + \frac{b-a}{N} \cdot i$ 
+    \item Right RS $\rightarrow$ $t_i^* = x_{i+1}^* = a + \frac{b-a}{N} \cdot (i + 1)$
+    \item Middle RS $\rightarrow$ $t_i^* = \dfrac{x_i^* + x_{i+1}^*}{2} = a + \frac{b-a}{N} \cdot (i + \frac{1}{2})$.
+  \end{enumerate} \pause
+
+  What if instead of using \textit{rectangles}, whose heights are uniquely determined by one point on the curve, to approximate the area,
+  we use a shape that has a sidelength controlled by \textit{two} points instead \pause: a trapezoid!
+\end{frame}
+
+\begin{frame}
+  \frametitle{Trapezoid Rule II}
+
+  Thus we would get a picture like:
+  \vspace{1in} \pause
+
+  Giving us:
+  \begin{block}{Trapezoid Rule}\index{Trapezoid Rule}\index{definite integral!trapezoid rule}
+    The trapezoidal approximation of $\int_a^b f(x) \, dx$ is given by:
+    \begin{align}
+      T_n :&= \sum_{i = 0}^{N-1} \dfrac{1}{2} (f(a + \frac{b-a}{N} \cdot i) + f(a + \frac{b-a}{N} \cdot (i + 1))) \cdot \frac{b-a}{N} \\
+          &= \sum\limits_{i=0}^{N-1} \dfrac{1}{2} (f(x_i^*) + f(x_{i+1}^*)) \cdot \frac{b-a}{N}
+    \end{align}
+  \end{block}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Trapezoid Rule III}
+  This turns out to be a much better approximation to the definite integral, both practically: \pause
+  \begin{figure}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|}
+      Sum Type & \multicolumn{5}{c}{$N$ required for $D$ decimal places of accuracy} \\
+               & $D=1$ & $D=2$ & $D=3$ & $D=4$ & $D=5$ \\
+               \hline
+      Left & 6 & 100 & 1797 & 4166 & 53869 \\
+      \hline
+      Right & 7 & 47 & 374 & 13097 & 76477 \\
+      \hline
+      Middle & 1 & 4 & 14 & 21 & 73 \\
+      \hline
+      Trapezoid & 2 & 4 & 9 & 51 & 122
+    \end{tabular}
+    \caption{How big of $N$ needed to get $D$ decimal points of accuracy for $\int_0^1 e^{-x^2} \, dx$}
+  \end{figure} 
+\end{frame}
+
+\begin{frame}
+  \frametitle{Trapezoid Rule IV}
+  And definitionally, since
+  \begin{align}
+    T_n &= \sum\limits_{i=0}^{N-1} \dfrac{1}{2} (f(a+\frac{b-a}{N}\cdot i) + f(a + \frac{b-a}{N} \cdot (i+1))) \cdot \frac{b-a}{N} \\ \pause
+        &= \dfrac{1}{2}\sum\limits_{i=0}^{N-1} f(a + \frac{b-a}{N} \cdot i)\cdot \frac{b-a}{N} + \dfrac{1}{2}\sum\limits_{i=0}^{N-1} f(a + \frac{b-a}{N} \cdot (i + 1)) \cdot \frac{b-a}{N} \\ \pause
+        &= \dfrac{1}{2} L_n + \dfrac{1}{2} \sum\limits_{i=1}^N f(a + \frac{b-a}{N} \cdot i) \cdot \frac{b-a}{N} \\ \pause
+        &= \dfrac{1}{2} L_n + \dfrac{1}{2} R_n \pause = \dfrac{L_n + R_n}{2},
+  \end{align} \pause
+  so the trapezoidal approximation is \textit{literally} the average of the left and right riemann sum approximations!
+\end{frame}
+
+\begin{frame}
+  \frametitle{Trapezoid Rule V}
+  So, when the left riemann sum \textit{overapproximates} the integral,
+  the right riemann sum will \pause \textit{underapproximate} it,
+  making the trapezoidal approximation (their average) have errors that ``cancel eachother out"
+  and vice versa. \pause
+
+  However, note that the middle riemann sum was still (asymptotically) outperforming the trapezoidal approximation (table from two slides ago). \pause
+
+  It turns out that, just as the left/right riemann sums are over/under approximations depending on the increasingness/decreasingness of the integrand $f(x)$, \pause
+  the relation between the trapezoidal and middle riemann sums and the actual integral is determined by the \pause \textit{concavity} of the integrand $f(x)$. \pause
+
+  In some sense that means that the left/right sums are ``linear" approximations while the middle/trapezoidal sums are ``quadratic" approximations.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Simpson's Rule I}
+  Just as we can average out the errors contributed in opposite directions by the left/right riemann sums to get the trapezoidal approximation, \pause
+  we can average out the errors contributed in opposite directions by the middle/trapezoidal riemann sums to get an even better approximation! \pause
+
+  Since (by our table) the middle riemann sum often took less terms to match up to the true integral at more decimal places, we'll take a \textit{weighted} average favoring the middle riemann sum more: \pause
+
+  \begin{block}{Simpson's Rule}\index{Simpson's Rule}\index{definite integral!simpson's rule approximation}
+    The Simpson's Rule approximation of $\int_a^b f(x) \, dx$ using $2n$ points is given as:
+    \begin{equation}
+      S_{2n} := \dfrac{2 \cdot M_n + T_n}{3}.
+    \end{equation}
+  \end{block}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Simpson's Rule II}
+  This same term also comes up by approximating $f(x)$ on each subinterval $[x_i^*, x_{i+1}^*]$ by a \textit{parabola}
+  instead of a (constant) linear equation - it is a fun exercise to try and show this! \pause
+
+  Table time:
+  \begin{figure}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|}
+      Sum Type & \multicolumn{5}{c}{$N$ required for $D$ decimal places of accuracy} \\
+               & $D=1$ & $D=2$ & $D=3$ & $D=4$ & $D=5$ \\
+               \hline
+      Left & 6 & 100 & 1797 & 4166 & 53869 \\
+      \hline
+      Right & 7 & 47 & 374 & 13097 & 76477 \\
+      \hline
+      Middle & 1 & 4 & 14 & 21 & 73 \\
+      \hline
+      Trapezoid & 2 & 4 & 9 & 51 & 122 \\
+      \hline
+      Simpson's & 2 & 2 & 4 & 4 & 8\\
+      \hline
+    \end{tabular}
+    \caption{How big of $N$ needed to get $D$ decimal points of accuracy for $\int_0^1 e^{-x^2} \, dx$}
+  \end{figure} 
+
+  In fact, with $N=72$ Simpson's rule gets 9 decimals of accuracy, $N=122$ gets 10 decimals of accuracy, $N=53868$ gets $15$,
+  and $N = 76477$ also gets $15$.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Simpson's Rule III}
+
+  In fact, by using the quadratic approximation formulation of Simpson's rule,
+  we can actually determine how large of an $N$ we need \textit{in practice/irl}
+  to get within an error of $\epsilon$ of the true value: \pause
+
+  \begin{alertblock}{Simpson's Rule Error}
+    For ``nice" functions, and where we set $\Delta x = \dfrac{b-a}{N}$,
+    we have that the error between the Simpson's Rule approximation and the true value of the definite integral
+    is bounded by:
+    \begin{equation}
+      \left \lvert S_{2N} - \int\limits_a^b f(x) \, dx \right \rvert < \dfrac{1}{180} \Delta x^4 \cdot (b - a) \cdot \max\limits_{a \leq x \leq b} f^{(4)}(x)
+    \end{equation}
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Simpson's Rule IV}
+  So if we wanted to approximate $\int_0^1 \sin(x) \, dx$ within an error of $10^{-5}$ then we'd want $\Delta x$ to satisfy:
+  \begin{gather}
+    \dfrac{1}{180} \Delta x^4 \cdot (1 - 0) \cdot \max\limits_{0 \leq x \leq 1} \left(\dfrac{d^4}{dx^4}\sin(x)\right) \leq 10^{-5} \\ \pause
+    \Delta x^4 \leq 180 \cdot \dfrac{1}{1 - 0} \cdot \dfrac{1}{\max \limits_{0 \leq x \leq 1} \sin(x)} \cdot 10^{-5} \\ \pause
+    \Delta x^4 \leq \dfrac{180}{10^5} \\ \pause
+    \dfrac{1 - 0}{N} \leq \dfrac{180}{10^5} \\ \pause
+    N \geq \dfrac{100000}{180} \approx 55.5. \pause
+  \end{gather}
+
+  Thus, we can know \textit{ahead of time} 
+  that computing $S_{2 \cdot 55}$ will be within $10^{-5}$ of the true value of the integral!
+\end{frame}
+
+\begin{frame}
+  \frametitle{Looking Ahead}
+  Next (and last :( ) time we'll do a similar sort of approximative journey,
+  this time as an extension of linear/quadratic/etc approximation to \textit{infinitely differentiable}
+  functions rather than extending Riemann sums to approximate definite integrals. \pause
+
+  These error terms are going to play another important role, and should hopefully be less scary seeing them for the second time.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Worksheet Time}
+  Let's get into groups and work on the worksheet!
+\end{frame}
+
+\begin{frame}
+  \frametitle{End of Class}
+
+  That's all folks!
+\end{frame}
+\end{document}

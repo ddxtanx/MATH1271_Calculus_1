@@ -1,0 +1,403 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% % Lines starting with % are comments, which are ignored.
+% % This is a handy way of indicating the date and version of
+% % your document, to wit:
+% %
+% % LaTeX sample file
+% % Modified March, 2002
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{../../tag-template.tex}
+\documentclass{ltx-talk}
+\input{../lecture-macros.tex}
+% % Title and author(s)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\title{Lecture 25: Taylor's Theorem}
+\author{Garrett Credi}
+\date{12/15/2026}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %
+% % The next command allows your in import encapsulated
+% % postscript files, .epsf or .eps files, which
+% % contain vector graphic image data.
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% %   The first thanks indicates your affiliation
+% %
+% %  Just the name here.
+% %
+% % Your mailing address goes at the end.
+% %
+% % \thanks is also how you indicate grant support
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% $ The next command ensures the margins are 1 inch on
+% % all sides.
+% %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\begin{frame}
+  \maketitle
+\end{frame}
+
+\begin{frame}
+  \frametitle{Announcements}
+
+  \begin{enumerate}
+    \item Exam 3 grades are out, regrades open until 12/21 at 11:59PM
+    \item Final Exam Review Session 11:15-1:15 Wednesday 12/16 in Vincent Hall 207
+    \item Final Exam this Thursday 12/17 from 12-3PM in Anderson Hall 230
+    \item Final Exam Review Sheet solutions on Canvas
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Quiz Time!}
+
+  Let's get into neat rows, spread out, and slay this quiz!
+\end{frame}
+
+\begin{frame}
+  \frametitle{Integration Review}
+
+  We've spend the last part of our semester studying \textit{(in)definite integration}: \pause
+    \begin{enumerate}
+      \item Limit of Riemann Sums
+      \item Area under the curve
+      \item Antiderivatives (FTC I/II)
+    \end{enumerate} \pause
+
+    We developed many different ways to compute these integrals: \pause
+    \begin{multicols}{2}
+      \begin{enumerate}
+        \item Computing limits of Riemann Sums
+        \item Recognizing familiar areas
+        \item Sum/Difference \& Constant Multiple Rule
+        \item $u$-Substitution
+        \item Integration by parts
+      \end{enumerate}
+    \end{multicols} \pause
+
+    And finally discussed ways to approximate them by left/right/middle/trapezoidal/Simpson's sums, \pause
+    and \textit{discussed error terms for Simpson's sums:} \pause
+    \begin{equation}
+      \left\lvert S_{2N} - \int\limits_a^b f(x) \, dx \right\rvert < \dfrac{1}{180} \cdot \left(\dfrac{b-a}{N}\right)^4 \cdot (b-a) \cdot \max\limits_{a \leq x \leq b} \dfrac{d^4 f}{dx^4}
+    \end{equation}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Differentiation Review}
+  This was almost entirely similar to how we started the semester discussing \textit{differentiation}: \pause
+  \begin{enumerate}
+    \item Limit definition: \pause
+    \item (Geometric) Slope of \pause
+    \item (Analytic) Slope of \pause
+  \end{enumerate}
+
+  With computational methods: \pause
+  \begin{multicols}{2}
+    \begin{enumerate}
+      \item Computing easy limits
+      \item Sum/Difference \& Constant Multiple Rule
+      \item Product Rule
+      \item Quotient Rule
+      \item Chain Rule
+      \item Inverse Function Rule
+    \end{enumerate}
+  \end{multicols} \pause
+
+  We used these to: \pause
+  \begin{multicols}{2}
+    \begin{itemize}
+      \item Linearly approximate functions/quantities
+      \item Determine increasingness/decreasingness and concavity
+      \item Implicitly differentiate quantities
+      \item Relate rates via implicit equations
+      \item Determine local extrema and classify them
+      \item Optimize functions over compact $[a,b]$ and non compact $(a,b], [a,b), (a,b)$ intervals
+    \end{itemize}
+  \end{multicols}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Towards Taylor's Theorem}
+
+  Many of these concepts heavily used both the linear approximation of a function by its first derivative: \pause
+  \begin{equation}
+    x \approx x_0 \implies f(x) \approx f(x_0) + f'(x_0) \cdot (x - x_0)
+  \end{equation} \pause
+  and the quadratic approximation: \pause
+  \begin{equation}
+    x \approx x_0 \implies f(x) \approx f(x_0) + f'(x_0) \cdot (x - x_0) + \dfrac{f''(x_0)}{2} \cdot (x - x_0)^2
+  \end{equation} \pause
+
+  For instance, quadratic approximations lead us to the 2nd derivative test to classify critical points as local extrema. \pause
+
+  One of the reasons we wanted a quadratic approximation was for it to ``be a better approximation than the linear approximation"
+  but in what sense is that true?
+\end{frame}
+
+\begin{frame}
+  \frametitle{Error Bounds I}
+
+  Just like we did with approximating integrals, we can quantify how good an approximation is
+  by studying its error and how big it could possibly get. \pause
+
+  If we start with the linear approximation around $x = x_0$, $T_1(x) := f(x_0) + f'(x_0) \cdot (x - x_0)$,
+  then its \textit{remainder/error term}\index{linear approximation!remainder}\index{linear approximation!error}
+  is
+  \begin{equation}
+    R_1(x) = f(x) - T_1(x).
+  \end{equation} \pause
+
+  The statement of $T_1(x)$ being the \textit{best linear approximation} can then be rephrased as:
+  \[\lim_{x \rightarrow x_0} \dfrac{f(x) - T_1(x)}{(x - x_0)} = \lim_{x \rightarrow x_0} \dfrac{R_1(x)}{(x-x_0)^1} = 0, \]
+  and so, we can get a handle on how bad the approximation is by examining $\dfrac{R_1(x)}{(x - x_0)^2}$.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Error Bounds II}
+  In order to examine that term effectively, it turns out we need to go back to our old friend the \textit{Mean Value Theorem}
+  and it's slightly beefier version due to a mathematician named Cauchy:
+  \begin{alertblock}{Mean Value Theorem}
+    For $f(x)$ continuously differentiable on an interval $[a,b]$,
+    there always exists a number $a \leq c \leq b$ so that:
+    \begin{equation}
+      \dfrac{f(b) - f(a)}{b - a} = f'(c)
+    \end{equation}
+  \end{alertblock} \pause
+
+  \begin{alertblock}{Cauchy's Mean Value Theorem}\index{mean value theorem!Cauchy's}\index{Cauchy's Mean Value Theorem}
+    For $F,G$ differentiable on $[a,b]$, there always exists a number $a \leq c \leq b$ so that:
+    \begin{equation}
+      \dfrac{F(b) - F(a)}{G(b) - G(a)} = \dfrac{F'(c)}{G'(c)}.
+    \end{equation}
+  \end{alertblock} \pause
+
+  This is just a slightly more involved form stemming from the same idea as when we did MVT, let's see it's use!
+\end{frame}
+
+\begin{frame}
+  \frametitle{Error Bounds III}
+  \begin{align}
+    \dfrac{R_1(x)}{(x - x_0)^2} &= \dfrac{f(x) - f(x_0) - f'(x_0) \cdot (x - x_0)}{(x - x_0)^2} \\ \pause
+                                & & F(x)&=R_1(x) & G(x)&= (x-x_0)^2 & b&=x & a&=x_0 \\ \pause
+                                & & F(b) &= R_1(x) & F(a) &= 0 \\ \pause
+                                & & G(b) &= (x - x_0)^2 & G(a) &= 0 \\ \pause
+                                &= \dfrac{F(b) - F(a)}{G(b) - G(a)} \pause = \dfrac{F'(c)}{G'(c)} \\ \pause
+                                &= \dfrac{f'(c) - f'(x_0)}{2 \cdot (c - x_0)} \pause = \dfrac{f''(\xi_L)}{2}
+  \end{align}
+  Assuming that $f$ is continuously second differentiable.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Error Bounds IV}
+  \begin{alertblock}{Linear Approximation Error Bounds}\index{linear approximation!error}
+    If $f(x)$ is continuously second differentiable, and $x_0 - \delta \leq x \leq x_0 + \delta$
+    then there exists a constant $x_0 - \delta \leq \xi_L \leq x_0 + \delta$
+    so that
+    \[R_1(x) = \dfrac{f''(\xi_L)}{2} \cdot (x - x_0)^2.\] \pause
+    This gives us bounds of:
+    \begin{align*}
+      |f(x) - T_1(x)| &\leq \dfrac{1}{2} \cdot (x - x_0)^2 \cdot \max_{x_0 - \delta \leq x \leq x_0 + \delta} \dfrac{d^2 f}{dx^2} \\ \pause
+                      &\leq \dfrac{1}{2} \cdot \delta^2 \cdot \max_{|x - x_0| < \delta} \dfrac{d^2 f}{dx^2}
+    \end{align*}
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Error Bounds V}
+  Because we've set things up in a nice enough way, we can immediately extend this to studying error bounds for quadratic approximations! \pause
+
+  Let 
+  \begin{gather*}
+    T_2(x) = f(x_0) + f'(x_0) \cdot (x - x_0) + \dfrac{f''(x_0)}{2} \cdot (x - x_0)^2 \\
+    R_2(x) = f(x) - T_2(x)
+  \end{gather*} \pause
+  so that
+  \begin{align}
+    \dfrac{R_2(x)}{(x - x_0)^3} &= \dfrac{R_2(x) - R_2(x_0)}{(x-x_0)^3 - (x_0 - x_0)^3} \\ \pause
+                                &= \dfrac{R_2'(c)}{3(x - x_0)^2} \pause = \dfrac{f'(c) - (f'(x_0) + f''(x_0) \cdot (c - x_0))}{3 \cdot (c - x_0)^2} \\ \pause
+                                &= \dfrac{f''(d) - f''(x_0)}{6 \cdot (d - x_0)} \pause = \dfrac{f^{(3)}(\xi_L)}{6} = \dfrac{f^{(3)}(\xi_L)}{3!}
+  \end{align}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Error Bounds VI}
+  \begin{alertblock}{Quadratic Approximation Error Bounds}\index{quadratic approximation!error}
+    If $f(x)$ is continuously third differentiable and $|x - x_0| < \delta$
+    then there exists a constant $|\xi_L - x_0| < \delta$ so that
+    \[R_2(x) = \dfrac{f^{(3)}(\xi_L)}{3!} \cdot (x - x_0)^3,\] \pause
+    giving error bounds of:
+    \begin{equation}
+      |f(x) - T_2(x)| \leq \dfrac{1}{3!} \cdot \delta^3 \cdot \max_{| x - x_0 | < \delta} \dfrac{d^3 f}{dx^3}
+    \end{equation}
+  \end{alertblock} \pause
+
+  Compared to the linear approximation error of $|f(x) - T_1(x)| \leq \dfrac{1}{2!} \cdot \delta^2 \cdot \max_{|x - x_0| < \delta} \dfrac{d^2 f}{dx^2}$,
+  we see that we both have a smaller coefficient $\dfrac{1}{3!} < \dfrac{1}{2!}$ and better asymptotics: $\delta^3$ instead of $\delta^2$
+  means that shrinking our domain of approximation by a factor of $2$ cuts our error by a factor of $8$ instead of $4$.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Taylor's Theorem I}
+  What is beyond linear/quadratic approximations? How can we do even better? \pause
+  We can use \textit{Taylor Polynomials}!
+  \begin{block}{Taylor Polynomial}\index{taylor polynomial}
+    For $f(x)$ $k$-times differentiable on some interval around $x_0$,
+    the $k$-th order Taylor polynomial around $x_0$ is a degree $k$ polynomial
+    $T_k(x) = c_0 + c_1 \cdot (x - x_0) + \ldots + c_k \cdot (x-x_0)^k$
+    uniquely specified by the condition that
+    \begin{equation}
+      \lim\limits_{x \rightarrow x_0} \dfrac{f(x) - T_k(x)}{(x-x_0)^k} = 0.
+    \end{equation}
+  \end{block}
+
+  When $k=1$ this means $\lim\limits_{x \rightarrow x_0} \dfrac{f(x) - T_1(x)}{x - x_0} = 0$ - exactly our condition for being the best linear approximation.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Taylor's Theorem II}
+  The first part of Taylor's theorem is about using that condition to actually specify what the coefficients $c_i$ in our Taylor polynomial are.
+
+  \begin{alertblock}{Taylor's Theorem Part I}\index{taylor's theorem!part 1}\index{taylor polynomial!coefficients}
+    If $f(x)$ is $k$-times continuously differentiable on some interval around $x_0$
+    then the $k$-th order Taylor polynomial around $x_0$ is exactly
+    \begin{equation}
+      T_k(x) = \sum\limits_{i = 0}^k \dfrac{f^{(i)}(x_0)}{i!} \cdot (x - x_0)^i = f(x_0) + f'(x_0) \cdot (x - x_0) + \dfrac{f''(x_0)}{2} \cdot (x - x_0)^2 + \dfrac{f'''(x_0)}{6} \cdot (x - x_0)^3 + \ldots
+    \end{equation}
+  \end{alertblock} \pause
+
+  Exercise: show this using Cauchy's mean value theorem (at least when $n=3$).
+\end{frame}
+
+\begin{frame}
+  \frametitle{Taylor's Theorem III}
+  The second part of Taylor's theorem is about how good of an approximation this polynomial is - e.g. it characterizes the error term $R_k(x) = f(x) - T_k(x)$: \pause
+  \begin{alertblock}{Taylor's Theorem Part II}\index{taylor's theorem!part 2}\index{taylor polynomial!error}
+    If $f(x)$ is $k+1$-times continuously differentiable on some interval around $x_0$
+    then there is some constant $\xi_L$ in that interval so that the $k$-th order Taylor remainder around $x_0$ ($R_k(x) = f(x) - T_k(x)$)
+    is exactly
+    \[R_k(x) = \dfrac{f^{(k+1)}(\xi_L)}{(k + 1)!} (x - x_0)^{k+1}\]
+  which gives us the error (for $|x - x_0| < \delta$):
+    \begin{equation}
+      |f(x) - T_k(x)| \leq \dfrac{1}{(k+1)!} \cdot \delta^{k+1} \cdot \max_{|x-x_0| < \delta} \dfrac{d^{k+1} f}{dx^{k+1}}.
+    \end{equation}
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Applying Taylor's Theorem I}
+  Just as we did with Simpson's rule and its error,
+  we can use this extremely powerful form of the remainder to determine how to approximate hard values of functions as accurately and as lazily as possible. \pause
+
+  E.g. we can try to approximation $\sin(1)$ to $2$ decimal places by a clever choice of Taylor expansion. \pause
+
+  What should our center $x_0$ be? \pause Let's do $0$ since its a nice number where we know $\sin$ very well. \pause
+  We then want to find the smallest $k$ so that
+  \begin{equation}
+    |\sin(x) - T_k(x)| \leq \dfrac{1}{(k+1)!} \cdot (1 - 0)^{k+1} \cdot \max_{|x - x_0| < \delta} \dfrac{d^{k+1}}{dx^{k+1}}\sin(x) < 10^{-3}.
+  \end{equation} \pause
+
+  Since we know that $\dfrac{d^n}{dx^n} \sin(x) \leq 1$ (why?) this is equivalent to finding a $k$ so that
+  \begin{equation}
+    \dfrac{1}{(k+1)!} \cdot 1 \cdot 1 < 10^{-3} = \dfrac{1}{1000} 
+  \end{equation} \pause
+
+  So we just need a $k$ so that $(k+1)! > \dfrac{1}{100}$.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Applying Taylor's Theorem II} 
+  The first couple factorials are $1! = 1, 2! = 2, 3! = 6, 4! = 24, 5! = 120, 6! = 720, 7! = 5140$, \pause
+  so we can set $k + 1 = 7$ so $k = 6$. We can then estimate $\sin(1)$ by
+  \begin{align}
+    \sin(1) &\approx T_6(1) \\ \pause
+            &= \sin(0) + \cos(0) \cdot (1 - 0) + \dfrac{-\sin(0)}{2} \cdot (1 - 0)^2 + \dfrac{-\cos(0)}{6} \cdot (1 - 0)^3 \\
+            &\quad + \dfrac{\sin(0)}{24} \cdot (1 - 0)^4  + \dfrac{\cos(0)}{120} \cdot (1 - 0)^5 + \dfrac{-\sin(0)}{720} \cdot (1 - 0)^6\\ \pause
+            &= 0 + 1 \cdot 1 + 0 \cdot 1 - \dfrac{1}{6} \cdot 1 + 0 \cdot 1  + \dfrac{1}{120}\cdot 1 - 0 \cdot 1 = 1 - \dfrac{1}{6} + \dfrac{1}{120} \approx 0.8417 
+  \end{align} \pause
+
+  The true value is $\sin(1) \approx 0.8415$ and so we got an even better approximation for not too much effort!
+\end{frame}
+
+\begin{frame}
+  \frametitle{Analytic Functions \& Terrible Functions I}
+  One might expect that as $k \rightarrow \infty$
+  the error $|f(x) - T_k(x)| \rightarrow 0$ and this happens \textit{often} \pause but not always.
+
+  Roughly, the error goes to zero when ``the derivatives are not too crazy",
+  think $\sin(x)$ - all of whose derivatives are nice and bounded trigonometric functions. The fact that $|\dfrac{d^n}{dx^n} \sin(x) | \leq 1$ implies that we have the super strong condition that
+  \begin{equation}
+    \sin(x) = \lim\limits_{k \rightarrow \infty} T_k(x).
+  \end{equation}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Analytic Functions \& Terrible Functions II}
+  Those functions who agree with their (infinite) Taylor series have a special name:
+  \begin{block}{Analytic Function}\index{analyticity}\index{function!analytic function}
+    Let $f(x)$ be a function that is $k$-times differentiable on $[a,b]$ for all $k > 0$. Then $f(x)$ is called \textit{analytic} on $[a,b]$ if
+    \begin{equation}
+      f(x) = \lim\limits_{k \rightarrow \infty} T_k(x)
+    \end{equation}
+    as functions on $[a,b]$.
+  \end{block} \pause
+
+  That first condition, that we have differentiability for all orders also has a special name:
+  \begin{block}{Smooth Function}\index{smoothness}\index{function!smooth}
+    A function $f(x)$ is smooth on $[a,b]$ if it is $k$-times differentiable on $[a,b]$ for all $k > 0$. 
+  \end{block} \pause
+
+  These two conditions are \textit{NOT} equivalent!
+\end{frame}
+
+\begin{frame}
+  \frametitle{Analytic Functions \& Terrible Functions III}
+  The function
+  \begin{equation}
+    f(x) = \begin{cases} 0, & x \leq 0 \\ e^{-\frac{1}{x^2}}, & x > 0 \end{cases}
+  \end{equation}
+  is smooth (exercise: show $f^{(n)}(0) = 0$ for all $n$)
+  but is not analytic since the Taylor expansion at $x = 0$
+  is literally $0$. \pause
+
+  This function is \textit{terrible}, exactly in the sense that the higher order derivatives $f^{(n)}(x)$ grow to be huge but finite very close to 0. \pause
+  
+  Thankfully such a function (and in general non-analytic smooth functions) is very rare in nature, since nature ``prefers" analytic functions.
+\end{frame}
+
+\begin{frame}
+  \frametitle{Wrap Up}
+  To summarize the big ideas of this lecture (and our 1271 course in general):
+  using the abstraction of mathematics and calculus not only lets us quantitatively study natural phenomena by modeling+applying, \pause
+  but moreover if we actually engage with the abstractions we can often come up with insanely real-world-applicable results that naturally arise from these abstractions. \pause
+
+  To do this, we need to both have good conceptual \textit{and} practical understandings of our mathematical abstractions \pause - if we offload either of these elements of understanding (e.g. to machines) then we lose the ability to independently tackle problems to make ours and others lives better. 
+\end{frame}
+
+\begin{frame}
+  \frametitle{Towards The Future}
+
+  It is my sincere hope that you all have learned both content and confidence through this class, and that you can use that content and confidence to tackle the many beautiful and delicate problems that come up in your chosen field. 
+
+  If you ever want to look at any of these materials again, they are all publicly and perpetually available on my GitHub \href{https://github.com/ddxtanx/MATH1271_Calculus_1}{here (this is a link, click me!)}.
+
+  I hope that I get to here from you all, especially when you see calculus-type-methods crop up organically and surprisingly in your future life - don't be a stranger :)
+\end{frame}
+
+\begin{frame}
+  \frametitle{Review Time!}
+
+  For the remainder of the class, we can discuss any and all course content on which you'd like help for the final! Everything is on the table :)
+\end{frame}
+
+\begin{frame}
+  \frametitle{End of Semester}
+
+  Thank y'all for a great semester!
+\end{frame}
+
+\end{document}

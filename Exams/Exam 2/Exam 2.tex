@@ -1,0 +1,306 @@
+\input{../../tag-template.tex}
+\documentclass[addpoints,12pt]{exam}
+\input{../../Quizzes/quiz-macros.tex}
+\usepackage{amsmath, amssymb, amsthm, graphicx, float}
+
+\title{Exam 2}
+\author{Garrett Credi}
+\CourseName{MATH 1271}
+\TimeLimit{50 minutes}
+\Semester{Fall 2026}
+\date{11/03/2026}
+\IsExam
+
+\begin{document}
+
+\maketitle
+
+\newpage
+
+\section*{Formula Sheet}
+You may find the following formulae useful in some problems on this exam, but you may end up using only some or even none:
+
+\begin{itemize}
+  \item The volume of a sphere with radius $r$ is $\dfrac{4}{3} \pi r^3$.
+  \item The surface area of a sphere with radius $r$ is $4 \pi r^2$.
+  \item The volume of a right circular cone with radius $r$ and height $h$ is $\dfrac{1}{3} \pi r^2 h$.
+  \item The surface area of a right circular cone with radius $r$ and height $h$ is $\pi r \cdot ( r + \sqrt{r^2 + h^2})$.
+\end{itemize}
+
+\newpage
+\begin{questions}
+  \question Fill in the following derivative rules:
+
+  \begin{minipage}[t][0.95\textheight]{0.49\textwidth}
+    \begin{parts}
+      \part[1] Sum/Difference Rule:
+      \begin{solution}
+        \begin{equation}
+          (f(x) + g(x))' = f'(x) + g'(x)
+        \end{equation}
+      \end{solution}
+      \vfill
+
+      \part[3] Product Rule:
+      \begin{solution}
+       \begin{equation}
+         (f(x) \cdot g(x))' = f'(x)g(x) + f(x)g'(x)
+       \end{equation} 
+      \end{solution}
+      \vfill
+
+      \part[3] Chain Rule:
+      \begin{solution}
+        \begin{equation}
+          (g \circ f)'(x) = g'(f(x))f'(x)
+        \end{equation}
+      \end{solution}
+      \vfill
+    \end{parts}
+  \end{minipage}%
+  \begin{minipage}[t][0.95\textheight]{0.49\textwidth}
+    \begin{parts}
+      \setcounter{partno}{3}
+      \part[1] Power Rule:
+      \begin{solution}
+        \begin{equation}
+          \dfrac{d}{dx} x^n = nx^{n-1}
+        \end{equation}
+      \end{solution}
+      \vfill
+
+      \part[1] $\dfrac{d}{dx} \sin(x)$:
+      \begin{solution}
+       \begin{equation}
+         \dfrac{d}{dx} \sin(x) = \cos(x)
+       \end{equation} 
+      \end{solution}
+      \vfill
+
+      \part[1] $\dfrac{d}{dx} e^x$:
+      \begin{solution}
+       \begin{equation}
+         \dfrac{d}{dx} e^x = e^x
+       \end{equation} 
+      \end{solution}
+      \vfill
+    \end{parts}
+  \end{minipage}
+
+  \newpage
+
+  \question \textbf{Multiple Choice:} For the following parts, select \textit{all} answers that apply. Selecting incorrect answers \textit{will} penalize you, but your score cannot go below $0$ points for a given part.
+
+  \begin{parts}
+    \part[4] Which of the following derivative rules would be used when attempting to compute the derivative of $f(x) = x^2 \cdot e^{x^2 + 2x} + x^3 \cdot \cos(x)$?
+
+    \begin{checkboxes}
+      \CorrectChoice Sum/Difference Rule
+      \CorrectChoice Constant Multiple Rule
+      \CorrectChoice Product Rule
+      \choice Quotient Rule
+      \CorrectChoice Chain Rule
+      \choice Inverse Function Rule
+      \CorrectChoice Power Rule
+    \end{checkboxes}
+    
+    \vfill
+    \part[3] Suppose that the linearization of $f(x)$ at $x = 3$ is equal to \\$L(x) = -6x + 10$. Which of the following must be true?
+
+    \begin{multicols}{3}
+        \begin{checkboxes}
+    \choice $f(3) = 3$
+    \choice $f(3) = 10$
+    \choice $f(3) = -6$
+    \CorrectChoice $f(3) = -8$
+    \choice $f(3)$ cannot be determined
+    \choice $f'(3) = 3$
+    \choice $f'(3) = 10$
+    \CorrectChoice $f'(3) = -6$
+    \choice $f'(3) = -8$
+    \choice $f'(3)$ cannot be determined
+    \choice $f''(3) = 3$
+    \choice $f''(3) = 10$
+    \choice $f''(3) = -6$
+    \choice $f''(3) = -8$
+    \CorrectChoice $f''(3)$ cannot be determined
+      \end{checkboxes}
+
+    \end{multicols}
+  \vfill
+
+  \newpage
+
+  \part[3] To which of the following limits can L'Hôpital's rule be applied \textit{in their current form}?
+
+  \begin{multicols}{2}
+    \begin{checkboxes}
+    \choice $\lim\limits_{x \rightarrow 2} \dfrac{x^2}{\sin(x)}$
+
+    \CorrectChoice $\lim\limits_{x \rightarrow 0} \dfrac{x^2}{\sin(x)}$
+
+    \CorrectChoice $\lim\limits_{x \rightarrow 0} \dfrac{\cot(x)}{\ln(x^2)}$
+
+    \choice $\lim\limits_{x \rightarrow 0} \dfrac{\tan(x)}{\ln(x^2)}$
+
+    \choice $\lim\limits_{x \rightarrow \infty} \dfrac{\sin(x)}{x}$
+    
+    \CorrectChoice $\lim\limits_{x \rightarrow \infty} \dfrac{x}{e^x}$
+    \end{checkboxes}
+  \end{multicols}
+  \end{parts}
+
+  \question Consider the function $f(x) = \sqrt{x}$.
+
+  \begin{parts}
+    \part[10] Approximate the value of $f(26)$ using a well-chosen linearization.
+    \begin{solution}
+      We linearize around $x = 25$ since we know the square root of $25$.
+
+      \begin{align}
+        f(26) &\approx f(25) + f'(25)(26 - 25) \\
+              &= \sqrt{25} + \dfrac{1}{2\sqrt{25}}\cdot 1 \\
+              &= 5 + \dfrac{1}{2 \cdot 5} \\
+              &= 5 + \dfrac{1}{10} = 5.1
+      \end{align}
+
+      So $\sqrt{26} \approx 5.1$.
+    \end{solution}
+    \vfill
+
+    \part[5] Determine, with reasoning, whether your approximation from the previous part is greater than or less than the true value of $f(26)$.
+    \begin{solution}
+      Since
+      \begin{align}
+        f''(25) &= \dfrac{d}{dx}\mid_{x = 25} \dfrac{d}{dx} \sqrt{x} \\
+                &= \dfrac{d}{dx}\mid_{x = 25} \dfrac{1}{2\sqrt{x}} \\
+                &= \dfrac{d}{dx}\mid_{x = 25} \dfrac{1}{2} x^{-\frac{1}{2}} \\
+                &= \left(- \dfrac{1}{4} x^{-\frac{3}{2}}\right)\mid_{x = 25}\\
+                &= \dfrac{-1}{4\sqrt{25^3}} < 0
+      \end{align}
+      we note that $f$ is then concave down in this region.
+      This then implies that our approximation from part one is greater than the true value of $f(26)$.
+    \end{solution}
+    \vfill
+  \end{parts}
+
+  \newpage
+
+  \question Computations:
+
+  \begin{parts}
+    \part[15] Compute the derivative of the following function.
+  \begin{equation*}
+    g(q) = \dfrac{q^3 \cdot e^{\sin(q)}}{\arctan(q)}
+  \end{equation*}
+  You need not simplify once all derivative computations have been resolved.
+  \begin{solution}
+    \begin{align}
+      \dfrac{d}{dq} g(q) &= \dfrac{d}{dq} \dfrac{q^3 \cdot e^{\sin(q)} }{\arctan(q)} \\
+                         &= \dfrac{\left(\frac{d}{dq} (q^3 e^{\sin(q)} )\right) \cdot \arctan(q) - (q^3 e^{\sin(q)} ) \cdot \frac{d}{dq} \arctan(q)}{\arctan(q)^2} \\
+                         &= \dfrac{\left(\frac{d}{dq} (q^3 e^{\sin(q)}) \right)\cdot \arctan(q) - \frac{q^3 e^{\sin(q)} }{1 + q^2}}{\arctan(q)^2} \\
+                         &= \dfrac{\left((\frac{d}{dq} q^3) e^{\sin(q)} + q^3 \frac{d}{dq} e^{\sin(q)} \right)\cdot \arctan(q) - \frac{q^3 e^{\sin(q)} }{1 + q^2}}{\arctan(q)^2} \\
+                         &= \dfrac{\left(3q^2 e^{\sin(q)} + q^3 \left(\frac{d}{du}\mid_{u = \sin(q)} e^u\right) \cdot \left(\frac{d}{dq} \sin(q)\right) \right) \cdot \arctan(q) - \frac{q^3 e^{\sin(q)} }{1 + q^2}}{\arctan(q)^2} \\
+                         &= \dfrac{(3q^2 e^{\sin(q)} + q^3 \cdot e^{\sin(q)} \cdot \cos(q) )\cdot \arctan(q) - \frac{q^3 e^{\sin(q)} }{1 + q^2}}{\arctan(q)^2}
+    \end{align}
+  \end{solution}
+
+  \vfill
+
+  \part[10] Compute the value of the following limit.
+  \begin{equation*}
+    \lim\limits_{x \rightarrow \infty} \dfrac{3x^2 + 2x + 1}{e^{2x}}
+  \end{equation*}
+  You \textit{must} explicitly state where you are using L'Hôpital's rule and explain why its conditions are satisfied if you choose to use it.
+  \begin{solution}
+    We first check that this limit is in a form to which we can apply L'Hôpital's rule. Since $\lim_{x \rightarrow \infty} 3x^2 + 2x + 1 = \infty$
+    and $\lim_{x \rightarrow \infty} e^{2x} = \infty$ we see that this is an indeterminate form of type $\infty/\infty$ and so we can apply L'Hôpital's rule.
+    We then get that
+    \begin{equation}
+      \lim\limits_{x \rightarrow \infty} \dfrac{3x^2 + 2x + 1}{e^{2x}} = \lim\limits_{x \rightarrow \infty} \dfrac{\frac{d}{dx}(3x^2 + 2x + 1)}{\frac{d}{dx} e^{2x}} = \lim\limits_{x \rightarrow \infty} \dfrac{6x + 2}{2e^{2x}}.
+    \end{equation}
+
+    We again want to apply L'Hôpital's rule, and thus need to determine if it is an indeterminate form and if so what type it is.
+    Again, since $\lim\limits_{x \rightarrow \infty} 6x + 2 = \infty$ and $\lim\limits_{x \rightarrow \infty} 2e^{2x} = \infty$,
+    we see it is once more indeterminate of type $\infty/\infty$ and thus can once more apply L'Hôpital's rule.
+
+    \begin{equation}
+      \lim\limits_{x \rightarrow \infty} \dfrac{6x + 2}{2e^{2x}} = \lim\limits_{x \rightarrow \infty} \dfrac{\frac{d}{dx}(6x + 2)}{\frac{d}{dx} 2e^{2x}} = \lim\limits_{x \rightarrow \infty} \dfrac{6}{4e^{2x}}.
+    \end{equation}
+
+    This is not an indeterminate form, since the numerator is constantly $6$, we then need to manually analyze this limit:
+    \begin{align}
+      \lim\limits_{x \rightarrow \infty} \dfrac{6}{4e^{2x}} &= \lim\limits_{x \rightarrow \infty} \dfrac{6}{4}e^{-2x} \\
+                                                            &= \dfrac{6}{4} \lim\limits_{x \rightarrow \infty} e^{-2x} \\
+                                                            &= \dfrac{6}{4} \cdot 0 = 0.
+    \end{align}
+
+    Therefore,
+    \begin{equation}
+      \lim\limits_{x\rightarrow \infty} \dfrac{3x^2 + 2x + 1}{e^{2x}} = 0
+    \end{equation}
+  \end{solution}
+  \vfill
+ 
+  \end{parts}
+  \newpage
+
+  \question[20] Suppose that you are standing 10 meters away from a very tall wall,
+  pointing a laser at ground level towards it. Furthermore, assume that 
+  when the laser is pointed at an angle of $\frac{\pi}{4}$ with the ground,
+  you're increasing its angle at a rate of $\frac{\pi}{3}$ radians per second.
+  At this point, determine the speed with which the laser dot travels up the wall.
+
+  \begin{solution}
+    We note first that pictorially, we have the wall, the ground, and the path of a laser forming a right triangle.
+    The base of the triangle is $10$, the height is some height $h$, and the hypotenuse does not matter too much.
+    What does matter is the angle the hypotenuse makes with the ground,
+    since that is the angle at which we are pointing the laser towards the wall - call it $\theta$.
+
+    By trigonometric relations, we know that $\tan(\theta) = \dfrac{h}{10}$.
+    We can take the derivative of this relationship:
+    \begin{gather}
+      \dfrac{d}{dt} \tan(\theta) = \dfrac{d}{dt} \dfrac{h}{10} \\
+      \dfrac{d\theta}{dt} \dfrac{d}{d\theta} \tan(\theta) = \dfrac{dh}{dt} \dfrac{d}{dh} \dfrac{h}{10} \\
+      \dfrac{d\theta}{dt} \sec^2(\theta) = \dfrac{dh}{dt} \cdot \dfrac{1}{10}
+    \end{gather}
+
+    which gives us a relationship between $\theta, \dfrac{d\theta}{dt}$ and $\dfrac{dh}{dt}$.
+    The former two are known, and we seek to solve for the third - we then plug in the known quantities:
+    \begin{gather}
+      \dfrac{d\theta}{dt} \sec^2(\theta) = \dfrac{dh}{dt} \cdot \dfrac{1}{10} \\
+      \dfrac{\pi}{3} \cdot \sec^2(\dfrac{\pi}{4}) = \dfrac{dh}{dt} \cdot \dfrac{1}{10} \\
+      \dfrac{10 \pi}{3} \cdot \dfrac{1}{\cos^2(\frac{\pi}{4})} = \dfrac{dh}{dt} \\
+      \dfrac{10 \pi}{3} \cdot \dfrac{1}{\left(\frac{\sqrt{2}}{2}\right)^2} = \dfrac{dh}{dt} \\
+      \dfrac{10 \pi}{3} \cdot \dfrac{1}{\frac{1}{2}} = \dfrac{dh}{dt} \\
+      \dfrac{20\pi}{3} = \dfrac{dh}{dt}.
+    \end{gather}
+
+    Therefore the dot is travelling up the wall at a rate of $\dfrac{20\pi}{3}$ meters per second.
+  \end{solution}
+
+  \newpage
+  
+  \question[20] Kepler's equation is one of the central equations governing orbital mechanics.
+  Given quantities $M$ representing \textit{mean anomaly} (which one can think of as a ``time" variable), 
+  $E$ representing \textit{eccentric anomaly} (which one can think of as a ``position" variable)
+  and $e$ representing \textit{eccentricity} (which one can think of as the ``oblongness" of an elliptical orbit)
+  Kepler's equation relates these via:
+  \begin{equation*}
+    M = E - e \sin(E)
+  \end{equation*}
+  Derive a formula for $\dfrac{dE}{dM}$ (which one can think of as an ``orbital velocity").
+
+  \begin{solution}
+    This is a classic case of using the method of implicit differentiation:
+
+    \begin{gather}
+      M = E - e \sin(E) \\
+      \dfrac{d}{dM} M = \dfrac{d}{dM}(E - e \sin(E)) \\
+      1 = \dfrac{dE}{dM} \dfrac{d}{dE}(E - e \sin(E)) \\
+      1 = \dfrac{dE}{dM} (1 - e \cos(E)) \\
+      \dfrac{dE}{dM} = \dfrac{1}{1 - e \cos(E)}.
+    \end{gather}
+  \end{solution}
+\end{questions}
+\end{document}

@@ -1,0 +1,40 @@
+\input{../../tag-template.tex}
+\documentclass[addpoints,12pt]{exam}
+\input{../../Quizzes/quiz-macros.tex}
+\usepackage{amsmath, amssymb, amsthm, graphicx, float}
+
+\title{Quiz 20: 12/03 Content}
+\author{Garrett Credi}
+\CourseName{MATH 1271}
+\TimeLimit{5 minutes}
+\Semester{Fall 2026}
+\date{12/10/2026}
+\IsQuiz
+
+\begin{document}
+
+\maketitle
+
+\newpage
+
+\begin{questions}
+  \question[5] Evaluate the given indefinite integral:
+  \[\int x^2 \sin(x) \, dx.\]
+  \begin{solution}
+    \begin{align}
+      \int x^2 \sin(x) \, dx &= \\
+                    & u&=x^2, & dv &= \sin(x)\,dx \\
+      & & du &= 2x \, dx, & v &= - \cos(x) \\
+      &= (x^2 \cdot - \cos(x)) - \int - \cos(x) \cdot 2x \, dx \\
+      &= - x^2 \cos(x) + 2\int x \cos(x) \, dx & u&=x, & dv&= \cos(x) \, dx \\
+      & & du &= dx, & v &= \sin(x) \\
+      &= -x^2 \cos(x) + 2 \left(x \sin(x) - \int \sin(x) \, dx\right) \\
+      &= -x^2 \cos(x) + 2 \left(x \sin(x) + \cos(x) + C\right) \\
+      &= -x^2 \cos(x) + 2 x \sin(x) + 2 \cos(x) + C
+    \end{align}
+  \end{solution}
+
+\end{questions}
+
+
+\end{document}
